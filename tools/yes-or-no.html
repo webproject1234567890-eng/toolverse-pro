@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yes or No Generator - Free Random Answer Tool | TOOLVERSE</title>
+
+    <meta name="description" content="Use the free Yes or No Generator to get instant random answers. Enter a question, generate YES or NO, copy results and view your answer history.">
+    <meta name="keywords" content="yes or no generator, random yes or no, yes no answer generator, random answer tool, online decision tool, yes or no picker">
+    <meta name="author" content="TOOLVERSE">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f5f9ff">
+
+    <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/yes-or-no.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yes or No Generator - TOOLVERSE">
+    <meta property="og:description" content="Generate a random YES or NO answer instantly with this free online tool.">
+    <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/yes-or-no.html">
+    <meta property="og:site_name" content="TOOLVERSE">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Yes or No Generator">
+    <meta name="twitter:description" content="Get a random Yes or No answer instantly.">
+
+    <script>
+    (function () {
+        try {
+            const savedTheme = localStorage.getItem("toolverse-theme");
+            if (savedTheme === "dark" || savedTheme === "light") {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+            }
+        } catch (error) {}
+    })();
+    </script>
+
+    <link rel="stylesheet" href="../common/theme.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+            background: #f5f9ff;
+            color: #172b4d;
+            line-height: 1.6;
+        }
+        
+        body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #1769d2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 10px auto 25px;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #dce9f8;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(30, 80, 140, 0.06);
+        }
+
+        h1 {
+            margin: 0 0 7px;
+            text-align: center;
+            color: #1769d2;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            margin: 0 0 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 115px;
+            padding: 14px;
+            border: 1px solid #cbdcf0;
+            border-radius: 9px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: vertical;
+            outline: none;
+            background: #ffffff;
+            color: #172b4d;
+        }
+
+        textarea:focus {
+            border-color: #2478df;
+            box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+        }
+
+        .hint {
+            margin: 6px 0 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        button {
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        .generate-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 9px;
+            background: #1769d2;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .generate-button:hover {
+            background: #1058b5;
+        }
+
+        .result {
+            display: none;
+            margin-top: 24px;
+            padding: 25px 15px;
+            text-align: center;
+            background: #eff6ff;
+            border: 1px solid #cfe2fb;
+            border-radius: 12px;
+        }
+
+        .result-label {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .answer {
+            margin: 10px 0;
+            font-size: 44px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .answer.yes {
+            color: #16a34a;
+        }
+
+        .answer.no {
+            color: #e05252;
+        }
+
+        .question-display {
+            margin-top: 12px;
+            color: #52647c;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .action-button,
+        .clear-history {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #e5effc;
+            color: #1769d2;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .action-button.primary {
+            background: #1769d2;
+            color: #ffffff;
+        }
+
+        .action-button.primary:hover {
+            background: #1058b5;
+        }
+
+        .action-button:hover,
+        .clear-history:hover {
+            filter: brightness(0.96);
+        }
+
+        .clear-question {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .message {
+            min-height: 20px;
+            margin-top: 12px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .history-section,
+        .content-section {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #e2eaf5;
+        }
+
+        .history-section h2,
+        .content-section h2 {
+            margin: 0 0 12px;
+            color: #1769d2;
+            font-size: 20px;
+        }
+
+        .history-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 9px;
+            background: #f5f9ff;
+            border: 1px solid #e0ebf8;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .history-question {
+            flex: 1;
+            overflow-wrap: anywhere;
+            color: #475569;
+        }
+
+        .history-answer {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .history-answer.yes {
+            color: #16a34a;
+        }
+
+        .history-answer.no {
+            color: #e05252;
+        }
+
+        .empty-history {
+            padding: 15px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .clear-history {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .content-section p {
+            margin: 0 0 13px;
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #e2eaf5;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 6px;
+            color: #243b5a;
+            font-size: 15px;
+        }
+
+        .faq-item p {
+            margin: 0;
+        }
+
+        .summary-box {
+            padding: 15px;
+            background: #eff6ff;
+            border: 1px solid #cfe2fb;
+            border-radius: 9px;
+        }
+
+        footer {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 18px 8px;
+            text-align: center;
+            border-top: 1px solid #dce9f8;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        footer a {
+            display: inline-block;
+            margin: 5px 8px;
+            color: #1769d2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 11px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .answer {
+                font-size: 36px;
+            }
+
+            .result-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Page-specific dark mode */
+        html[data-theme="dark"] body {
+            background: #0f172a !important;
+            color: #e5e7eb !important;
+        }
+
+        html[data-theme="dark"] .container {
+            background: #172338 !important;
+            border-color: #334155 !important;
+            box-shadow: none !important;
+        }
+
+        html[data-theme="dark"] h1,
+        html[data-theme="dark"] .history-section h2,
+        html[data-theme="dark"] .content-section h2 {
+            color: #93c5fd !important;
+        }
+
+        html[data-theme="dark"] .subtitle,
+        html[data-theme="dark"] .hint,
+        html[data-theme="dark"] .message,
+        html[data-theme="dark"] .result-label {
+            color: #aebed2 !important;
+        }
+
+        html[data-theme="dark"] textarea {
+            background: #0f172a !important;
+            color: #e5e7eb !important;
+            border-color: #475569 !important;
+        }
+
+        html[data-theme="dark"] .result,
+        html[data-theme="dark"] .summary-box {
+            background: #223650 !important;
+            border-color: #3b5878 !important;
+        }
+
+        html[data-theme="dark"] .question-display,
+        html[data-theme="dark"] .history-question,
+        html[data-theme="dark"] .content-section p {
+            color: #cbd5e1 !important;
+        }
+
+        html[data-theme="dark"] .history-item {
+            background: #1e2d43 !important;
+            border-color: #3b4c63 !important;
+        }
+
+        html[data-theme="dark"] .faq-item {
+            border-color: #334155 !important;
+        }
+
+        html[data-theme="dark"] .faq-item h3 {
+            color: #e5e7eb !important;
+        }
+
+        html[data-theme="dark"] .empty-history {
+            color: #aebed2 !important;
+        }
+
+        html[data-theme="dark"] .action-button,
+        html[data-theme="dark"] .clear-history {
+            background: #263c58 !important;
+            color: #bfdbfe !important;
+        }
+
+        html[data-theme="dark"] .action-button.primary,
+        html[data-theme="dark"] .generate-button {
+            background: #2563eb !important;
+            color: #ffffff !important;
+        }
+
+        html[data-theme="dark"] footer {
+            color: #aebed2 !important;
+            border-color: #334155 !important;
+        }
+
+        html[data-theme="dark"] footer a,
+        html[data-theme="dark"] .back-link {
+            color: #93c5fd !important;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Yes or No Generator",
+      "url": "https://toolverse-pro.pages.dev/tools/yes-or-no.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "description": "A free online tool that randomly generates a Yes or No answer."
+    }
+    </script>
+</head>
+
+<body>
+
+    <a class="back-link" href="../index.html">← Back to Home</a>
+
+    <main class="container">
+
+        <h1>Yes or No Generator</h1>
+
+        <p class="subtitle">
+            Ask a question and get a random Yes or No answer.
+        </p>
+        
+
+        <label for="question">Enter Your Question</label>
+
+        <textarea
+            id="question"
+            maxlength="300"
+            placeholder="Example: Should I start learning a new skill?"
+        ></textarea>
+
+        <p class="hint">
+            Enter your question or leave it empty for a random answer.
+        </p>
+
+        <button class="generate-button" id="generateButton" type="button">
+            Generate Answer
+        </button>
+
+        <section class="result" id="result" aria-live="polite">
+
+            <div class="result-label">Your Answer</div>
+
+            <div class="answer" id="answer">YES</div>
+
+            <p class="question-display" id="questionDisplay"></p>
+
+            <div class="result-actions">
+                <button class="action-button" id="copyButton" type="button">
+                    Copy Answer
+                </button>
+
+                <button class="action-button primary" id="againButton" type="button">
+                    Try Again
+                </button>
+            </div>
+
+            <button class="clear-history clear-question" id="clearButton" type="button">
+                Clear Question
+            </button>
+
+        </section>
+
+        <p class="message" id="message" aria-live="polite"></p>
+
+        <section class="history-section">
+
+            <h2>Answer History</h2>
+
+            <ul class="history-list" id="historyList">
+                <li class="empty-history">
+                    Your previous answers will appear here.
+                </li>
+            </ul>
+
+            <button class="clear-history" id="clearHistoryButton" type="button">
+                Clear History
+            </button>
+
+        </section>
+        
+        <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+        <section class="content-section">
+            <h2>About Yes or No Generator</h2>
+
+            <p>
+                The TOOLVERSE Yes or No Generator is a free online tool
+                designed to produce a quick random answer whenever you
+                want a simple choice. Enter a question in the text box
+                and select Generate Answer. The tool will display either
+                YES or NO. You can also leave the question box empty if
+                you only want a random result.
+            </p>
+
+            <p>
+                This tool is designed for casual use, entertainment,
+                simple games and light everyday choices. For example,
+                you might use it to choose between two low-stakes
+                activities, decide which movie to watch first, or add
+                a random element to a friendly group game. The generator
+                does not need an account, registration or personal
+                information to work.
+            </p>
+
+            <p>
+                <strong>How the random answer is generated:</strong>
+                Each time you press the Generate Answer button, the
+                tool uses the browser's JavaScript random number
+                function to select one of two possible results. One
+                result is YES and the other is NO. Both outcomes have
+                an equal chance in this simple implementation. The
+                answer is not based on the wording of your question,
+                your name, your location or any personal profile.
+            </p>
+
+            <p>
+                <strong>Using the question box:</strong>
+                You can type a question of up to 300 characters. Your
+                question is displayed alongside the generated answer
+                so you can remember what you asked. If the box is empty,
+                the result explains that it was generated without a
+                question. The question is optional, so the tool can also
+                be used as a basic random Yes or No picker.
+            </p>
+
+            <p>
+                <strong>Trying another answer:</strong>
+                Select Try Again to generate a fresh result for the
+                current question. You do not need to type the question
+                again. The tool treats every generation as a new random
+                selection, so the next answer may be the same as the
+                previous one or different.
+            </p>
+
+            <p>
+                <strong>Copying and answer history:</strong>
+                The Copy Answer button copies the result and, when
+                available, the question text. The Answer History section
+                shows up to ten of your latest results during the
+                current page session. This can help you review recent
+                answers without repeatedly copying them. Use Clear
+                History whenever you want to remove the displayed list.
+            </p>
+
+            <p>
+                <strong>Privacy and data:</strong>
+                This page performs the random selection in your browser.
+                The tool's own code does not send your question or answer
+                history to a TOOLVERSE server. The history is temporary
+                and is cleared when the page session is restarted or
+                refreshed. Avoid entering private information into any
+                online tool, especially on a shared device.
+            </p>
+
+            <p>
+                <strong>Important limitations:</strong>
+                A random answer is not a prediction, a guarantee or a
+                recommendation. It cannot understand the consequences
+                of a decision or evaluate whether an option is suitable.
+                Do not rely on a random YES or NO result for medical,
+                financial, legal, educational, safety-related or other
+                important decisions. For serious choices, consider
+                reliable information and discuss the situation with a
+                trusted person or qualified professional.
+            </p>
+
+            <p>
+                <strong>Works on different devices:</strong>
+                The responsive page layout is designed for mobile
+                phones, tablets and desktop browsers. You can use the
+                generator without installing an application. An internet
+                connection is needed to open the hosted TOOLVERSE page,
+                but the random selection itself runs locally in the
+                browser after the page has loaded.
+            </p>
+
+            <p>
+                The goal of this generator is to keep a simple activity
+                quick and easy. Enter a question if you want, generate
+                an answer, copy it or try again. Use it for fun and
+                remember that the final decision should always be yours.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>1. What is a Yes or No Generator?</h3>
+                <p>
+                    It is an online tool that randomly selects either
+                    YES or NO when you press the Generate Answer button.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>2. Is this Yes or No Generator free?</h3>
+                <p>
+                    Yes. You can use the generator on TOOLVERSE without
+                    paying or creating an account.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>3. Do I have to enter a question?</h3>
+                <p>
+                    No. The question field is optional. You can leave it
+                    empty and still receive a random answer.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>4. How are YES and NO selected?</h3>
+                <p>
+                    The browser uses JavaScript's random number function
+                    to select one of the two possible answers.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>5. Can I generate another answer?</h3>
+                <p>
+                    Yes. Press Try Again to generate another random
+                    result for the current question.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>6. Can I copy my answer?</h3>
+                <p>
+                    Yes. Press Copy Answer to copy the answer and the
+                    question, if one was entered.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>7. How many answers appear in history?</h3>
+                <p>
+                    The history section keeps up to ten of the most
+                    recent answers during the current page session.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>8. Does the tool save my questions online?</h3>
+                <p>
+                    The tool itself does not upload your questions or
+                    answer history to its server. The history is kept
+                    temporarily in the page session.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>9. Can this tool predict the future?</h3>
+                <p>
+                    No. It only generates a random result. It cannot
+                    predict events or know what will happen.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>10. Should I use a random answer for important decisions?</h3>
+                <p>
+                    No. Use reliable information and careful thinking
+                    for important choices involving health, money,
+                    safety, education or other serious matters.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Summary</h2>
+
+            <div class="summary-box">
+                <p>
+                    The TOOLVERSE Yes or No Generator is a simple,
+                    free tool for producing a random YES or NO answer.
+                    Type an optional question, press Generate Answer
+                    and view the result instantly. Use Try Again for
+                    another result, Copy Answer to copy it, and Answer
+                    History to review up to ten recent results during
+                    the current page session. The tool works in a
+                    browser and does not require an account. Its
+                    results are intended for casual entertainment and
+                    simple games, not predictions or professional
+                    advice. Always use your own judgement for important
+                    decisions.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+                <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+    <script src="../common/theme.js"></script>
+
+    <script>
+        const questionInput = document.getElementById("question");
+        const generateButton = document.getElementById("generateButton");
+        const resultBox = document.getElementById("result");
+        const answerElement = document.getElementById("answer");
+        const questionDisplay = document.getElementById("questionDisplay");
+        const message = document.getElementById("message");
+        const historyList = document.getElementById("historyList");
+
+        const copyButton = document.getElementById("copyButton");
+        const againButton = document.getElementById("againButton");
+        const clearButton = document.getElementById("clearButton");
+        const clearHistoryButton = document.getElementById("clearHistoryButton");
+
+        let currentAnswer = "";
+        let currentQuestion = "";
+        let answerHistory = [];
+
+        function generateAnswer() {
+            currentAnswer = Math.random() < 0.5 ? "YES" : "NO";
+            currentQuestion = questionInput.value.trim();
+
+            showAnswer();
+            addToHistory();
+        }
+
+        function showAnswer() {
+            answerElement.textContent = currentAnswer;
+            answerElement.className = "answer " +
+                (currentAnswer === "YES" ? "yes" : "no");
+
+            questionDisplay.textContent = currentQuestion
+                ? "Question: " + currentQuestion
+                : "Random answer generated without a question.";
+
+            resultBox.style.display = "block";
+            message.textContent = "";
+        }
+
+        function addToHistory() {
+            answerHistory.unshift({
+                question: currentQuestion || "No question entered",
+                answer: currentAnswer
+            });
+
+            if (answerHistory.length > 10) {
+                answerHistory.pop();
+            }
+
+            renderHistory();
+        }
+
+        function renderHistory() {
+            historyList.replaceChildren();
+
+            if (answerHistory.length === 0) {
+                const emptyItem = document.createElement("li");
+                emptyItem.className = "empty-history";
+                emptyItem.textContent =
+                    "Your previous answers will appear here.";
+                historyList.appendChild(emptyItem);
+                return;
+            }
+
+            answerHistory.forEach(item => {
+                const listItem = document.createElement("li");
+                listItem.className = "history-item";
+
+                const question = document.createElement("span");
+                question.className = "history-question";
+                question.textContent = item.question;
+
+                const answer = document.createElement("span");
+                answer.className = "history-answer " +
+                    (item.answer === "YES" ? "yes" : "no");
+                answer.textContent = item.answer;
+
+                listItem.append(question, answer);
+                historyList.appendChild(listItem);
+            });
+        }
+
+        async function copyAnswer() {
+            if (!currentAnswer) {
+                message.textContent = "Generate an answer first.";
+                return;
+            }
+
+            const textToCopy = currentQuestion
+                ? "Question: " + currentQuestion +
+                  "\nAnswer: " + currentAnswer
+                : "Answer: " + currentAnswer;
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(textToCopy);
+                } else {
+                    const temporary = document.createElement("textarea");
+                    temporary.value = textToCopy;
+                    temporary.style.position = "fixed";
+                    temporary.style.opacity = "0";
+                    document.body.appendChild(temporary);
+                    temporary.select();
+
+                    const copied = document.execCommand("copy");
+                    temporary.remove();
+
+                    if (!copied) {
+                        throw new Error("Copy failed");
+                    }
+                }
+
+                message.textContent = "Answer copied successfully!";
+            } catch (error) {
+                message.textContent =
+                    "Copy was not available. Please select and copy the answer manually.";
+            }
+        }
+
+        function clearQuestion() {
+            questionInput.value = "";
+            currentQuestion = "";
+            currentAnswer = "";
+            resultBox.style.display = "none";
+            message.textContent = "Question and current result cleared.";
+        }
+
+        function clearHistory() {
+            answerHistory = [];
+            renderHistory();
+            message.textContent = "Answer history cleared.";
+        }
+
+        generateButton.addEventListener("click", generateAnswer);
+        againButton.addEventListener("click", generateAnswer);
+        copyButton.addEventListener("click", copyAnswer);
+        clearButton.addEventListener("click", clearQuestion);
+        clearHistoryButton.addEventListener("click", clearHistory);
+    </script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+  
+</div>
+   
+   <!--=========================================-->
+   
+</body>
+</html>

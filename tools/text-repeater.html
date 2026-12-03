@@ -1,0 +1,1177 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Text Repeater Online - Repeat Text, Words & Sentences | TOOLVERSE</title>
+
+  <meta name="description" content="Repeat text online for free with TOOLVERSE Text Repeater. Repeat words, sentences or paragraphs, choose separators, copy results or download a TXT file.">
+  <meta name="keywords" content="text repeater, repeat text online, repeat words, repeat sentences, repeat paragraph, text generator, copy text multiple times, free text tool">
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f5f9ff">
+
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/text-repeater.html">
+
+  <meta property="og:title" content="Free Text Repeater Online - TOOLVERSE">
+  <meta property="og:description" content="Repeat any text multiple times. Choose a separator, copy the result or download it as a TXT file.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/text-repeater.html">
+  <meta property="og:site_name" content="TOOLVERSE">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Text Repeater - TOOLVERSE">
+  <meta name="twitter:description" content="Repeat words, sentences and paragraphs online with a free text repeater.">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("toolverse-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 16px;
+      line-height: 1.7;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .back-link {
+      display: inline-block;
+      margin: 5px 0 18px;
+      color: #1769d2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto 25px;
+      padding: 25px;
+      background: #fff;
+      border: 1px solid #dce9f8;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1769d2;
+      font-size: 28px;
+      margin-bottom: 7px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 23px;
+    }
+    
+
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    textarea,
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #172b4d;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 135px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #2478df;
+      box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 46px;
+      padding: 13px;
+      margin-top: 17px;
+      border: none;
+      border-radius: 8px;
+      background: #1769d2;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #1058b5;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .secondary-button {
+      background: #eaf2fc;
+      color: #1769d2;
+    }
+
+    .secondary-button:hover {
+      background: #dceaff;
+    }
+
+    .result {
+      display: none;
+      margin-top: 23px;
+      padding: 18px;
+      border: 1px solid #dce9f8;
+      border-radius: 10px;
+      background: #f8fbff;
+    }
+
+    .result h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .result-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    #output {
+      min-height: 160px;
+      max-height: 360px;
+      overflow: auto;
+      background: #fff;
+      border: 1px solid #dce9f8;
+      border-radius: 8px;
+      padding: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      color: #172b4d;
+    }
+
+    .message {
+      display: none;
+      margin-top: 13px;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      display: block;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .message.success {
+      display: block;
+      color: #166534;
+      background: #f0fdf4;
+    }
+
+    .section {
+      margin-top: 30px;
+      padding-top: 21px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .section h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .section h3 {
+      color: #234d7e;
+      font-size: 16px;
+      margin: 18px 0 7px;
+    }
+
+    .section p,
+    .section li {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 11px;
+    }
+
+    .section ul,
+    .section ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2eaf5;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 7px;
+      color: #234d7e;
+      font-size: 15px;
+    }
+
+    .faq-item p {
+      margin: 0;
+    }
+
+    .summary-box {
+      padding: 15px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 9px;
+    }
+
+    .summary-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      max-width: 720px;
+      margin: 20px auto;
+      padding: 18px 10px;
+      text-align: center;
+      border-top: 1px solid #dce9f8;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .footer a {
+      display: inline-block;
+      margin: 5px 8px;
+      color: #1769d2;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Page-specific dark mode */
+
+    html[data-theme="dark"] body {
+      background: #0f172a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .container {
+      background: #172338 !important;
+      border-color: #334155 !important;
+      box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .subtitle,
+    html[data-theme="dark"] .result-info,
+    html[data-theme="dark"] .section p,
+    html[data-theme="dark"] .section li,
+    html[data-theme="dark"] .faq-item p,
+    html[data-theme="dark"] .footer {
+      color: #aebed2 !important;
+    }
+
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] #output {
+      background: #223650 !important;
+      color: #e5e7eb !important;
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] textarea::placeholder,
+    html[data-theme="dark"] input::placeholder {
+      color: #9caec3 !important;
+    }
+
+    html[data-theme="dark"] .result {
+      background: #1c2c43 !important;
+      border-color: #3b506b !important;
+    }
+
+    html[data-theme="dark"] .section {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] .section h3,
+    html[data-theme="dark"] .faq-item h3 {
+      color: #bfdbfe !important;
+    }
+
+    html[data-theme="dark"] .faq-item {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] .summary-box {
+      background: #1c3553 !important;
+      border-color: #3b5c80 !important;
+    }
+
+    html[data-theme="dark"] .secondary-button {
+      background: #29476b !important;
+      color: #dbeafe !important;
+    }
+
+    html[data-theme="dark"] .footer {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] .footer a,
+    html[data-theme="dark"] .back-link {
+      color: #93c5fd !important;
+    }
+
+    html[data-theme="dark"] .message.error {
+      background: #451f2a !important;
+      color: #fecaca !important;
+    }
+
+    html[data-theme="dark"] .message.success {
+      background: #173c32 !important;
+      color: #bbf7d0 !important;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 11px;
+      }
+
+      .container {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "toolverse Text Repeater",
+    "url": "https://toolverse-pro.pages.dev/tools/text-repeater.html",
+    "description": "A free online text repeater for repeating words, sentences and paragraphs with custom separators.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires a modern web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a text repeater?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A text repeater is an online tool that creates multiple copies of text entered by a user."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the TOOLVERSE Text Repeater free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Text Repeater is available free of charge."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I repeat a full paragraph?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can enter a word, sentence or paragraph and repeat it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I put each repetition on a new line?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select the New Line separator to place each copy on a separate line."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use a custom separator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select Custom Separator and enter the characters you want between repetitions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many times can I repeat text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool supports up to 50,000 repetitions, subject to a maximum output size of 1,000,000 characters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I copy the repeated text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use the Copy Repeated Text button to copy the generated result."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download the result?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can download the generated text as a TXT file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the tool upload my text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Text repetition is performed in the browser by this page. The tool does not send the entered text to its own server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use this tool on a mobile phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The page is designed to work on supported mobile phones, tablets and desktop browsers."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+  <a class="back-link" href="../index.html">← Back to Home</a>
+
+  <main class="container">
+
+    <h1>Text Repeater</h1>
+
+    <p class="subtitle">
+      Repeat words, sentences and paragraphs quickly with a free online tool.
+    </p>
+    
+
+    <label for="inputText">Enter Your Text</label>
+
+    <textarea
+      id="inputText"
+      placeholder="Type or paste your text here..."
+      maxlength="100000"
+    ></textarea>
+
+    <div class="two-columns">
+
+      <div>
+        <label for="repeatCount">Number of Repetitions</label>
+
+        <input
+          type="number"
+          id="repeatCount"
+          min="1"
+          max="50000"
+          value="10"
+          step="1"
+        >
+      </div>
+
+      <div>
+        <label for="separator">Separator</label>
+
+        <select id="separator">
+          <option value="">No Separator</option>
+          <option value=" ">Space</option>
+          <option value="newline">New Line</option>
+          <option value=", ">Comma</option>
+          <option value=" - ">Dash</option>
+          <option value=" | ">Vertical Bar</option>
+          <option value="custom">Custom Separator</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div id="customSeparatorBox" hidden>
+      <label for="customSeparator">Custom Separator</label>
+
+      <input
+        type="text"
+        id="customSeparator"
+        placeholder="Enter your separator"
+        maxlength="100"
+      >
+    </div>
+
+    <div
+      id="message"
+      class="message"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <button type="button" id="repeatButton">
+      Repeat Text
+    </button>
+
+    <button type="button" class="secondary-button" id="clearButton">
+      Clear All
+    </button>
+
+    <section class="result" id="result" aria-live="polite">
+
+      <h2>Repeated Text</h2>
+
+      <div class="result-info">
+        <span id="repeatInfo"></span>
+        <span id="characterInfo"></span>
+      </div>
+
+      <div id="output"></div>
+
+      <button type="button" id="copyButton">
+        Copy Repeated Text
+      </button>
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="downloadButton"
+      >
+        Download TXT File
+      </button>
+
+    </section>
+    
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+    <section class="section">
+
+      <h2>About Text Repeater</h2>
+
+      <p>
+        The TOOLVERSE Text Repeater is a free online utility that helps
+        you create multiple copies of words, sentences or paragraphs.
+        Instead of manually selecting and pasting the same text again
+        and again, you can enter it once, choose a repetition count and
+        generate the result in a few moments.
+      </p>
+
+      <p>
+        The tool is designed for simple everyday text tasks. You might
+        need repeated words for a document, repeated lines for a practice
+        activity, sample content for a layout or a sequence of text for
+        a creative project. The repeater gives you a quick way to create
+        these copies without repeatedly typing the same content.
+      </p>
+
+      <h3>How to Use the Text Repeater</h3>
+
+      <ol>
+        <li>Enter or paste your word, sentence or paragraph in the text box.</li>
+        <li>Enter the number of times you want the text repeated.</li>
+        <li>Choose how the copies should be separated.</li>
+        <li>If you select Custom Separator, enter your preferred separator.</li>
+        <li>Select Repeat Text to generate the result.</li>
+        <li>Copy the result or download it as a TXT file.</li>
+      </ol>
+
+      <h3>Understanding the Separator Options</h3>
+
+      <p>
+        A separator is the text or character placed between two
+        repetitions. Choosing the right separator can make the generated
+        result easier to read and more useful for your task.
+      </p>
+
+      <ul>
+        <li><strong>No Separator:</strong> Places copies directly next to each other.</li>
+        <li><strong>Space:</strong> Adds a space between each copy.</li>
+        <li><strong>New Line:</strong> Places every copy on a separate line.</li>
+        <li><strong>Comma:</strong> Adds a comma and a space between copies.</li>
+        <li><strong>Dash:</strong> Separates copies with a dash.</li>
+        <li><strong>Vertical Bar:</strong> Adds a vertical bar between copies.</li>
+        <li><strong>Custom Separator:</strong> Lets you enter your own separator.</li>
+      </ul>
+
+      <h3>Examples of Repeated Text</h3>
+
+      <p>
+        Suppose you enter the word "Hello" and choose three repetitions
+        with a space separator. The result will contain three copies
+        separated by spaces. If you choose a new line instead, each
+        copy will appear on its own line.
+      </p>
+
+      <p>
+        You can also enter a complete sentence or paragraph. The tool
+        repeats the complete input as one unit, so the original wording
+        and punctuation are preserved in each copy.
+      </p>
+
+      <h3>Useful Ways to Use a Text Repeater</h3>
+
+      <p>
+        A text repeater can help when preparing sample text, testing
+        how a page displays repeated content, making practice material
+        or creating simple text patterns. Students may use it for
+        non-submitted practice material, while designers and developers
+        may use repeated text to check spacing and layout.
+      </p>
+
+      <p>
+        It can also help with casual creative activities. For example,
+        you can repeat a short phrase with a custom separator to create
+        a pattern, or place the same line on separate rows for a simple
+        text exercise. Always check the final output before using it
+        in a document or sharing it with someone else.
+      </p>
+
+      <h3>Copying and Downloading Your Result</h3>
+
+      <p>
+        Once the repeated text has been generated, use the Copy Repeated
+        Text button to copy it to your clipboard. You can then paste it
+        into a compatible document, note-taking app or text editor.
+        Clipboard access may depend on your browser and its permissions.
+        If copying is unavailable, you can select the visible output
+        and copy it manually.
+      </p>
+
+      <p>
+        If you want to keep a separate copy, select Download TXT File.
+        The browser will create a plain-text file containing the
+        generated result. You can open a TXT file with most text
+        editors and many document applications.
+      </p>
+
+      <h3>Output Size and Performance</h3>
+
+      <p>
+        Repeating a large paragraph many times can create a very large
+        result. To help keep the page responsive, this tool allows up
+        to 50,000 repetitions while also applying a maximum output size
+        of 1,000,000 characters. If your requested result exceeds that
+        limit, reduce the repetition count or use shorter input text.
+      </p>
+
+      <p>
+        The character count shown with the result is based on the
+        generated JavaScript string length. Some special symbols and
+        emoji can use more than one character unit, so the displayed
+        count may differ from the number of symbols you see.
+      </p>
+
+      <h3>Privacy and Responsible Use</h3>
+
+      <p>
+        This page performs the repetition directly in your browser.
+        The text entered into this tool is not sent to a TOOLVERSE
+        server by the repeater code. However, avoid entering passwords,
+        private messages, personal records or other confidential
+        information on a shared or untrusted device.
+      </p>
+
+      <p>
+        Use repeated text responsibly. Very large blocks of repeated
+        content can make documents difficult to read and may be
+        unsuitable for messages, forms or websites with content limits.
+        Check the rules of the service or platform where you plan to
+        paste the generated text.
+      </p>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>1. What is a Text Repeater?</h3>
+        <p>
+          A Text Repeater is a tool that creates multiple copies of
+          the text you enter. It can repeat a word, sentence or
+          complete paragraph.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. Is the TOOLVERSE Text Repeater free?</h3>
+        <p>
+          Yes. You can use this Text Repeater free of charge without
+          creating an account.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Can I repeat a complete paragraph?</h3>
+        <p>
+          Yes. Paste your paragraph into the input box, select the
+          repetition count and generate the repeated result.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>4. Can I put every repetition on a new line?</h3>
+        <p>
+          Yes. Select New Line from the Separator menu to place
+          each repetition on a separate line.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>5. Can I use my own separator?</h3>
+        <p>
+          Yes. Choose Custom Separator and type the characters
+          you want between each repetition.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>6. What is the maximum repetition count?</h3>
+        <p>
+          The maximum repetition count is 50,000. The generated
+          output must also stay within the 1,000,000-character limit.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>7. How do I copy the repeated text?</h3>
+        <p>
+          Generate your result and select Copy Repeated Text.
+          If clipboard access is blocked by your browser, you can
+          select and copy the output manually.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>8. Can I download the repeated text?</h3>
+        <p>
+          Yes. Select Download TXT File to save the generated
+          result as a plain-text file.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>9. Does this tool upload my text?</h3>
+        <p>
+          The repetition is performed in your browser by this page.
+          The tool code does not send your entered text to a
+         TOOLVERSE server.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>10. Can I use the Text Repeater on my phone?</h3>
+        <p>
+          Yes. The page is designed for supported mobile phones,
+          tablets and desktop browsers.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Summary</h2>
+
+      <div class="summary-box">
+        <p>
+          The TOOLVERSE Text Repeater makes it easy to repeat words,
+          sentences and paragraphs without manual copying. Choose
+          the number of repetitions, select a separator, generate
+          your text and then copy or download the result.
+        </p>
+
+        <p>
+          The tool supports up to 50,000 repetitions and limits
+          generated output to 1,000,000 characters to help maintain
+          browser performance. Text repetition is processed locally
+          in your browser.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+
+        <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+  <script src="../common/theme.js"></script>
+
+  <script>
+    const inputText = document.getElementById("inputText");
+    const repeatCount = document.getElementById("repeatCount");
+    const separatorSelect = document.getElementById("separator");
+    const customSeparatorBox = document.getElementById("customSeparatorBox");
+    const customSeparator = document.getElementById("customSeparator");
+
+    const result = document.getElementById("result");
+    const output = document.getElementById("output");
+    const message = document.getElementById("message");
+
+    const MAX_REPETITIONS = 50000;
+    const MAX_OUTPUT_LENGTH = 1000000;
+
+    let generatedText = "";
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
+    }
+
+    function getSeparator() {
+      if (separatorSelect.value === "custom") {
+        return customSeparator.value;
+      }
+
+      if (separatorSelect.value === "newline") {
+        return "\n";
+      }
+
+      return separatorSelect.value;
+    }
+
+    function updateSeparatorVisibility() {
+      customSeparatorBox.hidden =
+        separatorSelect.value !== "custom";
+    }
+
+    separatorSelect.addEventListener(
+      "change",
+      updateSeparatorVisibility
+    );
+
+    function repeatText() {
+      clearMessage();
+
+      const text = inputText.value;
+      const count = Number(repeatCount.value);
+      const separator = getSeparator();
+
+      if (text.trim() === "") {
+        showMessage(
+          "Please enter some text first.",
+          "error"
+        );
+
+        result.style.display = "none";
+        generatedText = "";
+        return;
+      }
+
+      if (
+        repeatCount.value.trim() === "" ||
+        !Number.isSafeInteger(count) ||
+        count < 1 ||
+        count > MAX_REPETITIONS
+      ) {
+        showMessage(
+          "Enter a whole number between 1 and 50,000.",
+          "error"
+        );
+
+        result.style.display = "none";
+        generatedText = "";
+        return;
+      }
+
+      const expectedLength =
+        (text.length * count) +
+        (separator.length * (count - 1));
+
+      if (
+        !Number.isSafeInteger(expectedLength) ||
+        expectedLength > MAX_OUTPUT_LENGTH
+      ) {
+        showMessage(
+          "The output is too large. Reduce the repetition count or use shorter text.",
+          "error"
+        );
+
+        result.style.display = "none";
+        generatedText = "";
+        return;
+      }
+
+      generatedText = new Array(count)
+        .fill(text)
+        .join(separator);
+
+      output.textContent = generatedText;
+
+      document.getElementById("repeatInfo").textContent =
+        "Repetitions: " + count.toLocaleString("en-IN");
+
+      document.getElementById("characterInfo").textContent =
+        "Characters: " + generatedText.length.toLocaleString("en-IN");
+
+      result.style.display = "block";
+
+      showMessage(
+        "Text repeated successfully.",
+        "success"
+      );
+    }
+
+    async function copyText() {
+      if (!generatedText) {
+        showMessage(
+          "Generate repeated text first.",
+          "error"
+        );
+        return;
+      }
+
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error("Clipboard API unavailable");
+        }
+
+        await navigator.clipboard.writeText(generatedText);
+
+        showMessage(
+          "Repeated text copied successfully.",
+          "success"
+        );
+
+      } catch (error) {
+        const temporary = document.createElement("textarea");
+
+        temporary.value = generatedText;
+        temporary.setAttribute("readonly", "");
+        temporary.style.position = "fixed";
+        temporary.style.left = "-9999px";
+        temporary.style.top = "0";
+
+        document.body.appendChild(temporary);
+
+        temporary.select();
+        temporary.setSelectionRange(
+          0,
+          temporary.value.length
+        );
+
+        let copied = false;
+
+        try {
+          copied = document.execCommand("copy");
+        } catch (copyError) {
+          copied = false;
+        }
+
+        temporary.remove();
+
+        if (copied) {
+          showMessage(
+            "Repeated text copied successfully.",
+            "success"
+          );
+        } else {
+          showMessage(
+            "Copy failed. Please select and copy the text manually.",
+            "error"
+          );
+        }
+      }
+    }
+
+    function downloadText() {
+      if (!generatedText) {
+        showMessage(
+          "Generate repeated text first.",
+          "error"
+        );
+        return;
+      }
+
+      const blob = new Blob(
+        [generatedText],
+        { type: "text/plain;charset=utf-8" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "toolverse-repeated-text.txt";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      showMessage(
+        "TXT download has started.",
+        "success"
+      );
+    }
+
+    function clearAll() {
+      inputText.value = "";
+      repeatCount.value = "10";
+      separatorSelect.value = "";
+      customSeparator.value = "";
+
+      updateSeparatorVisibility();
+
+      output.textContent = "";
+      generatedText = "";
+
+      result.style.display = "none";
+
+      clearMessage();
+    }
+
+    document.getElementById("repeatButton")
+      .addEventListener("click", repeatText);
+
+    document.getElementById("copyButton")
+      .addEventListener("click", copyText);
+
+    document.getElementById("downloadButton")
+      .addEventListener("click", downloadText);
+
+    document.getElementById("clearButton")
+      .addEventListener("click", clearAll);
+  </script>
+   <!-- ==========ADESTRRA ADS==================-->
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   
+   <!--=========================================-->
+   
+</body>
+</html>
+      

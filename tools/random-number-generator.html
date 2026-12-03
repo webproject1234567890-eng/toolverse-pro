@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f9ff">
+
+  <title>Random Number Generator Online - TOOLVERSE</title>
+  <meta name="description" content="Generate random numbers online for free with TOOLVERSE. Set a minimum and maximum range, choose the quantity and optionally prevent duplicate numbers.">
+  <meta name="keywords" content="random number generator, random number picker, number generator online, random integer generator, unique random numbers, number picker, TOOLVERSE">
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/random-number-generator.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Random Number Generator - TOOLVERSE">
+  <meta property="og:description" content="Generate random numbers within your chosen range. Free, simple and easy to use.">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/random-number-generator.html">
+  <meta property="og:site_name" content="TOOLVERSE">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Random Number Generator - TOOLVERSE">
+  <meta name="twitter:description" content="Generate random numbers, choose a range and prevent duplicates with TOOLVERSE.">
+
+  <!-- Apply saved theme before loading CSS to prevent white flash. -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("toolverse-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {
+        // Use the default theme if local storage is unavailable.
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOOLVERSE Random Number Generator",
+    "url": "https://toolverse-pro.pages.dev/tools/random-number-generator.html",
+    "description": "A free online random number generator that creates integers within a selected range.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 16px;
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .back-link {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px 0 18px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 10px auto 25px;
+      background: #ffffff;
+      padding: 24px;
+      border: 1px solid #dce9f8;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1769d2;
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    
+
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 7px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      background: #ffffff;
+      color: #172b4d;
+    }
+
+    input[type="number"]:focus {
+      border-color: #2478df;
+      box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 17px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: #1769d2;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #1769d2;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      background: #1058b5;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .secondary-button {
+      background: #eaf2fc;
+      color: #1769d2;
+      margin-top: 10px;
+    }
+
+    .secondary-button:hover {
+      background: #dceaff;
+    }
+
+    .message {
+      min-height: 22px;
+      color: #dc2626;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .result h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .number-display {
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 9px;
+      padding: 18px;
+      text-align: center;
+      color: #1d4ed8;
+      font-size: 27px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-actions button {
+      flex: 1;
+      min-width: 120px;
+      margin-top: 5px;
+    }
+
+    .history-section,
+    .content-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .history-section h2,
+    .content-section h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .history-list {
+      list-style: none;
+    }
+
+    .history-list li {
+      background: #f5f9ff;
+      border: 1px solid #e0ebf8;
+      padding: 10px 12px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-history {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .content-section p {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .content-section strong {
+      color: #243b5a;
+    }
+
+    .formula {
+      background: #eff6ff;
+      padding: 14px;
+      border-radius: 8px;
+      color: #173b68;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .formula p {
+      margin-bottom: 8px;
+    }
+
+    .formula p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      max-width: 650px;
+      margin: 25px auto 10px;
+      padding: 18px 10px;
+      text-align: center;
+      border-top: 1px solid #dce9f8;
+    }
+
+    footer a {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      font-size: 13px;
+      margin: 5px 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dark mode support */
+    html[data-theme="dark"] body {
+      background: #0f172a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .container {
+      background: #172338 !important;
+      border-color: #334155 !important;
+      color: #e5e7eb !important;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] .subtitle,
+    html[data-theme="dark"] .empty-history {
+      color: #aebed2 !important;
+    }
+
+    html[data-theme="dark"] input[type="number"] {
+      background: #0f1b2d !important;
+      border-color: #475569 !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] .checkbox-row {
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .result {
+      background: #1e3552 !important;
+      border-color: #3b5b80 !important;
+    }
+
+    html[data-theme="dark"] .number-display {
+      background: #0f1b2d !important;
+      border-color: #3b506a !important;
+      color: #93c5fd !important;
+    }
+
+    html[data-theme="dark"] .history-list li {
+      background: #223650 !important;
+      border-color: #3b506a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .secondary-button {
+      background: #263c58 !important;
+      color: #bfdbfe !important;
+    }
+
+    html[data-theme="dark"] .secondary-button:hover {
+      background: #314c6e !important;
+    }
+
+    html[data-theme="dark"] .content-section p,
+    html[data-theme="dark"] .content-section strong {
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .formula {
+      background: #223650 !important;
+      color: #dbeafe !important;
+    }
+
+    html[data-theme="dark"] .history-section,
+    html[data-theme="dark"] .content-section,
+    html[data-theme="dark"] footer {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] footer a,
+    html[data-theme="dark"] .back-link {
+      color: #93c5fd !important;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .number-display {
+        font-size: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="back-link" href="../index.html">
+    ← Back to Home
+  </a>
+
+  <main class="container">
+
+    <h1>Random Number Generator</h1>
+
+    <p class="subtitle">
+      Generate random numbers within your chosen range.
+    </p>
+    
+
+
+    <label for="minimum">Minimum Number</label>
+    <input
+      type="number"
+      id="minimum"
+      value="1"
+      step="1"
+      placeholder="Enter minimum number"
+    >
+
+    <label for="maximum">Maximum Number</label>
+    <input
+      type="number"
+      id="maximum"
+      value="100"
+      step="1"
+      placeholder="Enter maximum number"
+    >
+
+    <label for="quantity">How Many Numbers?</label>
+    <input
+      type="number"
+      id="quantity"
+      value="1"
+      min="1"
+      max="100"
+      step="1"
+      placeholder="Enter quantity"
+    >
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="uniqueNumbers">
+
+      <label for="uniqueNumbers">
+        Generate unique numbers (no duplicates)
+      </label>
+    </div>
+
+    <button type="button" id="generateButton">
+      Generate Random Numbers
+    </button>
+
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+
+    <section class="result" id="result" aria-live="polite">
+
+      <h2>Your Random Numbers</h2>
+
+      <div class="number-display" id="numberDisplay"></div>
+
+      <div class="result-actions">
+
+        <button type="button" id="copyButton">
+          Copy Numbers
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="againButton"
+        >
+          Generate Again
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="history-section">
+
+      <h2>Generation History</h2>
+
+      <ul class="history-list" id="historyList">
+        <li class="empty-history">
+          No numbers generated yet.
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="clearHistoryButton"
+      >
+        Clear History
+      </button>
+
+    </section>
+    
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+
+
+    <section class="content-section">
+
+      <h2>How to Use Random Number Generator</h2>
+
+      <p>
+        The TOOLVERSE Random Number Generator helps you create
+        random whole numbers between a minimum and maximum value.
+        Enter your desired range, choose how many numbers you need
+        and select Generate Random Numbers. Your results will
+        appear immediately.
+      </p>
+
+      <p>
+        You can generate one number or multiple numbers in a single
+        attempt. Enable the unique numbers option when you do not
+        want duplicate results in the same generation. For example,
+        you can generate five different numbers between 1 and 100.
+      </p>
+
+      <p>
+        Use the Copy Numbers button to copy your generated results.
+        The Generate Again button creates a fresh set using the
+        same settings. Recent generations are displayed in the
+        history section while the current page remains open.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Random Number Generator Formula</h2>
+
+      <div class="formula">
+
+        <p>
+          <strong>Random Integer:</strong>
+          Minimum + floor(Random × (Maximum − Minimum + 1))
+        </p>
+
+        <p>
+          <strong>Random:</strong>
+          A computer-generated value between 0 (inclusive)
+          and 1 (exclusive).
+        </p>
+
+        <p>
+          Both the minimum and maximum values are included
+          in the possible results.
+        </p>
+
+      </div>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>About Random Number Generator</h2>
+
+      <p>
+        A random number generator is a tool that produces numbers
+        without requiring the user to choose each result manually.
+        It can be useful for simple games, classroom activities,
+        practice exercises, selecting numbered items and other
+        everyday tasks.
+      </p>
+
+      <p>
+        This TOOLVERSE tool generates whole numbers within the
+        range you provide. The minimum and maximum values are
+        included as possible results. You can also request multiple
+        numbers at once, which is convenient when you need a group
+        of random values.
+      </p>
+
+      <p>
+        The unique numbers option prevents duplicate values within
+        one generation. When this option is selected, the quantity
+        cannot exceed the number of available integers in your
+        chosen range. For example, a range from 1 to 5 contains
+        only five possible unique numbers.
+      </p>
+
+      <p>
+        A random number generator can make simple activities easier.
+        You might use it to select a numbered question, choose a
+        turn in a casual game, create practice numbers or pick an
+        item from a numbered list. It can also help when a group
+        needs a neutral random selection for an informal activity.
+      </p>
+
+      <p>
+        This tool uses JavaScript's Math.random() function. It is
+        suitable for ordinary activities and casual random
+        selection, but it is not designed for passwords, security
+        keys, cryptographic applications or other security-sensitive
+        uses. Use a cryptographically secure random generator for
+        those purposes.
+      </p>
+
+      <p>
+        Results are generated in your browser. The generation
+        history is temporary and is not permanently stored.
+        Refreshing the page clears the history and current result.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Benefits of Using a Random Number Picker</h2>
+
+      <p>
+        A random number picker can save time when you need a number
+        from a range. Instead of manually selecting one, you can
+        enter the limits and generate a result in a few seconds.
+      </p>
+
+      <p>
+        Multiple-number generation is useful for activities that
+        need several values together. The unique option is
+        especially helpful when every selected number must be
+        different within the same result.
+      </p>
+
+      <p>
+        Students can use random numbers for arithmetic practice
+        and informal quiz activities. Teachers and groups can
+        use them to select numbered questions or participants
+        for casual classroom activities.
+      </p>
+
+      <p>
+        The tool is also flexible because you can change the
+        minimum, maximum and quantity whenever you need. You
+        do not need to install an application or create an account.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <p>
+        <strong>1. What is a Random Number Generator?</strong><br>
+        It is a tool that creates random numbers within a range
+        selected by the user.
+      </p>
+
+      <p>
+        <strong>2. Can I generate multiple numbers?</strong><br>
+        Yes. You can generate between 1 and 100 numbers at a time.
+      </p>
+
+      <p>
+        <strong>3. Can I prevent duplicate numbers?</strong><br>
+        Yes. Enable the unique numbers option before generating.
+      </p>
+
+      <p>
+        <strong>4. Are the minimum and maximum numbers included?</strong><br>
+        Yes. Both endpoints are included in the possible results.
+      </p>
+
+      <p>
+        <strong>5. What happens if the minimum is greater than the maximum?</strong><br>
+        The tool displays an error and asks you to correct the range.
+      </p>
+
+      <p>
+        <strong>6. Can I generate negative numbers?</strong><br>
+        Yes. You can enter negative whole numbers as the minimum
+        or maximum values.
+      </p>
+
+      <p>
+        <strong>7. Can I copy the generated numbers?</strong><br>
+        Yes. Select Copy Numbers after generating a result.
+      </p>
+
+      <p>
+        <strong>8. Is generation history saved permanently?</strong><br>
+        No. History is kept only while the current page remains open.
+      </p>
+
+      <p>
+        <strong>9. Is this generator suitable for security keys?</strong><br>
+        No. Use a cryptographically secure random generator
+        for passwords, security keys and sensitive applications.
+      </p>
+
+      <p>
+        <strong>10. Does this tool work on mobile phones?</strong><br>
+        Yes. The page is designed to adjust to mobile screens
+        and desktop browsers.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Summary</h2>
+
+      <p>
+        The TOOLVERSE Random Number Generator makes it easy to
+        generate one or more whole numbers within a chosen range.
+        Enter the minimum and maximum values, select the quantity
+        and optionally enable unique numbers to avoid duplicates.
+        Copy your results, generate another set or review recent
+        generations in the history section.
+      </p>
+
+      <p>
+        This free browser-based tool is intended for everyday
+        activities, simple games and practice tasks. It should
+        not be used as a replacement for secure random number
+        generation in security-sensitive applications.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+        <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+  <script>
+    const minimumInput = document.getElementById("minimum");
+    const maximumInput = document.getElementById("maximum");
+    const quantityInput = document.getElementById("quantity");
+    const uniqueCheckbox = document.getElementById("uniqueNumbers");
+
+    const generateButton = document.getElementById("generateButton");
+    const copyButton = document.getElementById("copyButton");
+    const againButton = document.getElementById("againButton");
+
+    const clearHistoryButton =
+      document.getElementById("clearHistoryButton");
+
+    const message = document.getElementById("message");
+    const result = document.getElementById("result");
+    const numberDisplay = document.getElementById("numberDisplay");
+    const historyList = document.getElementById("historyList");
+
+    let currentNumbers = [];
+    let history = [];
+
+    function showMessage(text, type = "error") {
+      message.textContent = text;
+      message.style.color =
+        type === "success" ? "#15803d" : "#dc2626";
+    }
+
+    function validateInputs() {
+      const minimumText = minimumInput.value.trim();
+      const maximumText = maximumInput.value.trim();
+      const quantityText = quantityInput.value.trim();
+
+      if (
+        minimumText === "" ||
+        maximumText === "" ||
+        quantityText === ""
+      ) {
+        return {
+          error: "Please fill in all three fields."
+        };
+      }
+
+      const minimum = Number(minimumText);
+      const maximum = Number(maximumText);
+      const quantity = Number(quantityText);
+
+      if (
+        !Number.isSafeInteger(minimum) ||
+        !Number.isSafeInteger(maximum)
+      ) {
+        return {
+          error: "Please enter valid whole numbers for the range."
+        };
+      }
+
+      if (minimum > maximum) {
+        return {
+          error: "Minimum number cannot be greater than maximum number."
+        };
+      }
+
+      if (
+        !Number.isSafeInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 100
+      ) {
+        return {
+          error: "Quantity must be between 1 and 100."
+        };
+      }
+
+      const availableNumbers = maximum - minimum + 1;
+
+      if (
+        !Number.isSafeInteger(availableNumbers) ||
+        availableNumbers < 1
+      ) {
+        return {
+          error: "The selected number range is too large."
+        };
+      }
+
+      if (
+        uniqueCheckbox.checked &&
+        quantity > availableNumbers
+      ) {
+        return {
+          error: "Not enough numbers in this range for unique results."
+        };
+      }
+
+      return {
+        minimum,
+        maximum,
+        quantity,
+        availableNumbers
+      };
+    }
+
+    function randomInteger(minimum, maximum) {
+      return Math.floor(
+        Math.random() * (maximum - minimum + 1)
+      ) + minimum;
+    }
+
+    function generateUniqueNumbers(minimum, maximum, quantity) {
+      const selected = new Set();
+
+      while (selected.size < quantity) {
+        selected.add(randomInteger(minimum, maximum));
+      }
+
+      return Array.from(selected);
+    }
+
+    function generateNumbers() {
+      message.textContent = "";
+
+      const settings = validateInputs();
+
+      if (settings.error) {
+        result.style.display = "none";
+        currentNumbers = [];
+        message.textContent = settings.error;
+        return;
+      }
+
+      const {
+        minimum,
+        maximum,
+        quantity
+      } = settings;
+
+      let numbers;
+
+      if (uniqueCheckbox.checked) {
+        numbers = generateUniqueNumbers(
+          minimum,
+          maximum,
+          quantity
+        );
+      } else {
+        numbers = [];
+
+        for (let i = 0; i < quantity; i++) {
+          numbers.push(
+            randomInteger(minimum, maximum)
+          );
+        }
+      }
+
+      currentNumbers = numbers;
+
+      numberDisplay.textContent = numbers.join(", ");
+      result.style.display = "block";
+
+      addToHistory(numbers);
+
+      showMessage("Random numbers generated successfully.", "success");
+    }
+
+    function addToHistory(numbers) {
+      history.unshift(numbers.join(", "));
+
+      if (history.length > 10) {
+        history.pop();
+      }
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = "";
+
+      if (history.length === 0) {
+        const emptyItem = document.createElement("li");
+
+        emptyItem.className = "empty-history";
+        emptyItem.textContent = "No numbers generated yet.";
+
+        historyList.appendChild(emptyItem);
+        return;
+      }
+
+      history.forEach((item, index) => {
+        const listItem = document.createElement("li");
+
+        listItem.textContent =
+          "Generation " + (index + 1) + ": " + item;
+
+        historyList.appendChild(listItem);
+      });
+    }
+
+    async function copyNumbers() {
+      if (currentNumbers.length === 0) {
+        showMessage("Generate numbers before copying.");
+        return;
+      }
+
+      const text = currentNumbers.join(", ");
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+
+          temporaryInput.value = text;
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+
+          if (!copied) {
+            throw new Error("Copy unavailable");
+          }
+        }
+
+        showMessage("Numbers copied successfully.", "success");
+      } catch (error) {
+        showMessage(
+          "Copy unavailable. Please select and copy the numbers manually."
+        );
+      }
+    }
+
+    function clearHistory() {
+      history = [];
+      renderHistory();
+
+      showMessage("Generation history cleared.", "success");
+    }
+
+    generateButton.addEventListener("click", generateNumbers);
+    againButton.addEventListener("click", generateNumbers);
+    copyButton.addEventListener("click", copyNumbers);
+    clearHistoryButton.addEventListener("click", clearHistory);
+
+    renderHistory();
+  </script>
+
+  <script src="../common/theme.js"></script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   
+   
+   <!--=========================================-->
+   
+</body>
+</html>

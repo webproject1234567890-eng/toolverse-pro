@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Truth or Dare Game - TOOLVERSE</title>
+<meta name="description" content="Play Truth or Dare online with friends and family. Explore friendly questions and safe challenges in Hindi and English with TOOLVERSE.">
+<meta name="keywords" content="truth or dare, truth or dare game, truth questions, dare challenges, hindi truth or dare, english truth or dare, friends party game">
+<meta name="author" content="TOOLVERSE">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://toolverse-pro.pages.dev/tools/truth-or-dare.html">
+
+<meta property="og:title" content="Truth or Dare Game - TOOLVERSE">
+<meta property="og:description" content="Enjoy a friendly Truth or Dare game with questions and safe challenges.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolverse-pro.pages.dev/tools/truth-or-dare.html">
+<meta name="twitter:card" content="summary">
+
+<script>
+(function () {
+    try {
+        const saved = localStorage.getItem("toolverse-theme");
+        if (saved === "dark" || saved === "light") {
+            document.documentElement.setAttribute("data-theme", saved);
+        }
+    } catch (e) {}
+})();
+</script>
+
+<link rel="stylesheet" href="../common/theme.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    background: #f4f8ff;
+    color: #172b4d;
+    line-height: 1.6;
+}
+body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+.wrapper {
+    max-width: 760px;
+    margin: 18px auto 35px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #1769d2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.game-card,
+.content-section {
+    background: #fff;
+    border: 1px solid #dce8f6;
+    border-radius: 15px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px rgba(30,80,140,.05);
+}
+
+h1 {
+    text-align: center;
+    color: #1e40af;
+    font-size: 29px;
+    margin: 0;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin: 8px 0 22px;
+    font-size: 14px;
+}
+
+
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbdcf0;
+    border-radius: 9px;
+    background: #fff;
+    color: #172b4d;
+    font-size: 16px;
+}
+
+.choice-buttons,
+.action-buttons,
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+}
+
+.choice-buttons {
+    margin: 19px 0;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 15px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.truth-btn {
+    background: #2563eb;
+    color: #fff;
+}
+
+.dare-btn {
+    background: #7c3aed;
+    color: #fff;
+}
+
+.prompt-box {
+    min-height: 205px;
+    padding: 22px 17px;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    background: #eff6ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.prompt-type {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.prompt-hindi {
+    font-size: 19px;
+    font-weight: bold;
+    color: #172b4d;
+    margin: 12px 0 5px;
+}
+
+.prompt-english {
+    font-size: 15px;
+    color: #475569;
+    margin: 5px 0;
+}
+
+.prompt-placeholder {
+    color: #64748b;
+}
+
+.action-buttons {
+    margin-top: 15px;
+}
+
+.next-btn {
+    background: #1769d2;
+    color: #fff;
+}
+
+.copy-btn {
+    background: #e8f1fc;
+    color: #1769d2;
+}
+
+.skip-btn {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.reset-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status {
+    min-height: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #2563eb;
+}
+
+.stats {
+    margin-top: 12px;
+}
+
+.stat {
+    background: #f8fbff;
+    border: 1px solid #dce8f6;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: #1e40af;
+    font-size: 22px;
+}
+
+.stat span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.safety-note {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 7px;
+    padding: 13px;
+    margin-top: 17px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.content-section h2 {
+    color: #1e40af;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.content-section h3 {
+    color: #1d4ed8;
+    font-size: 17px;
+}
+
+.content-section p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.faq-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.faq-item:last-child {
+    border-bottom: 0;
+}
+
+.faq-item h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.faq-item p {
+    margin: 0;
+}
+
+footer {
+    max-width: 760px;
+    margin: 20px auto;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    padding: 15px;
+}
+
+footer a {
+    color: #2563eb;
+    text-decoration: none;
+    margin: 5px 8px;
+}
+
+html[data-theme="dark"] body {
+    background: #0f172a !important;
+    color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .game-card,
+html[data-theme="dark"] .content-section {
+    background: #172338 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] .content-section h2 {
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .content-section p,
+html[data-theme="dark"] .faq-item p {
+    color: #aebed2 !important;
+}
+
+html[data-theme="dark"] select,
+html[data-theme="dark"] .stat {
+    background: #223650 !important;
+    border-color: #475569 !important;
+    color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .prompt-box,
+html[data-theme="dark"] .safety-note {
+    background: #223650 !important;
+    border-color: #475569 !important;
+    color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .prompt-hindi {
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .prompt-english,
+html[data-theme="dark"] .prompt-placeholder {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .stat strong {
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .stat span,
+html[data-theme="dark"] footer {
+    color: #aebed2 !important;
+}
+
+html[data-theme="dark"] .faq-item {
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .copy-btn,
+html[data-theme="dark"] .skip-btn {
+    background: #334155 !important;
+    color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] footer a,
+html[data-theme="dark"] .back-link {
+    color: #93c5fd !important;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 11px;
+    }
+
+    .game-card,
+    .content-section {
+        padding: 17px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .prompt-hindi {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrapper">
+
+<a class="back-link" href="../index.html">← Back to Home</a>
+
+<section class="game-card">
+
+    <h1>Truth or Dare</h1>
+
+    <p class="subtitle">
+        Choose a prompt, have fun and enjoy the game with your group.
+    </p>
+    
+
+
+    <label for="gameMode">Choose Game Mode</label>
+
+    <select id="gameMode">
+        <option value="mixed">Mixed Mode</option>
+        <option value="friends">Friends Mode</option>
+        <option value="funny">Funny Mode</option>
+        <option value="easy">Easy Mode</option>
+    </select>
+
+    <div class="choice-buttons">
+        <button type="button" class="truth-btn" id="truthButton">Truth</button>
+        <button type="button" class="dare-btn" id="dareButton">Dare</button>
+    </div>
+
+    <div class="prompt-box" aria-live="polite">
+        <div class="prompt-type" id="promptType">READY TO PLAY</div>
+        <p class="prompt-placeholder" id="promptPlaceholder">
+            Choose Truth or Dare to get your first prompt.
+        </p>
+        <p class="prompt-hindi" id="promptHindi"></p>
+        <p class="prompt-english" id="promptEnglish"></p>
+    </div>
+
+    <div class="action-buttons">
+        <button type="button" class="next-btn" id="nextButton">Next Prompt</button>
+        <button type="button" class="copy-btn" id="copyButton">Copy Prompt</button>
+        <button type="button" class="skip-btn" id="skipButton">Skip</button>
+        <button type="button" class="reset-btn" id="resetButton">Reset Game</button>
+    </div>
+
+    <p class="status" id="statusMessage" role="status"></p>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="usedCount">0</strong>
+            <span>Prompts Used</span>
+        </div>
+        <div class="stat">
+            <strong id="remainingCount">1000</strong>
+            <span>Prompts Remaining</span>
+        </div>
+    </div>
+
+    <div class="safety-note">
+        <strong>Friendly reminder:</strong>
+        Every question and challenge is optional. Anyone can skip
+        or stop playing. Respect everyone's comfort and privacy.
+    </div>
+
+</section>
+
+<section class="content-section">
+    <h2>Truth Questions</h2>
+    <p>Choose a question and answer only if you feel comfortable.</p>
+</section>
+
+<script>
+const truthQuestions = [
+{en:"What is one skill you would love to learn this year?",hi:"इस साल आप कौन-सी नई skill सीखना चाहेंगे?",mode:["mixed","friends","easy"]},
+{en:"Which simple moment from this week made you smile?",hi:"इस हफ्ते का कौन-सा छोटा पल आपको मुस्कुराने पर मजबूर कर गया?",mode:["mixed","friends","easy"]},
+{en:"If you could spend a day learning from an expert, what would you learn?",hi:"अगर आप एक दिन किसी expert से सीख सकें, तो क्या सीखना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is the most interesting thing you have learned recently?",hi:"हाल ही में आपने सबसे दिलचस्प चीज़ क्या सीखी?",mode:["mixed","easy"]},
+{en:"Which fictional place would you most like to visit?",hi:"आप किस काल्पनिक जगह पर घूमने जाना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is a food combination you enjoy that others might find unusual?",hi:"आपको खाने का कौन-सा ऐसा combination पसंद है जो दूसरों को अजीब लग सकता है?",mode:["mixed","funny"]},
+{en:"Which everyday task would you make easier if you could invent a machine?",hi:"अगर आप कोई मशीन बना सकें, तो रोज़ का कौन-सा काम आसान करेंगे?",mode:["mixed","friends"]},
+{en:"What is one thing you are grateful for today?",hi:"आज आप किस एक चीज़ के लिए आभारी हैं?",mode:["mixed","easy"]},
+{en:"Which book, film or show would you recommend to a friend?",hi:"आप अपने दोस्त को कौन-सी किताब, फिल्म या शो recommend करेंगे?",mode:["mixed","friends"]},
+{en:"If your life had a theme song, what kind of song would it be?",hi:"अगर आपकी ज़िंदगी का theme song होता, तो वह कैसा गाना होता?",mode:["mixed","funny"]},
+{en:"What is a small goal you hope to achieve soon?",hi:"आप जल्द ही कौन-सा छोटा लक्ष्य पूरा करना चाहते हैं?",mode:["mixed","easy"]},
+{en:"Which animal do you think would make the funniest teacher?",hi:"आपके हिसाब से कौन-सा जानवर सबसे मज़ेदार teacher बनेगा?",mode:["mixed","funny"]},
+{en:"What is your favourite way to relax after a busy day?",hi:"व्यस्त दिन के बाद आराम करने का आपका पसंदीदा तरीका क्या है?",mode:["mixed","easy"]},
+{en:"If you could design a new festival, what would people celebrate?",hi:"अगर आप कोई नया त्योहार बना सकें, तो लोग किस बात का जश्न मनाएँगे?",mode:["mixed","friends"]},
+{en:"Which subject would you make more interesting with a creative activity?",hi:"आप किस विषय को creative activity से ज़्यादा interesting बनाना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is one quality you admire in a good friend?",hi:"एक अच्छे दोस्त की कौन-सी खूबी आपको सबसे ज़्यादा पसंद है?",mode:["mixed","friends","easy"]},
+{en:"Which sound instantly reminds you of a pleasant place?",hi:"कौन-सी आवाज़ आपको किसी अच्छी जगह की याद दिलाती है?",mode:["mixed","easy"]},
+{en:"If you could create a cartoon character, what would its personality be?",hi:"अगर आप cartoon character बना सकें, तो उसका स्वभाव कैसा होगा?",mode:["mixed","funny"]},
+{en:"What is something you once found difficult but can do more easily now?",hi:"कौन-सा काम पहले आपको मुश्किल लगता था, लेकिन अब आसान लगता है?",mode:["mixed","friends"]},
+{en:"Which outdoor activity would you like to try with your friends?",hi:"आप दोस्तों के साथ कौन-सी outdoor activity आज़माना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is the funniest name you can think of for a pet penguin?",hi:"एक पालतू penguin के लिए आपके दिमाग में सबसे मज़ेदार नाम क्या आएगा?",mode:["mixed","funny"]},
+{en:"If you could add one subject to every school timetable, what would it be?",hi:"अगर आप हर school timetable में एक विषय जोड़ सकें, तो वह क्या होगा?",mode:["mixed","friends"]},
+{en:"Which smell reminds you of a happy memory?",hi:"कौन-सी खुशबू आपको किसी अच्छी याद की याद दिलाती है?",mode:["mixed","easy"]},
+{en:"What would you name a tiny planet discovered by you?",hi:"अगर आपको एक छोटा ग्रह मिले, तो आप उसका क्या नाम रखेंगे?",mode:["mixed","funny"]},
+{en:"What is one creative project you would enjoy making?",hi:"आप कौन-सा creative project बनाना पसंद करेंगे?",mode:["mixed","friends"]},
+{en:"Which game did you enjoy playing when you were younger?",hi:"जब आप छोटे थे, तब कौन-सा game खेलना पसंद करते थे?",mode:["mixed","friends","easy"]},
+{en:"If you could become an expert at repairing one thing, what would it be?",hi:"अगर आप किसी एक चीज़ की repair करने में expert बन सकें, तो वह क्या होगी?",mode:["mixed","friends"]},
+{en:"What is a kind action someone did that you still remember?",hi:"किसी ने आपके लिए कौन-सा अच्छा काम किया था जो आपको आज भी याद है?",mode:["mixed","friends"]},
+{en:"Which fictional character would make the best travel companion?",hi:"कौन-सा काल्पनिक किरदार सबसे अच्छा travel companion बनेगा?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to teach someone else?",hi:"आप किसी दूसरे व्यक्ति को कौन-सी चीज़ सिखाना चाहेंगे?",mode:["mixed","easy"]},
+{en:"If you opened a small shop, what would you sell?",hi:"अगर आप एक छोटी दुकान खोलें, तो उसमें क्या बेचेंगे?",mode:["mixed","friends"]},
+{en:"Which type of weather helps you feel most comfortable?",hi:"किस तरह का मौसम आपको सबसे ज़्यादा अच्छा लगता है?",mode:["mixed","easy"]},
+{en:"What is the most unusual dream destination you can imagine?",hi:"आपकी कल्पना में सबसे अनोखी घूमने की जगह कौन-सी है?",mode:["mixed","friends"]},
+{en:"If you could give a helpful invention to every student, what would it do?",hi:"अगर आप हर विद्यार्थी को एक उपयोगी invention दे सकें, तो वह क्या करेगा?",mode:["mixed","friends"]},
+{en:"What is a funny misunderstanding you have heard about?",hi:"आपने कौन-सी मज़ेदार गलतफहमी के बारे में सुना है?",mode:["mixed","funny"]},
+{en:"Which musical instrument would you like to try playing?",hi:"आप कौन-सा musical instrument बजाना सीखना चाहेंगे?",mode:["mixed","easy"]},
+{en:"What would you put inside your ideal reading corner?",hi:"आप अपने पसंदीदा reading corner में क्या-क्या रखना चाहेंगे?",mode:["mixed","friends"]},
+{en:"If you could make one boring task entertaining, which task would you choose?",hi:"अगर आप किसी उबाऊ काम को मज़ेदार बना सकें, तो कौन-सा काम चुनेंगे?",mode:["mixed","funny"]},
+{en:"Which three words describe your ideal weekend?",hi:"आपके ideal weekend को कौन-से तीन शब्द describe करेंगे?",mode:["mixed","easy"]},
+{en:"What is one thing you would like to build with your own hands?",hi:"आप अपने हाथों से कौन-सी चीज़ बनाना चाहेंगे?",mode:["mixed","friends"]},
+{en:"If you could ask a scientist one question, what would you ask?",hi:"अगर आप किसी scientist से एक सवाल पूछ सकें, तो क्या पूछेंगे?",mode:["mixed","friends"]},
+{en:"Which fictional creature would be a surprisingly good neighbour?",hi:"कौन-सा काल्पनिक जीव एक अच्छा पड़ोसी साबित हो सकता है?",mode:["mixed","funny"]},
+{en:"What is a simple activity that helps you concentrate?",hi:"कौन-सी आसान activity आपको ध्यान लगाने में मदद करती है?",mode:["mixed","easy"]},
+{en:"If you could rename one day of the week, what name would you choose?",hi:"अगर आप हफ्ते के किसी एक दिन का नाम बदल सकें, तो क्या नाम रखेंगे?",mode:["mixed","funny"]},
+{en:"Which local place would you like more people to discover?",hi:"आपके इलाके की कौन-सी जगह है जिसे आप चाहते हैं कि ज़्यादा लोग जानें?",mode:["mixed","friends"]},
+{en:"What is one positive change you would make to your daily routine?",hi:"आप अपनी रोज़ की दिनचर्या में कौन-सा अच्छा बदलाव करना चाहेंगे?",mode:["mixed","easy"]},
+{en:"If you could create a new flavour of juice, what would it taste like?",hi:"अगर आप juice का नया flavour बना सकें, तो उसका स्वाद कैसा होगा?",mode:["mixed","funny"]},
+{en:"Which skill do you think every person should have a chance to learn?",hi:"आपके हिसाब से हर व्यक्ति को कौन-सी skill सीखने का मौका मिलना चाहिए?",mode:["mixed","friends"]},
+{en:"What is a memory that makes you appreciate your family or friends?",hi:"कौन-सी याद आपको अपने परिवार या दोस्तों की अहमियत समझाती है?",mode:["mixed","friends"]},
+{en:"If you could spend an afternoon in a museum, what topic would you choose?",hi:"अगर आप museum में एक दोपहर बिता सकें, तो किस विषय की प्रदर्शनी देखेंगे?",mode:["mixed","easy"]},
+{en:"What would be the first feature of your dream community park?",hi:"आपके सपनों के community park की पहली खासियत क्या होगी?",mode:["mixed","friends"]},
+{en:"What would you do if you had a completely free day with no plans?",hi:"अगर आपके पास बिना किसी plan के पूरा खाली दिन हो, तो आप क्या करेंगे?",mode:["mixed","easy"]},
+{en:"Which invention do you think changed everyday life the most?",hi:"आपके हिसाब से किस आविष्कार ने रोज़मर्रा की ज़िंदगी को सबसे ज़्यादा बदला?",mode:["mixed","friends"]},
+{en:"What is one thing you would like to improve about your study routine?",hi:"आप अपनी पढ़ाई की दिनचर्या में कौन-सी एक चीज़ सुधारना चाहेंगे?",mode:["mixed","easy"]},
+{en:"If you could create a new board game, what would its main rule be?",hi:"अगर आप नया board game बना सकें, तो उसका मुख्य नियम क्या होगा?",mode:["mixed","friends"]},
+{en:"Which fictional animal would you choose as a friendly companion?",hi:"आप किस काल्पनिक जानवर को अपना दोस्त बनाना चाहेंगे?",mode:["mixed","funny"]},
+{en:"What is the most interesting place you have ever visited?",hi:"आपने अब तक सबसे दिलचस्प जगह कौन-सी देखी है?",mode:["mixed","friends"]},
+{en:"If you could instantly learn one language, which would you choose?",hi:"अगर आप तुरंत एक भाषा सीख सकें, तो कौन-सी भाषा चुनेंगे?",mode:["mixed","easy"]},
+{en:"What is a simple thing that can make your day better?",hi:"कौन-सी छोटी-सी चीज़ आपका दिन बेहतर बना सकती है?",mode:["mixed","easy"]},
+{en:"Which famous inventor would you like to meet and why?",hi:"आप किस प्रसिद्ध आविष्कारक से मिलना चाहेंगे और क्यों?",mode:["mixed","friends"]},
+{en:"If your school had a mascot, what should it be?",hi:"अगर आपके स्कूल का एक mascot हो, तो वह क्या होना चाहिए?",mode:["mixed","funny"]},
+
+{en:"What is one hobby you would like to try during a holiday?",hi:"छुट्टियों में आप कौन-सा नया शौक आज़माना चाहेंगे?",mode:["mixed","easy"]},
+{en:"Which fictional character would make the funniest class monitor?",hi:"कौन-सा काल्पनिक किरदार सबसे मज़ेदार class monitor बनेगा?",mode:["mixed","funny"]},
+{en:"What is something you enjoy creating with your imagination?",hi:"आप अपनी कल्पना से क्या बनाना पसंद करते हैं?",mode:["mixed","friends"]},
+{en:"If you could improve one public place in your town, what would you change?",hi:"अगर आप अपने शहर की किसी सार्वजनिक जगह को बेहतर बना सकें, तो क्या बदलेंगे?",mode:["mixed","friends"]},
+{en:"Which subject would you teach if you were a teacher for one day?",hi:"अगर आप एक दिन के लिए teacher बनें, तो कौन-सा विषय पढ़ाएँगे?",mode:["mixed","easy"]},
+{en:"What is the funniest name you can invent for a talking refrigerator?",hi:"बात करने वाले refrigerator के लिए आप सबसे मज़ेदार नाम क्या रखेंगे?",mode:["mixed","funny"]},
+{en:"What kind of adventure would you like to experience in a story?",hi:"कहानी में आप किस तरह का adventure अनुभव करना चाहेंगे?",mode:["mixed","friends"]},
+{en:"Which everyday object do you think deserves a holiday?",hi:"आपके हिसाब से किस रोज़मर्रा की चीज़ के नाम पर छुट्टी होनी चाहिए?",mode:["mixed","funny"]},
+{en:"What is one thing you have learned from a mistake?",hi:"आपने अपनी किसी गलती से कौन-सी एक बात सीखी है?",mode:["mixed","easy"]},
+{en:"If you could design your own library, what special feature would it have?",hi:"अगर आप अपनी library design करें, तो उसमें कौन-सी खास सुविधा होगी?",mode:["mixed","friends"]},
+
+{en:"Which natural place would you most like to explore?",hi:"आप किस प्राकृतिक जगह को सबसे ज़्यादा घूमना चाहेंगे?",mode:["mixed","easy"]},
+{en:"What would you call a robot that helps with homework?",hi:"होमवर्क में मदद करने वाले robot का नाम क्या रखेंगे?",mode:["mixed","funny"]},
+{en:"Which sport would you like to understand better?",hi:"आप किस खेल को और अच्छी तरह समझना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is a tradition you think is worth keeping alive?",hi:"आपके हिसाब से कौन-सी परंपरा आगे भी जारी रहनी चाहिए?",mode:["mixed","friends"]},
+{en:"If you could add one feature to a bicycle, what would it be?",hi:"अगर आप bicycle में एक सुविधा जोड़ सकें, तो वह क्या होगी?",mode:["mixed","funny"]},
+{en:"Which fictional vehicle would you love to travel in?",hi:"आप किस काल्पनिक वाहन में यात्रा करना चाहेंगे?",mode:["mixed","funny"]},
+{en:"What is one topic you could talk about for a long time?",hi:"किस विषय पर आप लंबे समय तक बात कर सकते हैं?",mode:["mixed","friends"]},
+{en:"If you could organise a community event, what would it celebrate?",hi:"अगर आप community event आयोजित करें, तो उसमें किस बात का जश्न मनाएँगे?",mode:["mixed","friends"]},
+{en:"What is your favourite way to spend a quiet evening?",hi:"शांत शाम बिताने का आपका पसंदीदा तरीका क्या है?",mode:["mixed","easy"]},
+{en:"Which vegetable would be the funniest superhero?",hi:"आपके हिसाब से कौन-सी सब्ज़ी सबसे मज़ेदार superhero बनेगी?",mode:["mixed","funny"]},
+
+{en:"What would you put in a time capsule for people in the future?",hi:"भविष्य के लोगों के लिए time capsule में आप क्या रखेंगे?",mode:["mixed","friends"]},
+{en:"Which skill would help you most in everyday life?",hi:"रोज़मर्रा की ज़िंदगी में कौन-सी skill आपके सबसे ज़्यादा काम आएगी?",mode:["mixed","easy"]},
+{en:"If you could create a new school club, what would it focus on?",hi:"अगर आप नया school club बनाएँ, तो वह किस विषय पर होगा?",mode:["mixed","friends"]},
+{en:"What is the strangest imaginary job you can invent?",hi:"आप अपनी कल्पना से सबसे अजीब नौकरी कौन-सी बना सकते हैं?",mode:["mixed","funny"]},
+{en:"Which planet would you choose to study first?",hi:"आप सबसे पहले किस ग्रह के बारे में अध्ययन करना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is one small act of kindness everyone could try?",hi:"हर व्यक्ति कौन-सा छोटा-सा अच्छा काम कर सकता है?",mode:["mixed","easy"]},
+{en:"If you had a personal library of only ten books, what kind would you choose?",hi:"अगर आपकी निजी library में केवल दस किताबें हों, तो आप किस तरह की किताबें चुनेंगे?",mode:["mixed","friends"]},
+{en:"Which cartoon world would be the most interesting to explore?",hi:"किस cartoon की दुनिया घूमने के लिए सबसे दिलचस्प होगी?",mode:["mixed","funny"]},
+{en:"What is a sound you find especially relaxing?",hi:"कौन-सी आवाज़ आपको खास तौर पर सुकून देती है?",mode:["mixed","easy"]},
+{en:"If you could invent a new school subject, what would students learn?",hi:"अगर आप नया school subject बनाएँ, तो विद्यार्थी उसमें क्या सीखेंगे?",mode:["mixed","friends"]},
+
+{en:"What is one thing you would like to make more environmentally friendly?",hi:"आप किस एक चीज़ को पर्यावरण के लिए और बेहतर बनाना चाहेंगे?",mode:["mixed","friends"]},
+{en:"Which imaginary restaurant would you most like to visit?",hi:"आप किस काल्पनिक restaurant में जाना चाहेंगे?",mode:["mixed","funny"]},
+{en:"What is the best advice you have heard about learning?",hi:"सीखने के बारे में आपने सबसे अच्छी सलाह क्या सुनी है?",mode:["mixed","easy"]},
+{en:"If you could give a name to a newly discovered star, what would it be?",hi:"अगर आप खोजे गए नए तारे का नाम रख सकें, तो क्या रखेंगे?",mode:["mixed","friends"]},
+{en:"Which household object would be the best dance partner?",hi:"घर की कौन-सी चीज़ सबसे मज़ेदार dance partner बनेगी?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to understand about the ocean?",hi:"समुद्र के बारे में आप कौन-सी एक बात समझना चाहेंगे?",mode:["mixed","friends"]},
+{en:"Which festival activity do you enjoy the most?",hi:"त्योहारों की कौन-सी activity आपको सबसे ज़्यादा पसंद है?",mode:["mixed","easy"]},
+{en:"If you could create a new emoji, what would it show?",hi:"अगर आप नया emoji बना सकें, तो उसमें क्या दिखेगा?",mode:["mixed","funny"]},
+{en:"What is a creative way to reuse an old notebook?",hi:"पुरानी notebook को दोबारा इस्तेमाल करने का एक creative तरीका क्या हो सकता है?",mode:["mixed","friends"]},
+{en:"Which fictional teacher would make lessons the most entertaining?",hi:"कौन-सा काल्पनिक teacher पढ़ाई को सबसे मज़ेदार बना देगा?",mode:["mixed","funny"]},
+
+{en:"What is one place you would like to visit again?",hi:"आप किस जगह पर दोबारा जाना चाहेंगे?",mode:["mixed","easy"]},
+{en:"If you could design a playground, what unusual feature would you add?",hi:"अगर आप playground design करें, तो कौन-सी अनोखी सुविधा जोड़ेंगे?",mode:["mixed","friends"]},
+{en:"What is a useful fact you think everyone should know?",hi:"आपके हिसाब से हर व्यक्ति को कौन-सी उपयोगी जानकारी पता होनी चाहिए?",mode:["mixed","friends"]},
+{en:"Which animal would be the funniest news anchor?",hi:"कौन-सा जानवर सबसे मज़ेदार news anchor बनेगा?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to practise more often?",hi:"आप किस एक चीज़ का अभ्यास और ज़्यादा करना चाहेंगे?",mode:["mixed","easy"]},
+{en:"If you could create a museum about one hobby, what would it show?",hi:"अगर आप किसी एक शौक पर museum बनाएँ, तो उसमें क्या दिखाएँगे?",mode:["mixed","friends"]},
+{en:"What would be the title of a book about your imaginary adventures?",hi:"आपके काल्पनिक adventures पर किताब का title क्या होगा?",mode:["mixed","funny"]},
+{en:"Which kind of puzzle do you enjoy solving most?",hi:"आपको किस तरह की पहेली हल करना सबसे ज़्यादा पसंद है?",mode:["mixed","easy"]},
+{en:"What is one improvement that would make public transport better?",hi:"सार्वजनिक परिवहन को बेहतर बनाने के लिए आप कौन-सा बदलाव करेंगे?",mode:["mixed","friends"]},
+{en:"If a friendly alien visited your home, what would you show it first?",hi:"अगर कोई दोस्ताना alien आपके घर आए, तो आप उसे सबसे पहले क्या दिखाएँगे?",mode:["mixed","funny"]},
+
+{en:"What is something you would like to learn from an older family member?",hi:"आप परिवार के किसी बड़े सदस्य से क्या सीखना चाहेंगे?",mode:["mixed","friends"]},
+{en:"Which colour combination would you use to decorate a dream room?",hi:"अपने सपनों के कमरे को सजाने के लिए आप कौन-से रंग चुनेंगे?",mode:["mixed","easy"]},
+{en:"What is one rule you would introduce for a fair and friendly game?",hi:"एक निष्पक्ष और दोस्ताना खेल के लिए आप कौन-सा नियम बनाएँगे?",mode:["mixed","friends"]},
+{en:"Which fictional food would you like to taste?",hi:"आप किस काल्पनिक खाने का स्वाद चखना चाहेंगे?",mode:["mixed","funny"]},
+{en:"What is a good way to welcome someone new into a group?",hi:"किसी नए व्यक्ति का समूह में स्वागत करने का अच्छा तरीका क्या है?",mode:["mixed","friends"]},
+{en:"If you could create a machine for one daily chore, what would it do?",hi:"अगर आप रोज़ के किसी काम के लिए मशीन बनाएँ, तो वह क्या करेगी?",mode:["mixed","funny"]},
+{en:"Which historical period would you like to learn more about?",hi:"आप इतिहास के किस काल के बारे में और जानना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is one thing that makes a classroom comfortable for learning?",hi:"कक्षा में पढ़ाई के लिए कौन-सी चीज़ माहौल को अच्छा बनाती है?",mode:["mixed","easy"]},
+{en:"If you could make a documentary, what would its subject be?",hi:"अगर आप documentary बनाएँ, तो उसका विषय क्या होगा?",mode:["mixed","friends"]},
+{en:"What would you name a friendly monster who loves gardening?",hi:"बागवानी पसंद करने वाले दोस्ताना monster का नाम क्या रखेंगे?",mode:["mixed","funny"]},
+
+{en:"What is one new recipe you would like to try making?",hi:"आप कौन-सी नई recipe बनाना सीखना चाहेंगे?",mode:["mixed","easy"]},
+{en:"Which kind of weather would be perfect for your favourite activity?",hi:"आपकी पसंदीदा activity के लिए कौन-सा मौसम सबसे अच्छा होगा?",mode:["mixed","easy"]},
+{en:"What is one way to make a group project more enjoyable?",hi:"Group project को और मज़ेदार बनाने का एक तरीका क्या है?",mode:["mixed","friends"]},
+{en:"If you could create a mascot for the Moon, what would it look like?",hi:"अगर आप चाँद के लिए mascot बनाएँ, तो वह कैसा दिखेगा?",mode:["mixed","funny"]},
+{en:"Which book genre would you like to explore next?",hi:"आप अगली बार किस तरह की किताब पढ़ना चाहेंगे?",mode:["mixed","easy"]},
+{en:"What is one thing you would include in a perfect picnic?",hi:"एक बेहतरीन picnic में आप कौन-सी चीज़ ज़रूर शामिल करेंगे?",mode:["mixed","friends"]},
+{en:"If you could give a friendly speech to the whole world, what would its message be?",hi:"अगर आप पूरी दुनिया को एक दोस्ताना संदेश दे सकें, तो वह क्या होगा?",mode:["mixed","friends"]},
+{en:"Which imaginary creature would be the best gardener?",hi:"कौन-सा काल्पनिक जीव सबसे अच्छा माली बनेगा?",mode:["mixed","funny"]},
+{en:"What is one thing that helps you stay organised?",hi:"व्यवस्थित रहने में आपकी कौन-सी चीज़ मदद करती है?",mode:["mixed","easy"]},
+{en:"What would you call a festival celebrating books and imagination?",hi:"किताबों और कल्पना का जश्न मनाने वाले त्योहार का नाम क्या रखेंगे?",mode:["mixed","friends"]},
+
+{en:"Which skill would you like to share with your friends?",hi:"आप अपने दोस्तों के साथ कौन-सी skill साझा करना चाहेंगे?",mode:["mixed","friends"]},
+{en:"What is a simple way to make someone feel included?",hi:"किसी को समूह का हिस्सा महसूस कराने का आसान तरीका क्या है?",mode:["mixed","easy"]},
+{en:"If you could create a new flavour of cake, what ingredients would it have?",hi:"अगर आप cake का नया flavour बनाएँ, तो उसमें कौन-सी सामग्री होगी?",mode:["mixed","funny"]},
+{en:"Which imaginary island would you like to explore and why?",hi:"आप किस काल्पनिक द्वीप को घूमना चाहेंगे और क्यों?",mode:["mixed","friends"]},
+{en:"What is one question you would ask a famous author?",hi:"आप किसी प्रसिद्ध लेखक से कौन-सा सवाल पूछेंगे?",mode:["mixed","friends"]},
+{en:"Which everyday sound could become a funny musical instrument?",hi:"रोज़मर्रा की कौन-सी आवाज़ मज़ेदार musical instrument बन सकती है?",mode:["mixed","funny"]},
+{en:"What is one habit that makes teamwork successful?",hi:"कौन-सी आदत teamwork को सफल बनाती है?",mode:["mixed","easy"]},
+{en:"If you could plan a day dedicated to creativity, what would people do?",hi:"अगर आप creativity को समर्पित एक दिन बनाएँ, तो लोग क्या करेंगे?",mode:["mixed","friends"]},
+{en:"Which fictional character would be the best space explorer?",hi:"कौन-सा काल्पनिक किरदार सबसे अच्छा space explorer बनेगा?",mode:["mixed","funny"]},
+{en:"What is one positive thing you hope to accomplish this month?",hi:"इस महीने आप कौन-सा अच्छा काम पूरा करना चाहते हैं?",mode:["mixed","easy"]},
+{en:"What is one thing you wish people understood about you?",hi:"Kaunsi ek baat hai jo tum chahte ho ki log tumhare baare mein samjhein?",mode:["mixed","friends"]},
+{en:"What is a small achievement you are proud of?",hi:"Tumhari kaunsi chhoti si achievement hai jis par tumhe garv hai?",mode:["mixed","easy"]},
+{en:"Have you ever pretended to understand something when you did not?",hi:"Kya tumne kabhi samajh na aane par bhi samajhne ka natak kiya hai?",mode:["mixed","funny"]},
+{en:"Which habit would you most like to change?",hi:"Apni kaunsi aadat tum sabse zyada badalna chahoge?",mode:["mixed","easy"]},
+{en:"What is the funniest misunderstanding you have experienced?",hi:"Tumhare saath hui sabse mazedaar galatfehmi kya thi?",mode:["mixed","funny"]},
+{en:"Have you ever forgotten someone's name right after meeting them?",hi:"Kya tum kisi se milne ke turant baad uska naam bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is something you are secretly very good at?",hi:"Aisi kaunsi cheez hai jisme tum chupke se bahut achhe ho?",mode:["mixed","friends"]},
+{en:"Which school subject do you find most interesting?",hi:"School ka kaunsa subject tumhe sabse interesting lagta hai?",mode:["mixed","easy"]},
+{en:"Have you ever laughed at a joke you did not understand?",hi:"Kya tum kabhi aisa joke sunkar hanse ho jo tumhe samajh hi nahi aaya?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to learn this year?",hi:"Is saal tum kaunsi ek nayi cheez seekhna chahoge?",mode:["mixed","easy"]},
+
+{en:"What is the most unusual food combination you enjoy?",hi:"Tumhe kaunsa sabse alag food combination pasand hai?",mode:["mixed","funny"]},
+{en:"Have you ever talked to yourself when nobody was around?",hi:"Kya tumne kabhi akele mein khud se baatein ki hain?",mode:["mixed","funny"]},
+{en:"What is a song you can listen to repeatedly?",hi:"Woh kaunsa gaana hai jise tum baar-baar sun sakte ho?",mode:["mixed","easy"]},
+{en:"Which fictional character do you relate to most?",hi:"Kis fictional character se tum khud ko sabse zyada juda hua mehsoos karte ho?",mode:["mixed","friends"]},
+{en:"What is something you often forget to do?",hi:"Woh kaunsi cheez hai jo tum aksar karna bhool jaate ho?",mode:["mixed","funny"]},
+{en:"Have you ever made up an excuse to avoid a boring activity?",hi:"Kya tumne kabhi boring kaam se bachne ke liye bahana banaya hai?",mode:["mixed","funny"]},
+{en:"What is your favourite way to spend a quiet afternoon?",hi:"Shaant dopahar bitane ka tumhara pasandida tareeka kya hai?",mode:["mixed","easy"]},
+{en:"What is one compliment you still remember?",hi:"Kaunsi ek tareef hai jo tumhe aaj bhi yaad hai?",mode:["mixed","friends"]},
+{en:"Have you ever waved back at someone who was waving at another person?",hi:"Kya tumne kabhi kisi ko apne liye haath hilate samajhkar jawab diya, jab woh kisi aur ko bula raha tha?",mode:["mixed","funny"]},
+{en:"Which app do you open most often?",hi:"Tum sabse zyada kaunsa app kholte ho?",mode:["mixed","easy"]},
+
+{en:"What is something you find difficult to say out loud?",hi:"Aisi kaunsi baat hai jise bolkar kehna tumhare liye mushkil hota hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten why you entered a room?",hi:"Kya tum kabhi kisi kamre mein jaakar bhool gaye ho ki wahan kyun aaye the?",mode:["mixed","funny"]},
+{en:"What is your favourite childhood game?",hi:"Bachpan ka tumhara sabse pasandida game kaunsa tha?",mode:["mixed","easy"]},
+{en:"Which fictional world would you like to visit?",hi:"Tum kis fictional duniya mein jaana pasand karoge?",mode:["mixed","friends"]},
+{en:"What is one thing that instantly improves your mood?",hi:"Kaunsi ek cheez tumhara mood turant achha kar deti hai?",mode:["mixed","easy"]},
+{en:"Have you ever practised a conversation before actually having it?",hi:"Kya tumne kabhi kisi se baat karne se pehle us conversation ki practice ki hai?",mode:["mixed","funny"]},
+{en:"What is the strangest dream you can remember?",hi:"Tumhe yaad rehne wala sabse ajeeb sapna kaunsa hai?",mode:["mixed","funny"]},
+{en:"What is one skill you admire in other people?",hi:"Doosre logon ki kaunsi ek skill tumhe sabse achhi lagti hai?",mode:["mixed","friends"]},
+{en:"Have you ever sent a message and immediately wished you could take it back?",hi:"Kya tumne kabhi message bhejne ke turant baad use wapas lene ka socha hai?",mode:["mixed","funny"]},
+{en:"What is your favourite thing about weekends?",hi:"Weekend ki tumhari sabse pasandida baat kya hai?",mode:["mixed","easy"]},
+
+{en:"What is one promise you want to make to yourself?",hi:"Aisa kaunsa ek vaada hai jo tum khud se karna chahte ho?",mode:["mixed","easy"]},
+{en:"Have you ever mistaken a stranger for someone you know?",hi:"Kya tumne kabhi kisi anjaan insaan ko apna jaan-pehchaan wala samjha hai?",mode:["mixed","funny"]},
+{en:"What is something you would never get bored of doing?",hi:"Aisa kaunsa kaam hai jise karte hue tum kabhi bore nahi hoge?",mode:["mixed","easy"]},
+{en:"Which season matches your personality best?",hi:"Kaunsa mausam tumhari personality se sabse zyada milta hai?",mode:["mixed","friends"]},
+{en:"What is one thing you wish you had more time for?",hi:"Kaunsi ek cheez ke liye tum chahte ho ki tumhare paas zyada waqt ho?",mode:["mixed","easy"]},
+{en:"Have you ever laughed at the wrong moment?",hi:"Kya tum kabhi galat waqt par hans pade ho?",mode:["mixed","funny"]},
+{en:"What is the most creative idea you have ever had?",hi:"Ab tak tumhare dimaag mein aaya sabse creative idea kya tha?",mode:["mixed","friends"]},
+{en:"What is one thing you would like to improve about your daily routine?",hi:"Apni daily routine ki kaunsi ek cheez tum sudharna chahoge?",mode:["mixed","easy"]},
+{en:"Have you ever forgotten to reply to a message for several days?",hi:"Kya tum kabhi kai din tak kisi message ka reply dena bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is your favourite memory from a family gathering?",hi:"Family gathering ki tumhari sabse pasandida yaad kya hai?",mode:["mixed","friends"]},
+
+{en:"What is something you believe you are getting better at?",hi:"Kaunsi cheez hai jisme tumhe lagta hai ki tum pehle se behtar ho rahe ho?",mode:["mixed","easy"]},
+{en:"Have you ever accidentally used the wrong word in a conversation?",hi:"Kya tumne kabhi baat karte waqt galti se galat shabd bol diya hai?",mode:["mixed","funny"]},
+{en:"Which person inspires you to work harder?",hi:"Kaunsa insaan tumhe aur mehnat karne ki prerna deta hai?",mode:["mixed","friends"]},
+{en:"What is one thing you would like to do without feeling nervous?",hi:"Kaunsa ek kaam tum bina ghabraaye karna chahoge?",mode:["mixed","easy"]},
+{en:"What is the funniest nickname you have ever heard?",hi:"Tumne ab tak suna hua sabse mazedaar nickname kaunsa hai?",mode:["mixed","funny"]},
+{en:"Have you ever forgotten the lyrics while singing your favourite song?",hi:"Kya tum apna favourite gaana gaate waqt uske lyrics bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is a place where you feel most relaxed?",hi:"Aisi kaunsi jagah hai jahan tumhe sabse zyada sukoon milta hai?",mode:["mixed","easy"]},
+{en:"Which board game or indoor game do you enjoy most?",hi:"Tumhe kaunsa board game ya indoor game sabse zyada pasand hai?",mode:["mixed","friends"]},
+{en:"What is one thing you wish you could explain better?",hi:"Kaunsi ek baat hai jise tum aur achhe se samjha paana chahte ho?",mode:["mixed","friends"]},
+{en:"Have you ever started laughing just because someone else was laughing?",hi:"Kya tum kabhi sirf isliye hansne lage kyunki koi aur hans raha tha?",mode:["mixed","funny"]},
+
+{en:"What is your favourite thing to create?",hi:"Tumhe apni pasand se kya banana sabse achha lagta hai?",mode:["mixed","easy"]},
+{en:"What is one decision you made that taught you something useful?",hi:"Tumhare kis ek faisle ne tumhe koi achhi seekh di?",mode:["mixed","friends"]},
+{en:"Have you ever worn something inside out without noticing?",hi:"Kya tumne kabhi bina dhyaan diye kapde ulte pehen liye hain?",mode:["mixed","funny"]},
+{en:"What is one topic you could talk about for hours?",hi:"Woh kaunsa topic hai jis par tum ghanton baat kar sakte ho?",mode:["mixed","friends"]},
+{en:"What is your favourite kind of weather?",hi:"Tumhe kis tarah ka mausam sabse zyada pasand hai?",mode:["mixed","easy"]},
+{en:"Have you ever searched for something that was already in your hand?",hi:"Kya tumne kabhi kisi cheez ko dhoonda hai jab woh tumhare haath mein hi thi?",mode:["mixed","funny"]},
+{en:"What is one thing you appreciate about your friends?",hi:"Apne doston ki kaunsi ek baat tumhe sabse achhi lagti hai?",mode:["mixed","friends"]},
+{en:"Which new hobby would you like to try?",hi:"Tum kaunsa naya hobby try karna chahoge?",mode:["mixed","easy"]},
+{en:"What is the most interesting fact you recently learned?",hi:"Haal hi mein tumne kaunsa sabse interesting fact seekha?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten what you were saying in the middle of a sentence?",hi:"Kya tum kabhi sentence bolte-bolte bhool gaye ho ki kya keh rahe the?",mode:["mixed","funny"]},
+
+{en:"What is one thing you would like to be remembered for?",hi:"Tum chahte ho ki log tumhe kis ek baat ke liye yaad rakhein?",mode:["mixed","friends"]},
+{en:"What is your favourite way to celebrate a small success?",hi:"Chhoti si success celebrate karne ka tumhara favourite tareeka kya hai?",mode:["mixed","easy"]},
+{en:"Have you ever laughed so much that you could not finish a sentence?",hi:"Kya tum kabhi itna hanse ho ki apni baat poori nahi kar paaye?",mode:["mixed","funny"]},
+{en:"What is one thing you find surprisingly difficult?",hi:"Aisi kaunsi cheez hai jo tumhe ummeed se zyada mushkil lagti hai?",mode:["mixed","friends"]},
+{en:"Which animal best represents your personality?",hi:"Kaunsa jaanwar tumhari personality ko sabse achhe se dikhata hai?",mode:["mixed","funny"]},
+{en:"What is something you would like to thank someone for?",hi:"Tum kis baat ke liye kisi ko thank you kehna chahoge?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten an important date and remembered it later?",hi:"Kya tum kabhi koi zaroori date bhool gaye aur baad mein yaad aayi?",mode:["mixed","funny"]},
+{en:"What is one thing you enjoy doing alone?",hi:"Akele mein tumhe kaunsa kaam karna pasand hai?",mode:["mixed","easy"]},
+{en:"Which talent would you choose if you could instantly master one?",hi:"Agar tum ek talent turant seekh sakte, toh kaunsa chunte?",mode:["mixed","friends"]},
+{en:"What is one thing that makes you feel confident?",hi:"Kaunsi ek cheez tumhe confident mehsoos karati hai?",mode:["mixed","easy"]},
+
+{en:"Have you ever accidentally replied to the wrong chat?",hi:"Kya tumne kabhi galti se galat chat mein reply bheja hai?",mode:["mixed","funny"]},
+{en:"What is your favourite thing about your hometown?",hi:"Tumhare hometown ki tumhari sabse pasandida baat kya hai?",mode:["mixed","easy"]},
+{en:"What is one goal you are excited to work towards?",hi:"Kaunsa ek goal hai jise poora karne ke liye tum excited ho?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten a password you had just created?",hi:"Kya tum kabhi naya password banane ke turant baad use bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to teach someone?",hi:"Tum kisi ko kaunsi ek cheez sikhana chahoge?",mode:["mixed","friends"]},
+{en:"Which celebration or festival do you enjoy most?",hi:"Tumhe kaunsa festival ya celebration sabse zyada pasand hai?",mode:["mixed","easy"]},
+{en:"What is the silliest thing that makes you smile?",hi:"Kaunsi sabse chhoti ya silly cheez tumhare chehre par smile le aati hai?",mode:["mixed","funny"]},
+{en:"Have you ever practised your signature just for fun?",hi:"Kya tumne kabhi sirf maze ke liye apne signature ki practice ki hai?",mode:["mixed","funny"]},
+{en:"What is one quality you want to develop?",hi:"Kaunsi ek quality tum apne andar develop karna chahte ho?",mode:["mixed","easy"]},
+{en:"What is a simple activity that helps you relax?",hi:"Kaunsa simple kaam tumhe relax karne mein madad karta hai?",mode:["mixed","easy"]},
+
+{en:"Which fictional character would make a great friend for you?",hi:"Kaunsa fictional character tumhara achha dost ban sakta hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten to save something you were working on?",hi:"Kya tum kabhi apna kaam save karna bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to do on your next holiday?",hi:"Apni agli chhutti mein tum kya karna chahoge?",mode:["mixed","easy"]},
+{en:"What is a piece of advice that actually helped you?",hi:"Kaunsi salah ne sach mein tumhari madad ki thi?",mode:["mixed","friends"]},
+{en:"What is your most-used emoji and why?",hi:"Tum sabse zyada kaunsa emoji use karte ho aur kyun?",mode:["mixed","funny"]},
+{en:"Have you ever mistaken a day of the week?",hi:"Kya tumne kabhi hafte ka din galat samajh liya hai?",mode:["mixed","funny"]},
+{en:"What is one thing you want to become more patient about?",hi:"Kis ek baat mein tum aur zyada patience rakhna chahte ho?",mode:["mixed","easy"]},
+{en:"Which activity makes you lose track of time?",hi:"Kaunsa kaam karte waqt tumhe waqt ka pata hi nahi chalta?",mode:["mixed","friends"]},
+{en:"What is one thing you have changed your opinion about?",hi:"Kaunsi ek baat par tumhari soch pehle se badal gayi hai?",mode:["mixed","friends"]},
+{en:"What is something you hope to experience in the future?",hi:"Aisi kaunsi cheez hai jiska experience tum future mein lena chahte ho?",mode:["mixed","easy"]},
+{en:"What is one thing you wish you could do more often?",hi:"Kaunsa ek kaam hai jo tum aur zyada baar karna chahte ho?",mode:["mixed","easy"]},
+{en:"What is the funniest name you have given to an object?",hi:"Tumne kisi cheez ko ab tak ka sabse funny naam kya diya hai?",mode:["mixed","funny"]},
+{en:"Which person makes you laugh without even trying?",hi:"Kaunsa insaan bina koshish kiye tumhe hansa deta hai?",mode:["mixed","friends"]},
+{en:"What is one thing you always carry with you?",hi:"Woh kaunsi ek cheez hai jo tum hamesha apne saath rakhte ho?",mode:["mixed","easy"]},
+{en:"Have you ever forgotten what you were looking for while searching for it?",hi:"Kya tum kabhi koi cheez dhoondhte-dhoondhte bhool gaye ho ki kya dhoondh rahe the?",mode:["mixed","funny"]},
+{en:"What is your favourite memory of playing with friends?",hi:"Doston ke saath khelne ki tumhari favourite yaad kya hai?",mode:["mixed","friends"]},
+{en:"Which skill do you think everyone should learn?",hi:"Tumhare hisaab se har kisi ko kaunsi skill seekhni chahiye?",mode:["mixed","easy"]},
+{en:"What is one thing that makes you feel appreciated?",hi:"Kaunsi ek baat tumhe appreciated mehsoos karati hai?",mode:["mixed","friends"]},
+{en:"Have you ever made a funny mistake while speaking?",hi:"Kya tumne kabhi bolte waqt koi funny galti ki hai?",mode:["mixed","funny"]},
+{en:"What would you name a pet cloud?",hi:"Agar tumhara pet cloud hota toh tum uska kya naam rakhte?",mode:["mixed","funny"]},
+
+{en:"What is something you find easier than most people do?",hi:"Aisi kaunsi cheez hai jo tumhe aksar doosre logon se aasaan lagti hai?",mode:["mixed","friends"]},
+{en:"Which fictional character would you invite to a picnic?",hi:"Tum picnic par kis fictional character ko bulana chahoge?",mode:["mixed","funny"]},
+{en:"What is the most interesting thing about your personality?",hi:"Tumhari personality ki sabse interesting baat kya hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten someone's birthday and remembered it later?",hi:"Kya tum kabhi kisi ka birthday bhool gaye aur baad mein yaad aaya?",mode:["mixed","funny"]},
+{en:"What is one thing you would change about your daily schedule?",hi:"Apne daily schedule mein tum kya ek badlav karna chahoge?",mode:["mixed","easy"]},
+{en:"Which food reminds you of your childhood?",hi:"Kaunsa food tumhe apna bachpan yaad dilata hai?",mode:["mixed","easy"]},
+{en:"What is a compliment you would like to receive?",hi:"Kaunsi tareef sunna tumhe achha lagega?",mode:["mixed","friends"]},
+{en:"Have you ever practised dancing when nobody was watching?",hi:"Kya tumne kabhi akele mein dance ki practice ki hai?",mode:["mixed","funny"]},
+{en:"What is one thing you are curious to know about the world?",hi:"Duniya ke baare mein kaunsi ek baat tum jaanne ke liye curious ho?",mode:["mixed","easy"]},
+{en:"What is your favourite way to spend time with friends?",hi:"Doston ke saath waqt bitane ka tumhara favourite tareeka kya hai?",mode:["mixed","friends"]},
+
+{en:"Which sound always makes you smile?",hi:"Kaunsi awaaz sunkar tumhare chehre par smile aa jaati hai?",mode:["mixed","easy"]},
+{en:"Have you ever accidentally called someone by the wrong name?",hi:"Kya tumne kabhi galti se kisi ko galat naam se bula diya hai?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to become more confident about?",hi:"Kis ek cheez ko lekar tum aur confident banna chahte ho?",mode:["mixed","easy"]},
+{en:"If your life had a theme song, what would it be?",hi:"Agar tumhari life ka theme song hota toh woh kaunsa hota?",mode:["mixed","funny"]},
+{en:"What is something kind someone did for you recently?",hi:"Haal hi mein kisi ne tumhare liye kaunsa achha kaam kiya?",mode:["mixed","friends"]},
+{en:"Have you ever laughed at your own joke before finishing it?",hi:"Kya tum kabhi apna joke poora hone se pehle hi hans pade ho?",mode:["mixed","funny"]},
+{en:"Which place in your home is your favourite?",hi:"Tumhare ghar ki sabse pasandida jagah kaunsi hai?",mode:["mixed","easy"]},
+{en:"What is one subject you would like to teach others?",hi:"Tum doosron ko kaunsa subject padhana chahoge?",mode:["mixed","friends"]},
+{en:"What is the most unusual thing you have collected?",hi:"Tumne ab tak sabse alag cheez kya collect ki hai?",mode:["mixed","funny"]},
+{en:"What makes someone a trustworthy friend?",hi:"Kisi dost ko trustworthy kya banata hai?",mode:["mixed","friends"]},
+
+{en:"Have you ever opened the fridge and forgotten what you wanted?",hi:"Kya tumne kabhi fridge khola aur bhool gaye ki kya chahiye tha?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to do before the year ends?",hi:"Saal khatam hone se pehle tum kya ek kaam karna chahoge?",mode:["mixed","easy"]},
+{en:"Which fictional animal would you like to have as a pet?",hi:"Tum kis fictional jaanwar ko pet banana chahoge?",mode:["mixed","funny"]},
+{en:"What is one quality you admire in your best friend?",hi:"Apne best friend ki kaunsi ek quality tumhe pasand hai?",mode:["mixed","friends"]},
+{en:"What is the funniest thing you have heard in a classroom?",hi:"Classroom mein suni hui sabse funny baat kya thi?",mode:["mixed","funny"]},
+{en:"Which hobby would you continue even if nobody praised you for it?",hi:"Kaunsa hobby tum bina kisi ki tareef ke bhi jaari rakhoge?",mode:["mixed","easy"]},
+{en:"What is something you wish you had learned earlier?",hi:"Kaunsi cheez hai jo tum chahte ho ki pehle seekh li hoti?",mode:["mixed","friends"]},
+{en:"Have you ever mistaken a notification sound for your own phone?",hi:"Kya tumne kabhi kisi aur ke phone ki notification ko apne phone ka samjha hai?",mode:["mixed","funny"]},
+{en:"What is one thing that helps you concentrate?",hi:"Kaunsi ek cheez tumhe focus karne mein madad karti hai?",mode:["mixed","easy"]},
+{en:"Which celebration would you like to experience in another country?",hi:"Tum doosre desh mein kaunsa celebration experience karna chahoge?",mode:["mixed","friends"]},
+
+{en:"What is one small thing that can make your whole day better?",hi:"Kaunsi chhoti si cheez tumhara poora din achha bana sakti hai?",mode:["mixed","easy"]},
+{en:"What is the funniest word you know?",hi:"Tumhe pata sabse funny word kaunsa hai?",mode:["mixed","funny"]},
+{en:"Have you ever forgotten to turn off an alarm?",hi:"Kya tum kabhi alarm band karna bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to invent?",hi:"Tum kaunsi ek cheez invent karna chahoge?",mode:["mixed","friends"]},
+{en:"Which person would you thank for teaching you something important?",hi:"Kisi zaroori baat ko sikhane ke liye tum kisko thank you kehna chahoge?",mode:["mixed","friends"]},
+{en:"What is your favourite thing to do on a rainy day?",hi:"Baarish ke din tumhe kya karna sabse zyada pasand hai?",mode:["mixed","easy"]},
+{en:"Have you ever tried to remember a song but only remembered one line?",hi:"Kya tum kabhi gaana yaad karte waqt sirf ek line yaad rakh paaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to organise better?",hi:"Kaunsi ek cheez tum aur achhe se organise karna chahte ho?",mode:["mixed","easy"]},
+{en:"Which game brings out your competitive side?",hi:"Kaunsa game tumhare andar ka competitive side saamne laata hai?",mode:["mixed","friends"]},
+{en:"What is a funny habit you have noticed in yourself?",hi:"Apne andar tumne kaunsi funny aadat notice ki hai?",mode:["mixed","funny"]},
+
+{en:"What is one thing you would like your future self to remember?",hi:"Tum chahte ho ki tumhara future self kaunsi ek baat yaad rakhe?",mode:["mixed","friends"]},
+{en:"Which type of weather makes you feel most energetic?",hi:"Kis tarah ka mausam tumhe sabse energetic mehsoos karata hai?",mode:["mixed","easy"]},
+{en:"Have you ever started telling a story and forgotten the ending?",hi:"Kya tumne kabhi kahani sunani shuru ki aur uska end bhool gaye?",mode:["mixed","funny"]},
+{en:"What is one thing you are grateful for today?",hi:"Aaj tum kis ek cheez ke liye grateful ho?",mode:["mixed","easy"]},
+{en:"Which cartoon would you happily watch again?",hi:"Kaunsa cartoon tum dobara khushi se dekhoge?",mode:["mixed","funny"]},
+{en:"What is one thing you wish your friends asked you more often?",hi:"Tum chahte ho ki tumhare dost tumse kaunsi baat aur zyada poochhein?",mode:["mixed","friends"]},
+{en:"Have you ever worn mismatched socks without noticing?",hi:"Kya tumne kabhi bina dhyaan diye alag-alag socks pehne hain?",mode:["mixed","funny"]},
+{en:"What is one new place you would like to explore?",hi:"Tum kaunsi nayi jagah explore karna chahoge?",mode:["mixed","easy"]},
+{en:"Which skill do you think would make your daily life easier?",hi:"Kaunsi skill tumhari daily life ko aasaan bana sakti hai?",mode:["mixed","easy"]},
+{en:"What is the best surprise you have ever received?",hi:"Tumhe ab tak ka sabse achha surprise kya mila hai?",mode:["mixed","friends"]},
+
+{en:"What is something you always wanted to ask a teacher?",hi:"Aisi kaunsi baat hai jo tum hamesha kisi teacher se poochhna chahte the?",mode:["mixed","friends"]},
+{en:"Have you ever made a shopping list and forgotten to take it?",hi:"Kya tumne kabhi shopping list banayi aur use le jaana bhool gaye?",mode:["mixed","funny"]},
+{en:"What is your favourite way to celebrate someone's success?",hi:"Kisi ki success celebrate karne ka tumhara favourite tareeka kya hai?",mode:["mixed","friends"]},
+{en:"Which fictional place would you most like to explore?",hi:"Tum kis fictional jagah ko sabse zyada explore karna chahoge?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to become an expert at?",hi:"Tum kis ek cheez ke expert banna chahte ho?",mode:["mixed","easy"]},
+{en:"What is the silliest reason you have ever laughed?",hi:"Tum kabhi sabse silly wajah se kyun hanse the?",mode:["mixed","funny"]},
+{en:"Which family tradition do you enjoy the most?",hi:"Tumhe apni family ki kaunsi tradition sabse zyada pasand hai?",mode:["mixed","easy"]},
+{en:"Have you ever forgotten the name of a movie while describing it?",hi:"Kya tum kabhi movie describe karte waqt uska naam bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing that makes a group activity enjoyable?",hi:"Kaunsi ek baat group activity ko enjoyable banati hai?",mode:["mixed","friends"]},
+{en:"What would you do with one completely free afternoon?",hi:"Agar tumhe poori khaali dopahar mile toh tum kya karoge?",mode:["mixed","easy"]},
+
+{en:"Which language would you like to learn and why?",hi:"Tum kaunsi language seekhna chahoge aur kyun?",mode:["mixed","easy"]},
+{en:"What is the funniest autocorrect mistake you have seen?",hi:"Tumne autocorrect ki sabse funny galti kaunsi dekhi hai?",mode:["mixed","funny"]},
+{en:"What is one thing you appreciate about your neighbourhood?",hi:"Apne neighbourhood ki kaunsi ek baat tumhe achhi lagti hai?",mode:["mixed","easy"]},
+{en:"Have you ever practised what to say before making a phone call?",hi:"Kya tumne kabhi phone call karne se pehle bolne ki practice ki hai?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to share with your friends?",hi:"Kaunsi ek cheez tum apne doston ke saath share karna chahoge?",mode:["mixed","friends"]},
+{en:"Which book, film or show changed how you think?",hi:"Kis book, film ya show ne tumhari soch ko badla?",mode:["mixed","friends"]},
+{en:"What is your most unusual food preference?",hi:"Tumhari sabse alag food preference kya hai?",mode:["mixed","funny"]},
+{en:"What is one thing you do when you need a fresh start?",hi:"Jab tumhe fresh start chahiye hota hai toh tum kya karte ho?",mode:["mixed","easy"]},
+{en:"Have you ever waved at someone and realised you did not know them?",hi:"Kya tumne kabhi kisi ko haath hilaya aur baad mein pata chala ki tum use jaante hi nahi?",mode:["mixed","funny"]},
+{en:"What is one memory that always makes you feel happy?",hi:"Kaunsi ek yaad tumhe hamesha khush kar deti hai?",mode:["mixed","friends"]},
+
+{en:"What is one thing you would like to do with your family?",hi:"Apni family ke saath tum kaunsa ek kaam karna chahoge?",mode:["mixed","easy"]},
+{en:"Which imaginary job would be the most fun?",hi:"Tumhare hisaab se kaunsi imaginary job sabse mazedaar hogi?",mode:["mixed","funny"]},
+{en:"Have you ever forgotten a word while explaining something simple?",hi:"Kya tum kabhi simple cheez samjhate waqt koi word bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you admire about someone in this group?",hi:"Is group ke kisi ek insaan ki kaunsi baat tumhe pasand hai?",mode:["mixed","friends"]},
+{en:"What is your favourite way to learn something new?",hi:"Nayi cheez seekhne ka tumhara favourite tareeka kya hai?",mode:["mixed","easy"]},
+{en:"Which fictional character would be the funniest classmate?",hi:"Kaunsa fictional character sabse funny classmate hota?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to improve about your communication?",hi:"Apni communication mein tum kya ek sudhaar karna chahoge?",mode:["mixed","easy"]},
+{en:"Have you ever searched online for the meaning of a very simple word?",hi:"Kya tumne kabhi bahut simple word ka meaning online search kiya hai?",mode:["mixed","funny"]},
+{en:"What is one activity you want to try with your friends?",hi:"Doston ke saath tum kaunsi activity try karna chahte ho?",mode:["mixed","friends"]},
+{en:"What is the nicest thing someone has said to you recently?",hi:"Haal hi mein kisi ne tumse sabse achhi baat kya kahi?",mode:["mixed","friends"]},
+
+{en:"What is one thing you would like to make from scratch?",hi:"Tum kaunsi ek cheez bilkul shuru se banana chahoge?",mode:["mixed","easy"]},
+{en:"Which sound effect would describe your day today?",hi:"Aaj ke din ko kaunsa sound effect describe karega?",mode:["mixed","funny"]},
+{en:"Have you ever laughed because you misunderstood a sentence?",hi:"Kya tum kabhi kisi sentence ko galat samajhkar hans pade ho?",mode:["mixed","funny"]},
+{en:"What is one quality you think makes a good leader?",hi:"Tumhare hisaab se ek achhe leader ki kaunsi quality honi chahiye?",mode:["mixed","friends"]},
+{en:"What is your favourite thing to do during a long journey?",hi:"Lambe safar ke dauraan tumhe kya karna sabse zyada pasand hai?",mode:["mixed","easy"]},
+{en:"If you could create a new school club, what would it be about?",hi:"Agar tum naya school club bana sakte toh woh kis baare mein hota?",mode:["mixed","friends"]},
+{en:"What is the most creative gift you have ever given?",hi:"Tumne ab tak sabse creative gift kya diya hai?",mode:["mixed","friends"]},
+{en:"Have you ever entered a room and immediately forgotten why?",hi:"Kya tum kabhi kamre mein jaakar turant bhool gaye ho ki kyun aaye the?",mode:["mixed","funny"]},
+{en:"What is one thing you want to be more consistent about?",hi:"Kis ek kaam mein tum aur consistent rehna chahte ho?",mode:["mixed","easy"]},
+{en:"Which everyday object would be funniest if it could talk?",hi:"Kaunsi roz istemaal hone wali cheez agar bol sakti toh sabse funny hoti?",mode:["mixed","funny"]},
+
+{en:"What is one thing you have learned from a mistake?",hi:"Kisi galti se tumne kya ek baat seekhi hai?",mode:["mixed","friends"]},
+{en:"What is your favourite way to welcome a new friend?",hi:"Naye dost ka welcome karne ka tumhara favourite tareeka kya hai?",mode:["mixed","friends"]},
+{en:"Which fictional character would you choose as a travel partner?",hi:"Safar ke liye tum kis fictional character ko partner chunoge?",mode:["mixed","funny"]},
+{en:"Have you ever accidentally repeated a story to the same person?",hi:"Kya tumne kabhi galti se ek hi insaan ko wahi kahani dobara sunayi hai?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to do more creatively?",hi:"Kaunsa ek kaam tum aur creative tareeke se karna chahoge?",mode:["mixed","easy"]},
+{en:"What is one thing you think makes your friend group special?",hi:"Tumhare hisaab se tumhare friend group ko special kya banata hai?",mode:["mixed","friends"]},
+{en:"What is the funniest title you could give to your school life?",hi:"Apni school life ko tum sabse funny title kya doge?",mode:["mixed","funny"]},
+{en:"Which new recipe would you like to try making?",hi:"Tum kaunsi nayi recipe banana try karna chahoge?",mode:["mixed","easy"]},
+{en:"What is one thing you would like to thank yourself for?",hi:"Tum kis ek baat ke liye khud ko thank you kehna chahoge?",mode:["mixed","friends"]},
+{en:"What is one positive habit you want to build next?",hi:"Agli kaunsi positive habit tum develop karna chahte ho?",mode:["mixed","easy"]},
+
+{en:"What is one question you wish people asked you more often?",hi:"Kaunsa sawaal hai jo tum chahte ho ki log tumse aur zyada poochhein?",mode:["mixed","friends"]},
+{en:"Have you ever tried to remember a dream and forgotten it quickly?",hi:"Kya tumne kabhi sapna yaad rakhne ki koshish ki aur turant bhool gaye?",mode:["mixed","funny"]},
+{en:"What is your favourite way to spend a celebration?",hi:"Celebration bitane ka tumhara favourite tareeka kya hai?",mode:["mixed","easy"]},
+{en:"Which fictional invention would you most like to own?",hi:"Tum kis fictional invention ko apne paas rakhna chahoge?",mode:["mixed","funny"]},
+{en:"What is one thing you are looking forward to this month?",hi:"Is mahine tum kis ek cheez ka intezaar kar rahe ho?",mode:["mixed","easy"]},
+{en:"What is one thing you admire about your own creativity?",hi:"Apni creativity ki kaunsi ek baat tumhe pasand hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten to bring something you had packed already?",hi:"Kya tum kabhi packed cheez ko saath le jaana bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one small goal you can complete this week?",hi:"Is hafte tum kaunsa ek chhota goal poora kar sakte ho?",mode:["mixed","easy"]},
+{en:"Which person would you like to learn a skill from?",hi:"Tum kis insaan se koi skill seekhna chahoge?",mode:["mixed","friends"]},
+{en:"What is one thing that makes a normal day memorable?",hi:"Ek normal din ko yaadgaar banane wali ek baat kya hai?",mode:["mixed","easy"]},
+
+{en:"What is one funny thing you believed when you were younger?",hi:"Jab tum chhote the tab tum kis funny baat par yakeen karte the?",mode:["mixed","funny"]},
+{en:"Which imaginary competition do you think you could win?",hi:"Kis imaginary competition mein tum jeet sakte ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to teach your younger self?",hi:"Apne chhote wale version ko tum kya ek baat sikhana chahoge?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten the name of a song while it was playing?",hi:"Kya gaana bajte waqt tum uska naam bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you enjoy about spending time with your family?",hi:"Family ke saath waqt bitane ki tumhe kaunsi ek baat achhi lagti hai?",mode:["mixed","easy"]},
+{en:"What is the most interesting question you have asked someone?",hi:"Tumne kisi se sabse interesting sawaal kya poochha hai?",mode:["mixed","friends"]},
+{en:"Which fictional world would you never want to leave?",hi:"Tum kis fictional duniya ko kabhi chhodna nahi chahoge?",mode:["mixed","funny"]},
+{en:"What is one thing you want to get better at this year?",hi:"Is saal tum kis ek cheez mein behtar banna chahte ho?",mode:["mixed","easy"]},
+{en:"What is one thing you find funny even when you are in a bad mood?",hi:"Mood kharab hone par bhi kaunsi ek cheez tumhe hansa deti hai?",mode:["mixed","funny"]},
+{en:"What is one thing you hope your friends remember about you?",hi:"Tum chahte ho ki tumhare dost tumhari kaunsi ek baat yaad rakhein?",mode:["mixed","friends"]},
+
+{en:"What is a small act of kindness you would like to do tomorrow?",hi:"Kal tum kindness ka kaunsa chhota kaam karna chahoge?",mode:["mixed","easy"]},
+{en:"Which fictional character would make the best game-show host?",hi:"Kaunsa fictional character best game-show host banega?",mode:["mixed","funny"]},
+{en:"Have you ever smiled at someone and then realised they were looking elsewhere?",hi:"Kya tumne kabhi kisi ko smile di aur baad mein pata chala ki woh kahin aur dekh raha tha?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to explore about your own interests?",hi:"Apni interests ke baare mein tum kya explore karna chahte ho?",mode:["mixed","easy"]},
+{en:"What is one memory from this year that you want to keep?",hi:"Is saal ki kaunsi ek yaad tum sambhal kar rakhna chahte ho?",mode:["mixed","friends"]},
+{en:"What is one thing you would like to create with your friends?",hi:"Doston ke saath tum kya ek cheez create karna chahoge?",mode:["mixed","friends"]},
+{en:"Which everyday task would you make disappear if you could?",hi:"Agar mumkin hota toh tum kaunsa roz ka kaam gayab kar dete?",mode:["mixed","funny"]},
+{en:"What is one thing you are proud of learning on your own?",hi:"Khud se seekhi hui kaunsi ek cheez par tumhe garv hai?",mode:["mixed","easy"]},
+{en:"What is one positive change you have noticed in yourself?",hi:"Apne andar tumne kaunsa ek positive change notice kiya hai?",mode:["mixed","friends"]},
+{en:"What is one thing you want to remember from today's game?",hi:"Aaj ke game ki kaunsi ek baat tum yaad rakhna chahoge?",mode:["mixed","easy"]},
+{en:"What is one thing you would love to do on a perfect Sunday?",hi:"Ek perfect Sunday par tum kya karna pasand karoge?",mode:["mixed","easy"]},
+{en:"Which fictional character has the funniest personality?",hi:"Kis fictional character ki personality sabse funny hai?",mode:["mixed","funny"]},
+{en:"What is one thing you find difficult to share?",hi:"Kaunsi ek cheez share karna tumhe mushkil lagta hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten where you kept your favourite item?",hi:"Kya tum kabhi apni favourite cheez rakhkar uski jagah bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to learn from your grandparents?",hi:"Apne grandparents se tum kya ek cheez seekhna chahoge?",mode:["mixed","friends"]},
+{en:"Which food could you happily eat every week?",hi:"Kaunsa food tum har hafte khushi se kha sakte ho?",mode:["mixed","easy"]},
+{en:"What is the most unusual dream job you have imagined?",hi:"Tumne sabse alag dream job kaunsi imagine ki hai?",mode:["mixed","funny"]},
+{en:"What is one thing that makes you feel proud of your friends?",hi:"Apne doston ki kaunsi baat tumhe garv mehsoos karati hai?",mode:["mixed","friends"]},
+{en:"Have you ever sung the wrong lyrics confidently?",hi:"Kya tumne kabhi galat lyrics poore confidence se gaaye hain?",mode:["mixed","funny"]},
+{en:"What is one place you would revisit just for the memories?",hi:"Yaadon ke liye tum kis jagah dobara jaana chahoge?",mode:["mixed","easy"]},
+
+{en:"Which subject would you add to the school timetable?",hi:"School timetable mein tum kaunsa naya subject jodna chahoge?",mode:["mixed","funny"]},
+{en:"What is one thing you wish you could explain in a better way?",hi:"Kaunsi baat tum aur achhe tareeke se samjhana chahoge?",mode:["mixed","friends"]},
+{en:"Have you ever laughed at a message before understanding it?",hi:"Kya tum kabhi message samajhne se pehle hi hans pade ho?",mode:["mixed","funny"]},
+{en:"What is your favourite thing about meeting old friends?",hi:"Purane doston se milne ki tumhari favourite baat kya hai?",mode:["mixed","friends"]},
+{en:"What is one skill you would like to practise every day?",hi:"Kaunsi skill ki tum roz practice karna chahoge?",mode:["mixed","easy"]},
+{en:"If you could rename one day of the week, what would you call it?",hi:"Agar tum hafte ke ek din ka naam badal sakte, toh kya naam rakhte?",mode:["mixed","funny"]},
+{en:"What is one thing you have recently become interested in?",hi:"Haal hi mein tumhari interest kis nayi cheez mein badhi hai?",mode:["mixed","easy"]},
+{en:"Which friend is most likely to make everyone laugh?",hi:"Kaunsa dost sabko sabse zyada hansane ki sambhavna rakhta hai?",mode:["mixed","friends"]},
+{en:"What is the funniest thing you have ever named a group chat?",hi:"Tumne kisi group chat ko sabse funny naam kya diya hai?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to do during your next school holiday?",hi:"Agli school holiday mein tum kya karna chahoge?",mode:["mixed","easy"]},
+
+{en:"What is one quality you hope to develop as you grow older?",hi:"Bade hote hue tum apne andar kaunsi quality develop karna chahte ho?",mode:["mixed","friends"]},
+{en:"Have you ever opened a book and immediately forgotten what you wanted to read?",hi:"Kya tumne kabhi kitaab kholi aur turant bhool gaye ki kya padhna tha?",mode:["mixed","funny"]},
+{en:"Which fictional character would be the best study partner?",hi:"Kaunsa fictional character tumhara best study partner banega?",mode:["mixed","funny"]},
+{en:"What is one thing that always makes a boring day better?",hi:"Kaunsi ek cheez boring din ko achha bana deti hai?",mode:["mixed","easy"]},
+{en:"What is a kind thing you have done that made you feel happy?",hi:"Tumne kaunsa achha kaam kiya jisse tumhe khushi mili?",mode:["mixed","friends"]},
+{en:"What is one thing you would like to design yourself?",hi:"Tum khud kis ek cheez ka design banana chahoge?",mode:["mixed","easy"]},
+{en:"Have you ever tried to tell a joke and forgotten the punchline?",hi:"Kya tumne kabhi joke sunana shuru kiya aur punchline bhool gaye?",mode:["mixed","funny"]},
+{en:"Which sound reminds you of a happy memory?",hi:"Kaunsi awaaz tumhe koi khushnuma yaad dilati hai?",mode:["mixed","easy"]},
+{en:"What is one thing you appreciate about your classmates?",hi:"Apne classmates ki kaunsi ek baat tumhe achhi lagti hai?",mode:["mixed","friends"]},
+{en:"If you could create a new ice cream shop, what would its name be?",hi:"Agar tum nayi ice cream shop kholte, toh uska naam kya rakhte?",mode:["mixed","funny"]},
+
+{en:"What is one thing you wish you had more courage to try?",hi:"Kaunsi cheez try karne ke liye tum aur himmat chahte ho?",mode:["mixed","easy"]},
+{en:"Which fictional character would be the funniest neighbour?",hi:"Kaunsa fictional character sabse funny neighbour hota?",mode:["mixed","funny"]},
+{en:"Have you ever forgotten a person's name while introducing them?",hi:"Kya tum kabhi kisi ka introduction dete waqt uska naam bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to teach your friends?",hi:"Tum apne doston ko kya ek cheez sikhana chahoge?",mode:["mixed","friends"]},
+{en:"What is your favourite way to celebrate a festival at home?",hi:"Ghar par festival manane ka tumhara favourite tareeka kya hai?",mode:["mixed","easy"]},
+{en:"What is one thing you would change about a fictional world?",hi:"Kisi fictional duniya mein tum kya ek badlav karna chahoge?",mode:["mixed","funny"]},
+{en:"Which everyday task do you wish could be done automatically?",hi:"Kaunsa roz ka kaam tum chahte ho ki apne aap ho jaaye?",mode:["mixed","funny"]},
+{en:"What is one thing you have done recently that made you smile?",hi:"Haal hi mein tumne kya kiya jisse tumhare chehre par smile aayi?",mode:["mixed","easy"]},
+{en:"What makes you feel comfortable around a new person?",hi:"Kisi naye insaan ke saath tumhe comfortable kya mehsoos karata hai?",mode:["mixed","friends"]},
+{en:"What is the most creative name you can think of for a pet fish?",hi:"Ek pet fish ke liye tum sabse creative naam kya soch sakte ho?",mode:["mixed","funny"]},
+
+{en:"What is one thing you would like to experience with your friends?",hi:"Doston ke saath tum kya ek experience lena chahoge?",mode:["mixed","friends"]},
+{en:"Have you ever waved at someone because you thought they knew you?",hi:"Kya tumne kabhi kisi ko isliye wave kiya kyunki tumhe laga woh tumhe jaanta hai?",mode:["mixed","funny"]},
+{en:"What is one topic you would like to understand more deeply?",hi:"Kaunsa topic tum aur gehraai se samajhna chahte ho?",mode:["mixed","easy"]},
+{en:"Which fictional place would make the best holiday destination?",hi:"Kaunsi fictional jagah best holiday destination ban sakti hai?",mode:["mixed","funny"]},
+{en:"What is one thing you admire about your own determination?",hi:"Apne determination ki kaunsi ek baat tumhe pasand hai?",mode:["mixed","friends"]},
+{en:"What is the funniest thing you have ever searched for online?",hi:"Tumne online sabse funny cheez kya search ki hai?",mode:["mixed","funny"]},
+{en:"Which new activity would you like to try with your family?",hi:"Family ke saath tum kaunsi nayi activity try karna chahoge?",mode:["mixed","easy"]},
+{en:"What is one thing that makes you feel welcome in a group?",hi:"Group mein tumhe welcome feel karane wali ek baat kya hai?",mode:["mixed","friends"]},
+{en:"If your shoes could talk, what would they complain about?",hi:"Agar tumhare shoes bol sakte, toh woh kis baat ki shikayat karte?",mode:["mixed","funny"]},
+{en:"What is one small achievement you want to celebrate soon?",hi:"Kaunsi chhoti achievement tum jald celebrate karna chahte ho?",mode:["mixed","easy"]},
+
+{en:"What is one thing you would like to make easier for other people?",hi:"Doosre logon ke liye tum kya ek cheez aasaan banana chahoge?",mode:["mixed","friends"]},
+{en:"Have you ever mistaken a dream for something that really happened?",hi:"Kya tumne kabhi sapne ko sach mein hui ghatna samajh liya hai?",mode:["mixed","funny"]},
+{en:"Which fictional character would be the best travel guide?",hi:"Kaunsa fictional character best travel guide banega?",mode:["mixed","funny"]},
+{en:"What is one thing you enjoy doing when you have no plans?",hi:"Jab tumhara koi plan nahi hota, tab tumhe kya karna pasand hai?",mode:["mixed","easy"]},
+{en:"What is one thing you would like people to appreciate more?",hi:"Tum chahte ho ki log kis ek cheez ki zyada kadar karein?",mode:["mixed","friends"]},
+{en:"What is the funniest food name you can invent?",hi:"Tum food ka sabse funny naam kya invent kar sakte ho?",mode:["mixed","funny"]},
+{en:"Which skill would you choose to learn in one day?",hi:"Agar ek din mein ek skill seekh sakte, toh kaunsi chunte?",mode:["mixed","easy"]},
+{en:"What is one thing that makes a friendship stronger?",hi:"Kaunsi ek baat dosti ko aur mazboot banati hai?",mode:["mixed","friends"]},
+{en:"Have you ever searched for your phone while holding it?",hi:"Kya tumne kabhi phone haath mein lekar hi use dhoonda hai?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to do differently next week?",hi:"Agale hafte tum kya ek kaam alag tareeke se karna chahoge?",mode:["mixed","easy"]},
+
+{en:"What is one thing you would put in a time capsule for your future self?",hi:"Apne future self ke liye time capsule mein tum kya ek cheez rakhoge?",mode:["mixed","friends"]},
+{en:"Which cartoon character would be the funniest teacher?",hi:"Kaunsa cartoon character sabse funny teacher hota?",mode:["mixed","funny"]},
+{en:"What is one thing you have learned from spending time with friends?",hi:"Doston ke saath waqt bitakar tumne kya seekha hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten why you started laughing?",hi:"Kya tum kabhi hansna shuru karke wajah hi bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to improve in your room?",hi:"Apne room mein tum kya ek sudhaar karna chahoge?",mode:["mixed","easy"]},
+{en:"Which imaginary invention would make school more interesting?",hi:"Kaunsi imaginary invention school ko aur interesting bana sakti hai?",mode:["mixed","funny"]},
+{en:"What is one thing you find inspiring about someone you know?",hi:"Apne kisi jaan-pehchaan wale ki kaunsi baat tumhe inspire karti hai?",mode:["mixed","friends"]},
+{en:"What is your favourite way to spend time without a screen?",hi:"Screen ke bina waqt bitane ka tumhara favourite tareeka kya hai?",mode:["mixed","easy"]},
+{en:"If you could give a name to the sun, what would it be?",hi:"Agar tum suraj ko naya naam de sakte, toh kya rakhte?",mode:["mixed","funny"]},
+{en:"What is one thing you hope to accomplish before your next birthday?",hi:"Apne agle birthday se pehle tum kya ek kaam poora karna chahte ho?",mode:["mixed","easy"]},
+
+{en:"What is one thing that makes you feel understood?",hi:"Kaunsi ek baat tumhe mehsoos karati hai ki koi tumhe samajhta hai?",mode:["mixed","friends"]},
+{en:"Have you ever laughed at a serious announcement because of a silly thought?",hi:"Kya tum kabhi serious announcement ke waqt kisi silly thought ki wajah se hans pade ho?",mode:["mixed","funny"]},
+{en:"Which fictional character would you choose for a team project?",hi:"Team project ke liye tum kis fictional character ko chunoge?",mode:["mixed","funny"]},
+{en:"What is one thing you want to become more organised about?",hi:"Kis ek cheez ko lekar tum aur organised banna chahte ho?",mode:["mixed","easy"]},
+{en:"What is one memory that reminds you of a good friendship?",hi:"Kaunsi yaad tumhe achhi dosti ki yaad dilati hai?",mode:["mixed","friends"]},
+{en:"What is the most unusual flavour you would like to taste?",hi:"Tum kaunsa sabse alag flavour taste karna chahoge?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to learn by watching someone?",hi:"Tum kisi ko dekhkar kya ek cheez seekhna chahoge?",mode:["mixed","easy"]},
+{en:"Which friend would be the best at planning a picnic?",hi:"Tumhare doston mein picnic plan karne mein sabse achha kaun hoga?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten what you were about to type?",hi:"Kya tum kabhi type karte waqt bhool gaye ho ki kya likhne wale the?",mode:["mixed","funny"]},
+{en:"What is one positive thing you want to do for yourself this month?",hi:"Is mahine tum apne liye kya ek positive kaam karna chahte ho?",mode:["mixed","easy"]},
+
+{en:"What is one thing you would like to create for your community?",hi:"Apni community ke liye tum kya ek cheez banana chahoge?",mode:["mixed","friends"]},
+{en:"Which fictional character would be the funniest cooking partner?",hi:"Kaunsa fictional character sabse funny cooking partner hoga?",mode:["mixed","funny"]},
+{en:"What is one thing you enjoy about learning with other people?",hi:"Doosron ke saath seekhne ki tumhe kaunsi baat achhi lagti hai?",mode:["mixed","friends"]},
+{en:"Have you ever forgotten to bring something you were reminded about?",hi:"Kya tumhe yaad dilayi gayi cheez le jaana kabhi bhool gaye ho?",mode:["mixed","funny"]},
+{en:"What is one habit you would like to build during the next month?",hi:"Agale mahine tum kaunsi ek habit banana chahte ho?",mode:["mixed","easy"]},
+{en:"If you could invent a new colour, what would you name it?",hi:"Agar tum naya colour invent kar sakte, toh uska kya naam rakhte?",mode:["mixed","funny"]},
+{en:"What is one thing you admire about the way your family works together?",hi:"Tumhari family milkar kaam kaise karti hai, ismein tumhe kya achha lagta hai?",mode:["mixed","friends"]},
+{en:"What is one place where you would love to watch the sunrise?",hi:"Tum kis jagah par sunrise dekhna pasand karoge?",mode:["mixed","easy"]},
+{en:"What is the funniest name you could give to a talking clock?",hi:"Ek bolne wali clock ko tum sabse funny naam kya doge?",mode:["mixed","funny"]},
+{en:"What is one thing you are excited to learn in the future?",hi:"Future mein tum kya ek cheez seekhne ke liye excited ho?",mode:["mixed","easy"]},
+
+{en:"What is one thing that makes you feel included in a group?",hi:"Group mein tumhe shamil hone ka ehsaas kis baat se hota hai?",mode:["mixed","friends"]},
+{en:"Have you ever tried to remember a person's face but forgotten their name?",hi:"Kya tum kabhi kisi ka chehra yaad rakhkar uska naam bhool gaye ho?",mode:["mixed","funny"]},
+{en:"Which imaginary holiday would you like to celebrate?",hi:"Tum kaunsi imaginary holiday celebrate karna chahoge?",mode:["mixed","funny"]},
+{en:"What is one thing you would like to do more patiently?",hi:"Kaunsa ek kaam tum aur patience ke saath karna chahoge?",mode:["mixed","easy"]},
+{en:"What is one thing a friend has taught you about yourself?",hi:"Kisi dost ne tumhe apne baare mein kya ek baat samjhayi hai?",mode:["mixed","friends"]},
+{en:"If your school bag had a personality, how would you describe it?",hi:"Agar tumhare school bag ki personality hoti, toh tum use kaise describe karte?",mode:["mixed","funny"]},
+{en:"What is one activity that makes you feel creative?",hi:"Kaunsi activity tumhe creative mehsoos karati hai?",mode:["mixed","easy"]},
+{en:"Which person would you choose to learn a new recipe from?",hi:"Nayi recipe seekhne ke liye tum kisko chunoge?",mode:["mixed","friends"]},
+{en:"Have you ever started a sentence and ended up talking about something completely different?",hi:"Kya tumne kabhi ek baat shuru ki aur kisi bilkul alag topic par pahunch gaye?",mode:["mixed","funny"]},
+{en:"What is one thing you want to remember about this stage of your life?",hi:"Apni life ke is daur ki kaunsi ek baat tum yaad rakhna chahte ho?",mode:["mixed","friends"]}
+
+
+];
+
+</script>
+<section class="content-section">
+    <h2>Dare Challenges</h2>
+    <p>Choose a fun, harmless challenge. You can skip any dare you do not want to try.</p>
+</section>
+
+<script>
+const dareChallenges = [
+{en:"Speak like a robot for the next 30 seconds.",hi:"अगले 30 सेकंड तक रोबोट की तरह बात करें।",mode:["mixed","funny"]},
+{en:"Describe your favourite food without saying its name.",hi:"अपने पसंदीदा खाने का नाम लिए बिना उसका वर्णन करें।",mode:["mixed","friends"]},
+{en:"Make up a funny slogan for your favourite subject.",hi:"अपने पसंदीदा विषय के लिए एक मज़ेदार slogan बनाएँ।",mode:["mixed","funny"]},
+{en:"Sing one line of a song in a cartoon voice.",hi:"किसी गाने की एक लाइन cartoon की आवाज़ में गाएँ।",mode:["mixed","funny"]},
+{en:"Pretend to be a news reporter describing your room.",hi:"अपने कमरे का वर्णन ऐसे करें जैसे आप news reporter हों।",mode:["mixed","funny"]},
+{en:"Name five animals in ten seconds.",hi:"दस सेकंड में पाँच जानवरों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Create a new handshake using only your hands in the air.",hi:"हवा में हाथों से एक नया handshake बनाएँ।",mode:["mixed","friends"]},
+{en:"Say the alphabet backwards as far as you can.",hi:"जहाँ तक हो सके, अंग्रेज़ी वर्णमाला उल्टी बोलें।",mode:["mixed","friends"]},
+{en:"Describe a pencil as if it were a luxury product.",hi:"एक pencil का वर्णन ऐसे करें जैसे वह कोई महँगा product हो।",mode:["mixed","funny"]},
+{en:"Make three different sound effects for a cartoon.",hi:"किसी cartoon के लिए तीन अलग-अलग sound effects बनाएँ।",mode:["mixed","funny"]},
+
+{en:"Invent a name for a new ice cream flavour.",hi:"एक नए ice cream flavour के लिए नाम सोचें।",mode:["mixed","easy"]},
+{en:"Talk for 20 seconds without using the word 'I'.",hi:"20 सेकंड तक 'मैं' शब्द का इस्तेमाल किए बिना बात करें।",mode:["mixed","friends"]},
+{en:"Pretend to introduce an imaginary superhero.",hi:"किसी काल्पनिक superhero का परिचय देने का नाटक करें।",mode:["mixed","funny"]},
+{en:"List five things that are blue.",hi:"पाँच नीली चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Make a tiny poem about your favourite season.",hi:"अपने पसंदीदा मौसम पर एक छोटी कविता बनाएँ।",mode:["mixed","easy"]},
+{en:"Say a tongue twister three times slowly.",hi:"एक tongue twister को धीरे-धीरे तीन बार बोलें।",mode:["mixed","friends"]},
+{en:"Pretend your shoe is a phone and answer an imaginary call.",hi:"अपने जूते को फोन मानकर एक काल्पनिक call उठाएँ।",mode:["mixed","funny"]},
+{en:"Explain how to make a sandwich like a cooking show host.",hi:"एक cooking show host की तरह sandwich बनाना समझाएँ।",mode:["mixed","friends"]},
+{en:"Make up a funny nickname for an imaginary dragon.",hi:"एक काल्पनिक dragon के लिए मज़ेदार nickname बनाएँ।",mode:["mixed","funny"]},
+{en:"Count from 1 to 15 using a cheerful singing voice.",hi:"खुशमिज़ाज गाने वाली आवाज़ में 1 से 15 तक गिनें।",mode:["mixed","easy"]},
+
+{en:"Pretend to be a teacher explaining how to make tea.",hi:"चाय बनाना समझाते हुए teacher बनने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Give a 20-second speech about why clouds are interesting.",hi:"बादल दिलचस्प क्यों हैं, इस पर 20 सेकंड का भाषण दें।",mode:["mixed","friends"]},
+{en:"Invent a silly name for a new planet.",hi:"एक नए ग्रह के लिए मज़ेदार नाम बनाएँ।",mode:["mixed","funny"]},
+{en:"Say five words that rhyme with 'light'.",hi:"'Light' से rhyme करने वाले पाँच शब्द बताएँ।",mode:["mixed","easy"]},
+{en:"Describe your day using only three sentences.",hi:"अपने दिन का वर्णन केवल तीन वाक्यों में करें।",mode:["mixed","easy"]},
+{en:"Pretend to be a weather presenter for an imaginary planet.",hi:"एक काल्पनिक ग्रह के weather presenter बनने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Make a funny advertisement for an ordinary spoon.",hi:"एक साधारण चम्मच के लिए मज़ेदार advertisement बनाएँ।",mode:["mixed","funny"]},
+{en:"Name five fruits without repeating any name.",hi:"बिना कोई नाम दोहराए पाँच फलों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Create a two-line story about a flying bicycle.",hi:"उड़ने वाली bicycle पर दो लाइन की कहानी बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to walk like a penguin while staying in your place.",hi:"अपनी जगह पर खड़े रहकर penguin की तरह चलने का अभिनय करें।",mode:["mixed","funny"]},
+
+{en:"Speak in a very dramatic movie-trailer voice for 15 seconds.",hi:"15 सेकंड तक movie trailer की नाटकीय आवाज़ में बोलें।",mode:["mixed","funny"]},
+{en:"Explain your favourite hobby in exactly five words.",hi:"अपने पसंदीदा शौक को ठीक पाँच शब्दों में समझाएँ।",mode:["mixed","easy"]},
+{en:"Invent a new holiday and explain how people celebrate it.",hi:"एक नई छुट्टी का त्योहार बनाएँ और बताएँ कि लोग उसे कैसे मनाएँगे।",mode:["mixed","friends"]},
+{en:"Make a sound that you think a friendly alien would make.",hi:"ऐसी आवाज़ निकालें जैसी कोई दोस्ताना alien निकाल सकता है।",mode:["mixed","funny"]},
+{en:"Name five things you might find in a school bag.",hi:"पाँच ऐसी चीज़ों के नाम बताएँ जो school bag में मिल सकती हैं।",mode:["mixed","easy"]},
+{en:"Pretend to sell an invisible umbrella.",hi:"एक अदृश्य छाते को बेचने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Tell a short story using the words moon, mango and bicycle.",hi:"Moon, mango और bicycle शब्दों का इस्तेमाल करके छोटी कहानी सुनाएँ।",mode:["mixed","friends"]},
+{en:"Say your name as if you are announcing a sports champion.",hi:"अपना नाम ऐसे बोलें जैसे किसी sports champion की घोषणा हो रही हो।",mode:["mixed","funny"]},
+{en:"Describe a rainbow without using any colour names.",hi:"किसी रंग का नाम लिए बिना rainbow का वर्णन करें।",mode:["mixed","friends"]},
+{en:"Make up a funny rule for an imaginary school.",hi:"एक काल्पनिक school के लिए मज़ेदार नियम बनाएँ।",mode:["mixed","funny"]},
+
+{en:"Pretend to be a sleepy lion giving a speech.",hi:"भाषण देते हुए ऊँघते हुए शेर का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things that can fly.",hi:"पाँच ऐसी चीज़ों के नाम बताएँ जो उड़ सकती हैं।",mode:["mixed","easy"]},
+{en:"Give an imaginary award to someone in the group for a positive quality.",hi:"समूह में किसी को उसकी अच्छी खूबी के लिए एक काल्पनिक award दें।",mode:["mixed","friends"]},
+{en:"Create a new word and explain what it means.",hi:"एक नया शब्द बनाएँ और उसका अर्थ समझाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a radio host introducing a fun music show.",hi:"एक मज़ेदार music show शुरू करते हुए radio host बनने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Say the names of five countries in ten seconds.",hi:"दस सेकंड में पाँच देशों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Describe a chair as if it were a famous celebrity.",hi:"एक कुर्सी का वर्णन ऐसे करें जैसे वह कोई मशहूर celebrity हो।",mode:["mixed","funny"]},
+{en:"Make a short rhyme about your favourite snack.",hi:"अपने पसंदीदा snack पर एक छोटी rhyme बनाएँ।",mode:["mixed","easy"]},
+{en:"Pretend to interview an imaginary talking cat.",hi:"एक बोलने वाली काल्पनिक बिल्ली का interview लेने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Explain how to brush your teeth like a science teacher.",hi:"एक science teacher की तरह दाँत साफ करने का तरीका समझाएँ।",mode:["mixed","friends"]},
+
+{en:"Make three different expressions using only your eyebrows.",hi:"सिर्फ अपनी भौंहों से तीन अलग-अलग expressions बनाएँ।",mode:["mixed","funny"]},
+{en:"Name five things you would pack for a picnic.",hi:"पिकनिक के लिए रखी जाने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a tour guide showing an imaginary castle.",hi:"एक काल्पनिक महल दिखाते हुए tour guide बनने का नाटक करें।",mode:["mixed","friends"]},
+{en:"Create a funny title for a movie about a lost sandwich.",hi:"खोए हुए sandwich पर बनी फिल्म के लिए मज़ेदार title बनाएँ।",mode:["mixed","funny"]},
+{en:"Speak for 15 seconds as if every sentence were a question.",hi:"15 सेकंड तक हर वाक्य को सवाल की तरह बोलें।",mode:["mixed","funny"]},
+{en:"Describe your favourite place using five adjectives.",hi:"अपने पसंदीदा स्थान का वर्णन पाँच adjectives से करें।",mode:["mixed","easy"]},
+{en:"Invent a helpful gadget for students and explain its use.",hi:"विद्यार्थियों के लिए एक उपयोगी gadget बनाएँ और उसका उपयोग समझाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a detective solving the mystery of a missing biscuit.",hi:"गायब biscuit की गुत्थी सुलझाते detective बनने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Say five words that start with the letter B.",hi:"B अक्षर से शुरू होने वाले पाँच शब्द बताएँ।",mode:["mixed","easy"]},
+{en:"Make a cheerful announcement about an imaginary chocolate festival.",hi:"एक काल्पनिक chocolate festival के बारे में मज़ेदार announcement करें।",mode:["mixed","funny"]},
+
+{en:"Act like a friendly robot greeting a visitor.",hi:"किसी मेहमान का स्वागत करते दोस्ताना robot का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Describe how to grow a plant in three simple steps.",hi:"पौधा उगाने का तरीका तीन आसान steps में समझाएँ।",mode:["mixed","easy"]},
+{en:"Create a slogan for keeping your classroom clean.",hi:"अपनी classroom साफ रखने के लिए एक slogan बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to host a cooking show about making imaginary rainbow soup.",hi:"काल्पनिक rainbow soup बनाने का cooking show host करने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Name five objects that are usually found in a kitchen.",hi:"पाँच ऐसी चीज़ों के नाम बताएँ जो आमतौर पर kitchen में मिलती हैं।",mode:["mixed","easy"]},
+{en:"Make up a short superhero name based on kindness.",hi:"दयालुता पर आधारित एक छोटा superhero नाम बनाएँ।",mode:["mixed","friends"]},
+{en:"Speak like a sports commentator describing a snail race.",hi:"घोंघों की race का वर्णन sports commentator की तरह करें।",mode:["mixed","funny"]},
+{en:"Explain your favourite game in four sentences.",hi:"अपने पसंदीदा game को चार वाक्यों में समझाएँ।",mode:["mixed","easy"]},
+{en:"Pretend to give a weather report for a planet made of ice cream.",hi:"Ice cream से बने ग्रह का weather report देने का नाटक करें।",mode:["mixed","funny"]},
+{en:"Make a two-line poem about a starry night.",hi:"तारों भरी रात पर दो लाइन की कविता बनाएँ।",mode:["mixed","easy"]},
+
+{en:"Name five things that make a good team.",hi:"एक अच्छी team बनाने वाली पाँच खूबियाँ बताएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a shopkeeper selling imaginary moon rocks.",hi:"काल्पनिक moon rocks बेचने वाले दुकानदार का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Invent a funny name for a very slow turtle.",hi:"बहुत धीमे कछुए के लिए मज़ेदार नाम बनाएँ।",mode:["mixed","funny"]},
+{en:"Describe your dream treehouse in three sentences.",hi:"अपने सपनों के treehouse का वर्णन तीन वाक्यों में करें।",mode:["mixed","friends"]},
+{en:"Say the months of the year in reverse order.",hi:"साल के महीनों के नाम उल्टे क्रम में बोलें।",mode:["mixed","friends"]},
+{en:"Pretend to be a museum guide explaining an imaginary invention.",hi:"एक काल्पनिक invention समझाते museum guide का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Create a new name for a friendly cloud.",hi:"एक दोस्ताना बादल के लिए नया नाम बनाएँ।",mode:["mixed","easy"]},
+{en:"Give a 15-second motivational speech about learning something new.",hi:"कुछ नया सीखने के बारे में 15 सेकंड का प्रेरणादायक भाषण दें।",mode:["mixed","friends"]},
+{en:"Name five things that make a rainy day enjoyable.",hi:"बारिश के दिन को अच्छा बनाने वाली पाँच चीज़ें बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a news reporter covering a pillow festival.",hi:"तकियों के त्योहार की खबर सुनाते news reporter का अभिनय करें।",mode:["mixed","funny"]},
+
+{en:"Make up a funny greeting for an imaginary alien friend.",hi:"एक काल्पनिक alien दोस्त के लिए मज़ेदार greeting बनाएँ।",mode:["mixed","funny"]},
+{en:"Explain how to organise a desk in three steps.",hi:"अपनी desk व्यवस्थित करने का तरीका तीन steps में समझाएँ।",mode:["mixed","easy"]},
+{en:"Name five things that are useful on a journey.",hi:"यात्रा में काम आने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a magician presenting an ordinary eraser as a magical object.",hi:"एक साधारण eraser को जादुई चीज़ बताकर magician बनने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Create a short chant for your imaginary sports team.",hi:"अपनी काल्पनिक sports team के लिए एक छोटा chant बनाएँ।",mode:["mixed","friends"]},
+{en:"Describe a bicycle as if it were a spaceship.",hi:"एक bicycle का वर्णन ऐसे करें जैसे वह spaceship हो।",mode:["mixed","funny"]},
+{en:"Say five words that describe a peaceful place.",hi:"किसी शांत जगह का वर्णन करने वाले पाँच शब्द बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a librarian recommending a book to a dragon.",hi:"एक dragon को किताब recommend करते librarian का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Invent a new flavour for popcorn and give it a name.",hi:"Popcorn का एक नया flavour सोचें और उसे नाम दें।",mode:["mixed","friends"]},
+{en:"Give a short thank-you speech for an imaginary award.",hi:"एक काल्पनिक award मिलने पर छोटा thank-you speech दें।",mode:["mixed","easy"]},
+
+{en:"Act like a penguin introducing itself at a party.",hi:"किसी party में अपना परिचय देते penguin का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things you can do to help the environment.",hi:"पर्यावरण की मदद के लिए किए जा सकने वाले पाँच काम बताएँ।",mode:["mixed","friends"]},
+{en:"Create a funny advertisement for a self-cleaning school bag.",hi:"खुद साफ होने वाले school bag के लिए मज़ेदार advertisement बनाएँ।",mode:["mixed","funny"]},
+{en:"Explain your favourite season like a travel presenter.",hi:"अपने पसंदीदा मौसम का वर्णन travel presenter की तरह करें।",mode:["mixed","friends"]},
+{en:"Make a short story about a rabbit who wants to become an astronaut.",hi:"अंतरिक्ष यात्री बनने की इच्छा रखने वाले खरगोश पर छोटी कहानी बनाएँ।",mode:["mixed","funny"]},
+{en:"Name five things that can be recycled.",hi:"पाँच ऐसी चीज़ों के नाम बताएँ जिन्हें recycle किया जा सकता है।",mode:["mixed","easy"]},
+{en:"Pretend to announce the opening of an imaginary fun park.",hi:"एक काल्पनिक fun park के उद्घाटन की announcement करें।",mode:["mixed","funny"]},
+{en:"Create a slogan about being a helpful friend.",hi:"एक मददगार दोस्त बनने पर slogan बनाएँ।",mode:["mixed","friends"]},
+{en:"Describe a delicious meal without using the words tasty or delicious.",hi:"स्वादिष्ट खाने का वर्णन tasty या delicious शब्दों के बिना करें।",mode:["mixed","friends"]},
+{en:"Give your imaginary pet dinosaur a name and introduce it.",hi:"अपने काल्पनिक pet dinosaur को नाम देकर उसका परिचय दें।",mode:["mixed","funny"]},
+{en:"Pretend to be a famous chef presenting an imaginary pizza.",hi:"एक मशहूर chef बनकर काल्पनिक pizza पेश करने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Create a three-word motto for your group.",hi:"अपने समूह के लिए तीन शब्दों का motto बनाएँ।",mode:["mixed","friends"]},
+{en:"Describe an ordinary water bottle as if it were a priceless treasure.",hi:"एक साधारण पानी की बोतल का वर्णन ऐसे करें जैसे वह अनमोल खजाना हो।",mode:["mixed","funny"]},
+{en:"Name six animals in fifteen seconds.",hi:"पंद्रह सेकंड में छह जानवरों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Give an imaginary award to the Moon and explain why it deserves it.",hi:"चाँद को एक काल्पनिक award दें और बताएँ कि वह इसका हकदार क्यों है।",mode:["mixed","funny"]},
+{en:"Speak like a friendly pirate for twenty seconds.",hi:"बीस सेकंड तक दोस्ताना समुद्री डाकू की तरह बोलें।",mode:["mixed","funny"]},
+{en:"Invent a new name for a school made entirely of chocolate.",hi:"पूरी तरह chocolate से बने school के लिए नया नाम सोचें।",mode:["mixed","funny"]},
+{en:"Explain how to organise a bookshelf in three steps.",hi:"किताबों की shelf व्यवस्थित करने का तरीका तीन steps में समझाएँ।",mode:["mixed","easy"]},
+{en:"Make up a short cheer for your favourite sport.",hi:"अपने पसंदीदा खेल के लिए एक छोटा cheer बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a tour guide showing an imaginary underwater city.",hi:"एक काल्पनिक पानी के नीचे बसे शहर को दिखाते tour guide का अभिनय करें।",mode:["mixed","funny"]},
+
+{en:"Say five words that begin with the letter M.",hi:"M अक्षर से शुरू होने वाले पाँच शब्द बताएँ।",mode:["mixed","easy"]},
+{en:"Create a funny headline about a cat becoming a mayor.",hi:"एक बिल्ली के mayor बनने पर मज़ेदार headline बनाएँ।",mode:["mixed","funny"]},
+{en:"Describe your favourite meal like a food critic.",hi:"अपने पसंदीदा खाने का वर्णन food critic की तरह करें।",mode:["mixed","friends"]},
+{en:"Pretend to host a quiz show about imaginary planets.",hi:"काल्पनिक ग्रहों पर quiz show host करने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Make a two-line rhyme about a sleepy elephant.",hi:"एक नींद में डूबे हाथी पर दो लाइन की rhyme बनाएँ।",mode:["mixed","funny"]},
+{en:"List five objects that are usually made of wood.",hi:"आमतौर पर लकड़ी से बनी पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Invent a useful feature for a magical school notebook.",hi:"एक जादुई school notebook के लिए उपयोगी सुविधा सोचें।",mode:["mixed","friends"]},
+{en:"Pretend to be a sports commentator describing a race between two snails.",hi:"दो घोंघों की race का वर्णन करते sports commentator का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Give a short speech encouraging people to read more books.",hi:"लोगों को ज़्यादा किताबें पढ़ने के लिए प्रेरित करने वाला छोटा भाषण दें।",mode:["mixed","friends"]},
+{en:"Describe a banana without using the words yellow or fruit.",hi:"Yellow या fruit शब्दों का इस्तेमाल किए बिना केले का वर्णन करें।",mode:["mixed","friends"]},
+
+{en:"Pretend to be a robot that has just discovered music.",hi:"अभी-अभी संगीत खोजने वाले robot का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Invent a name for a friendly dinosaur who loves painting.",hi:"Painting पसंद करने वाले दोस्ताना dinosaur का नाम सोचें।",mode:["mixed","funny"]},
+{en:"Say the days of the week backwards.",hi:"हफ्ते के दिनों के नाम उल्टे क्रम में बोलें।",mode:["mixed","easy"]},
+{en:"Create a slogan for a fictional planet that welcomes visitors.",hi:"मेहमानों का स्वागत करने वाले काल्पनिक ग्रह के लिए slogan बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to sell an invisible bicycle in a shopping advertisement.",hi:"Shopping advertisement में अदृश्य bicycle बेचने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things you might see in a garden.",hi:"बगीचे में दिखाई देने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Make up a funny weather forecast for a planet made of popcorn.",hi:"Popcorn से बने ग्रह के लिए मज़ेदार weather forecast बनाएँ।",mode:["mixed","funny"]},
+{en:"Explain your favourite hobby as if you were teaching a beginner.",hi:"अपने पसंदीदा शौक को ऐसे समझाएँ जैसे आप किसी beginner को सिखा रहे हों।",mode:["mixed","friends"]},
+{en:"Create a name and a special power for an imaginary superhero.",hi:"एक काल्पनिक superhero का नाम और उसकी खास शक्ति बनाएँ।",mode:["mixed","funny"]},
+{en:"Describe a pencil box as if it were a treasure chest.",hi:"एक pencil box का वर्णन ऐसे करें जैसे वह खजाने का संदूक हो।",mode:["mixed","funny"]},
+
+{en:"Name five things that make a picnic enjoyable.",hi:"पिकनिक को मज़ेदार बनाने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to interview a talking sunflower.",hi:"एक बोलते हुए सूरजमुखी का interview लेने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Make a short announcement for an imaginary book festival.",hi:"एक काल्पनिक book festival के लिए छोटी announcement करें।",mode:["mixed","friends"]},
+{en:"Invent a new flavour of popcorn and describe its taste.",hi:"Popcorn का नया flavour बनाएँ और उसका स्वाद बताएँ।",mode:["mixed","funny"]},
+{en:"Speak for fifteen seconds as if you were a cartoon narrator.",hi:"पंद्रह सेकंड तक cartoon narrator की तरह बोलें।",mode:["mixed","funny"]},
+{en:"Name five things that are useful during a rainy day.",hi:"बारिश के दिन काम आने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a museum guide presenting a talking clock.",hi:"बोलने वाली घड़ी पेश करते museum guide का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Create a short poem about a flying kite.",hi:"उड़ती हुई पतंग पर छोटी कविता बनाएँ।",mode:["mixed","easy"]},
+{en:"Explain why a friendly dragon would make a good librarian.",hi:"समझाएँ कि एक दोस्ताना dragon अच्छा librarian क्यों बनेगा।",mode:["mixed","funny"]},
+{en:"Give a motivational message to an imaginary team of explorers.",hi:"काल्पनिक खोजकर्ताओं की team को प्रेरणादायक संदेश दें।",mode:["mixed","friends"]},
+
+{en:"Pretend to be a sleepy owl giving the morning news.",hi:"सुबह की खबरें सुनाते ऊँघते हुए उल्लू का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things you would take on a camping trip.",hi:"Camping trip पर ले जाने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Invent a funny name for a restaurant run by penguins.",hi:"Penguins द्वारा चलाए जाने वाले restaurant का मज़ेदार नाम बनाएँ।",mode:["mixed","funny"]},
+{en:"Describe your dream garden in four sentences.",hi:"अपने सपनों के बगीचे का वर्णन चार वाक्यों में करें।",mode:["mixed","friends"]},
+{en:"Pretend to be a teacher explaining the importance of recycling.",hi:"Recycling का महत्व समझाते teacher का अभिनय करें।",mode:["mixed","friends"]},
+{en:"Make a funny advertisement for a magical eraser.",hi:"एक जादुई eraser के लिए मज़ेदार advertisement बनाएँ।",mode:["mixed","funny"]},
+{en:"Say five words that rhyme with the word 'day'.",hi:"'Day' से rhyme करने वाले पाँच शब्द बताएँ।",mode:["mixed","easy"]},
+{en:"Create a welcome message for visitors arriving on Mars.",hi:"मंगल ग्रह पर आने वाले मेहमानों के लिए welcome message बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a chef explaining a recipe for imaginary moon cakes.",hi:"काल्पनिक moon cakes की recipe समझाते chef का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Describe a backpack as if it were a spaceship.",hi:"एक backpack का वर्णन ऐसे करें जैसे वह spaceship हो।",mode:["mixed","funny"]},
+
+{en:"Name five things that help you stay organised.",hi:"व्यवस्थित रहने में मदद करने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Make a short chant for a team of imaginary astronauts.",hi:"काल्पनिक astronauts की team के लिए छोटा chant बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a detective solving the mystery of a missing bookmark.",hi:"गायब bookmark का रहस्य सुलझाते detective का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Invent a funny title for a film about a confused robot.",hi:"एक उलझे हुए robot पर बनी फिल्म के लिए मज़ेदार title सोचें।",mode:["mixed","funny"]},
+{en:"Explain how to prepare for a school presentation in three steps.",hi:"School presentation की तैयारी के तीन steps समझाएँ।",mode:["mixed","easy"]},
+{en:"Name five things you might find at a railway station.",hi:"Railway station पर मिलने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to host a radio show for friendly aliens.",hi:"दोस्ताना aliens के लिए radio show host करने का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Create a two-line story about a magical umbrella.",hi:"एक जादुई छाते पर दो लाइन की कहानी बनाएँ।",mode:["mixed","friends"]},
+{en:"Give an imaginary award to a tree for helping the environment.",hi:"पर्यावरण की मदद करने के लिए एक पेड़ को काल्पनिक award दें।",mode:["mixed","friends"]},
+{en:"Describe a school bell as if it were a famous singer.",hi:"School bell का वर्णन ऐसे करें जैसे वह मशहूर singer हो।",mode:["mixed","funny"]},
+
+{en:"Name five objects that can be found in a classroom.",hi:"Classroom में मिलने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Invent a name for a library on the Moon.",hi:"चाँद पर बनी library के लिए नाम सोचें।",mode:["mixed","friends"]},
+{en:"Pretend to be a news reporter covering a festival for books.",hi:"किताबों के festival की खबर सुनाते news reporter का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Make a funny introduction for an imaginary talking parrot.",hi:"एक बोलने वाले काल्पनिक तोते का मज़ेदार परिचय दें।",mode:["mixed","funny"]},
+{en:"Explain how to care for a small indoor plant.",hi:"एक छोटे indoor plant की देखभाल कैसे करें, यह समझाएँ।",mode:["mixed","easy"]},
+{en:"Create a slogan about helping your neighbours.",hi:"अपने पड़ोसियों की मदद करने के बारे में slogan बनाएँ।",mode:["mixed","friends"]},
+{en:"Pretend to be a travel guide describing a city made of books.",hi:"किताबों से बने शहर का वर्णन करते travel guide का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things that make a good holiday.",hi:"अच्छी छुट्टी बनाने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Invent a new sport that could be played using paper balls.",hi:"कागज़ की गेंदों से खेला जा सकने वाला नया sport बनाएँ।",mode:["mixed","friends"]},
+{en:"Give a dramatic speech about the importance of a missing sock.",hi:"गायब मोज़े के महत्व पर नाटकीय भाषण दें।",mode:["mixed","funny"]},
+
+{en:"Pretend to be a friendly alien ordering food at a restaurant.",hi:"Restaurant में खाना order करते दोस्ताना alien का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things you would include in a dream classroom.",hi:"अपने सपनों की classroom में शामिल करने वाली पाँच चीज़ें बताएँ।",mode:["mixed","friends"]},
+{en:"Create a funny name for a very talkative cloud.",hi:"बहुत बोलने वाले बादल के लिए मज़ेदार नाम बनाएँ।",mode:["mixed","funny"]},
+{en:"Explain your favourite outdoor game in three sentences.",hi:"अपने पसंदीदा outdoor game को तीन वाक्यों में समझाएँ।",mode:["mixed","easy"]},
+{en:"Pretend to present a cooking show about making a fruit salad.",hi:"Fruit salad बनाने का cooking show पेश करने का अभिनय करें।",mode:["mixed","friends"]},
+{en:"Make up a short greeting for a group of visiting astronauts.",hi:"आने वाले astronauts के समूह के लिए छोटा greeting बनाएँ।",mode:["mixed","funny"]},
+{en:"Name five things that can make a room feel welcoming.",hi:"किसी कमरे को स्वागतयोग्य बनाने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Describe an ordinary notebook as if it were a powerful invention.",hi:"एक साधारण notebook का वर्णन ऐसे करें जैसे वह शक्तिशाली invention हो।",mode:["mixed","funny"]},
+{en:"Give a short speech about why teamwork matters.",hi:"Teamwork क्यों ज़रूरी है, इस पर छोटा भाषण दें।",mode:["mixed","friends"]},
+{en:"Pretend to be a cartoon character introducing a new planet.",hi:"नए ग्रह का परिचय देते cartoon character का अभिनय करें।",mode:["mixed","funny"]},
+
+{en:"Create a name for a café where every drink has a funny name.",hi:"ऐसे café का नाम बनाएँ जहाँ हर drink का मज़ेदार नाम हो।",mode:["mixed","funny"]},
+{en:"Say five words that begin with the letter S.",hi:"S अक्षर से शुरू होने वाले पाँच शब्द बताएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a librarian recommending a book to a friendly monster.",hi:"एक दोस्ताना monster को किताब recommend करते librarian का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Describe a perfect study break in three sentences.",hi:"एक बेहतरीन study break का वर्णन तीन वाक्यों में करें।",mode:["mixed","easy"]},
+{en:"Invent a useful gadget for people who love reading.",hi:"किताबें पढ़ना पसंद करने वालों के लिए उपयोगी gadget बनाएँ।",mode:["mixed","friends"]},
+{en:"Make a short poem about a little boat on a big ocean.",hi:"विशाल समुद्र में चलती छोटी नाव पर कविता बनाएँ।",mode:["mixed","easy"]},
+{en:"Pretend to be a sports commentator describing a race between paper airplanes.",hi:"कागज़ के हवाई जहाज़ों की race का वर्णन करते sports commentator का अभिनय करें।",mode:["mixed","funny"]},
+{en:"Name five things that help people communicate.",hi:"लोगों को बातचीत करने में मदद करने वाली पाँच चीज़ों के नाम बताएँ।",mode:["mixed","easy"]},
+{en:"Give an imaginary award to the sun for brightening everyone's day.",hi:"सबका दिन रोशन करने के लिए सूरज को काल्पनिक award दें।",mode:["mixed","funny"]},
+{en:"Create a friendly motto for a group of creative thinkers.",hi:"रचनात्मक सोच रखने वाले समूह के लिए दोस्ताना motto बनाएँ।",mode:["mixed","friends"]},
+{en:"Speak like a news reporter for the next 30 seconds.",hi:"Agle 30 seconds tak news reporter ki tarah bolo.",mode:["mixed","funny"]},
+{en:"Describe your favourite food without naming it.",hi:"Apne favourite food ka naam liye bina uska description do.",mode:["mixed","funny"]},
+{en:"Say the alphabet backwards as far as you can.",hi:"Jitna ho sake alphabet ko ulte order mein bolo.",mode:["mixed","funny"]},
+{en:"Make up a funny name for an imaginary superhero.",hi:"Ek imaginary superhero ka mazedaar naam banao.",mode:["mixed","funny"]},
+{en:"Explain how to make a sandwich like a cooking show host.",hi:"Cooking show host ki tarah sandwich banana samjhao.",mode:["mixed","funny"]},
+{en:"Talk in a robot voice for the next two turns.",hi:"Agli do turns tak robot ki awaaz mein baat karo.",mode:["mixed","funny"]},
+{en:"Name five things that are blue in ten seconds.",hi:"Das seconds mein paanch neeli cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Invent a new festival and explain how people celebrate it.",hi:"Ek naya festival invent karo aur batao log use kaise manayenge.",mode:["mixed","friends"]},
+{en:"Give a dramatic movie-trailer introduction to your day.",hi:"Apne din ka dramatic movie-trailer style introduction do.",mode:["mixed","funny"]},
+{en:"Describe your favourite movie using only three words.",hi:"Apni favourite movie ko sirf teen shabdon mein describe karo.",mode:["mixed","easy"]},
+
+{en:"Pretend you are a weather presenter describing imaginary weather.",hi:"Weather presenter bankar imaginary mausam ki report do.",mode:["mixed","funny"]},
+{en:"Create a short slogan for your group.",hi:"Apne group ke liye ek chhota sa slogan banao.",mode:["mixed","friends"]},
+{en:"Say a tongue twister three times clearly.",hi:"Ek tongue twister teen baar saaf-saaf bolo.",mode:["mixed","funny"]},
+{en:"Describe an ordinary object as if it were extremely expensive.",hi:"Kisi aam cheez ko aise describe karo jaise woh bahut mehengi ho.",mode:["mixed","funny"]},
+{en:"Invent a funny title for your autobiography.",hi:"Apni autobiography ke liye ek funny title banao.",mode:["mixed","funny"]},
+{en:"Speak for 20 seconds without using the word 'I'.",hi:"20 seconds tak 'main' shabd ka use kiye bina bolo.",mode:["mixed","friends"]},
+{en:"Name five fruits without repeating any.",hi:"Bina repeat kiye paanch fruits ke naam batao.",mode:["mixed","easy"]},
+{en:"Give a one-minute speech about why naps are useful.",hi:"Naps kyun useful hain, is par ek minute ki speech do.",mode:["mixed","funny"]},
+{en:"Make up a new name for the moon.",hi:"Chaand ke liye ek naya naam socho.",mode:["mixed","funny"]},
+{en:"Describe your dream holiday in exactly four sentences.",hi:"Apni dream holiday ko bilkul chaar sentences mein describe karo.",mode:["mixed","easy"]},
+
+{en:"Pretend to be a museum guide explaining a water bottle.",hi:"Museum guide bankar water bottle ke baare mein samjhao.",mode:["mixed","funny"]},
+{en:"Create a two-line poem about friendship.",hi:"Dosti par do lines ki poem banao.",mode:["mixed","friends"]},
+{en:"Say three positive things about yourself.",hi:"Apne baare mein teen achhi baatein bolo.",mode:["mixed","easy"]},
+{en:"Invent a new flavour of ice cream and name it.",hi:"Ice cream ka ek naya flavour invent karke uska naam rakho.",mode:["mixed","funny"]},
+{en:"Explain your morning routine like a sports commentator.",hi:"Sports commentator ki tarah apni morning routine samjhao.",mode:["mixed","funny"]},
+{en:"Make a funny but kind advertisement for a pencil.",hi:"Pencil ke liye ek funny lekin achha advertisement banao.",mode:["mixed","funny"]},
+{en:"Name six animals in fifteen seconds.",hi:"15 seconds mein chhe jaanwaron ke naam batao.",mode:["mixed","easy"]},
+{en:"Invent a secret greeting for your group.",hi:"Apne group ke liye ek secret greeting banao.",mode:["mixed","friends"]},
+{en:"Describe your favourite season without saying its name.",hi:"Apne favourite season ka naam liye bina uska description do.",mode:["mixed","easy"]},
+{en:"Pretend to host a cooking competition.",hi:"Cooking competition ke host hone ka natak karo.",mode:["mixed","funny"]},
+
+{en:"Tell a tiny story that includes a cat, a bicycle and a cake.",hi:"Ek chhoti kahani sunao jisme billi, cycle aur cake ho.",mode:["mixed","funny"]},
+{en:"Create a new word and explain its meaning.",hi:"Ek naya word banao aur uska meaning samjhao.",mode:["mixed","funny"]},
+{en:"Give everyone in the group a positive one-word compliment.",hi:"Group ke har member ko ek positive one-word compliment do.",mode:["mixed","friends"]},
+{en:"Speak like a cartoon character for 20 seconds.",hi:"20 seconds tak cartoon character ki tarah bolo.",mode:["mixed","funny"]},
+{en:"Name five things you would pack for a picnic.",hi:"Picnic ke liye pack karne wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Make up a funny dialogue between a spoon and a fork.",hi:"Chamach aur kaante ke beech ek funny dialogue banao.",mode:["mixed","funny"]},
+{en:"Explain how to brush your teeth as if teaching an alien.",hi:"Alien ko sikhane ki tarah daant brush karna samjhao.",mode:["mixed","funny"]},
+{en:"Say one sentence in a very cheerful voice.",hi:"Ek sentence bahut khush awaaz mein bolo.",mode:["mixed","easy"]},
+{en:"Invent a name for a fictional planet.",hi:"Ek imaginary planet ka naam invent karo.",mode:["mixed","funny"]},
+{en:"Describe your favourite book without revealing its title.",hi:"Apni favourite book ka title bataye bina uska description do.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a tour guide showing an imaginary city.",hi:"Tour guide bankar ek imaginary city ghumane ka natak karo.",mode:["mixed","funny"]},
+{en:"Make a list of five things that make you smile.",hi:"Aisi paanch cheezon ki list banao jo tumhe smile karati hain.",mode:["mixed","easy"]},
+{en:"Create a short chant for your team.",hi:"Apni team ke liye ek chhota chant banao.",mode:["mixed","friends"]},
+{en:"Describe a pencil as if it were a famous celebrity.",hi:"Pencil ko aise describe karo jaise woh famous celebrity ho.",mode:["mixed","funny"]},
+{en:"Say the names of seven countries in fifteen seconds.",hi:"15 seconds mein saat countries ke naam batao.",mode:["mixed","easy"]},
+{en:"Invent a funny rule for an imaginary school.",hi:"Ek imaginary school ke liye funny rule banao.",mode:["mixed","funny"]},
+{en:"Give a motivational speech to an imaginary plant.",hi:"Ek imaginary plant ko motivational speech do.",mode:["mixed","funny"]},
+{en:"Describe your favourite snack like a restaurant critic.",hi:"Restaurant critic ki tarah apne favourite snack ka review do.",mode:["mixed","funny"]},
+{en:"Make up a superhero whose power is making people laugh.",hi:"Aisa superhero banao jiski power logon ko hasana ho.",mode:["mixed","funny"]},
+{en:"Say five words that rhyme with 'light'.",hi:"'Light' ke saath rhyme karne wale paanch words bolo.",mode:["mixed","easy"]},
+
+{en:"Create a two-line advertisement for clean water.",hi:"Saaf paani ke liye do lines ka advertisement banao.",mode:["mixed","easy"]},
+{en:"Pretend to interview an imaginary talking tree.",hi:"Ek bolne wale imaginary ped ka interview lene ka natak karo.",mode:["mixed","funny"]},
+{en:"Tell the group about a skill you would like to learn.",hi:"Group ko ek aisi skill ke baare mein batao jo tum seekhna chahte ho.",mode:["mixed","friends"]},
+{en:"Explain your favourite game in three simple steps.",hi:"Apna favourite game teen simple steps mein samjhao.",mode:["mixed","easy"]},
+{en:"Invent a funny name for a pet dinosaur.",hi:"Pet dinosaur ke liye ek funny naam invent karo.",mode:["mixed","funny"]},
+{en:"Speak like a royal king or queen for the next 20 seconds.",hi:"Agale 20 seconds tak raja ya rani ki tarah baat karo.",mode:["mixed","funny"]},
+{en:"Make up a short song about your favourite snack.",hi:"Apne favourite snack par ek chhota gaana banao.",mode:["mixed","funny"]},
+{en:"Name five things found in a classroom.",hi:"Classroom mein milne wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Give a friendly welcome speech to an imaginary guest.",hi:"Ek imaginary guest ke liye friendly welcome speech do.",mode:["mixed","friends"]},
+{en:"Describe a rainbow as if you had never seen one before.",hi:"Rainbow ko aise describe karo jaise tumne use pehli baar dekha ho.",mode:["mixed","funny"]},
+
+{en:"Invent a new sport and explain its main rule.",hi:"Ek naya sport invent karo aur uska main rule samjhao.",mode:["mixed","friends"]},
+{en:"Tell a story using the words 'cloud', 'train' and 'cookie'.",hi:"'Cloud', 'train' aur 'cookie' words ka use karke kahani sunao.",mode:["mixed","funny"]},
+{en:"Say three things you appreciate about your school or learning place.",hi:"Apne school ya padhne ki jagah ki teen achhi baatein batao.",mode:["mixed","easy"]},
+{en:"Pretend to sell an invisible pair of shoes.",hi:"Ek invisible jodi shoes bechne ka natak karo.",mode:["mixed","funny"]},
+{en:"Create a nickname for an imaginary friendly robot.",hi:"Ek friendly imaginary robot ka nickname banao.",mode:["mixed","funny"]},
+{en:"Describe your favourite animal in a dramatic voice.",hi:"Apne favourite animal ko dramatic awaaz mein describe karo.",mode:["mixed","funny"]},
+{en:"Name five things that can be recycled.",hi:"Recycle ki ja sakne wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Give a short speech about the importance of kindness.",hi:"Kindness ki importance par ek chhoti speech do.",mode:["mixed","friends"]},
+{en:"Pretend to be a radio host introducing a song.",hi:"Radio host bankar ek gaane ka introduction do.",mode:["mixed","funny"]},
+{en:"Invent a new flavour of juice and describe it.",hi:"Juice ka ek naya flavour invent karke uska description do.",mode:["mixed","funny"]},
+
+{en:"Say a sentence using five words that start with the letter B.",hi:"B letter se shuru hone wale paanch words ka ek sentence banao.",mode:["mixed","easy"]},
+{en:"Give your group a team name and explain why you chose it.",hi:"Apne group ko team name do aur batao tumne woh kyun chuna.",mode:["mixed","friends"]},
+{en:"Pretend to be a teacher explaining how clouds form.",hi:"Teacher bankar samjhao ki clouds kaise bante hain.",mode:["mixed","easy"]},
+{en:"Make up a funny conversation between a book and a notebook.",hi:"Book aur notebook ke beech funny conversation banao.",mode:["mixed","funny"]},
+{en:"Describe your ideal weekend in five words.",hi:"Apne ideal weekend ko paanch words mein describe karo.",mode:["mixed","easy"]},
+{en:"Invent a special award for the kindest person in your group.",hi:"Apne group ke sabse kind person ke liye ek special award invent karo.",mode:["mixed","friends"]},
+{en:"Pretend to announce the arrival of a famous imaginary celebrity.",hi:"Ek famous imaginary celebrity ke aane ki announcement karo.",mode:["mixed","funny"]},
+{en:"Name five things you can do to help the environment.",hi:"Environment ki madad ke liye paanch kaam batao.",mode:["mixed","easy"]},
+{en:"Create a funny headline about a sleepy elephant.",hi:"Ek neend mein doobe haathi ke baare mein funny headline banao.",mode:["mixed","funny"]},
+{en:"Explain why your favourite hobby is enjoyable.",hi:"Samjhao ki tumhara favourite hobby mazedaar kyun hai.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a sports commentator describing a snail race.",hi:"Sports commentator bankar ghonghon ki race describe karo.",mode:["mixed","funny"]},
+{en:"Make a three-word slogan about teamwork.",hi:"Teamwork par teen words ka slogan banao.",mode:["mixed","friends"]},
+{en:"Describe a familiar place as if it were a magical kingdom.",hi:"Kisi jaani-pehchaani jagah ko magical kingdom ki tarah describe karo.",mode:["mixed","funny"]},
+{en:"Say five words that begin with the letter S.",hi:"S letter se shuru hone wale paanch words bolo.",mode:["mixed","easy"]},
+{en:"Invent a funny job title for someone who loves snacks.",hi:"Snacks pasand karne wale insaan ke liye funny job title banao.",mode:["mixed","funny"]},
+{en:"Give a one-minute talk about your favourite invention.",hi:"Apni favourite invention par ek minute baat karo.",mode:["mixed","friends"]},
+{en:"Pretend to be a chef describing an imaginary dish.",hi:"Chef bankar ek imaginary dish describe karo.",mode:["mixed","funny"]},
+{en:"Tell the group one thing you learned recently.",hi:"Group ko ek aisi baat batao jo tumne haal hi mein seekhi.",mode:["mixed","easy"]},
+{en:"Create a friendly greeting in a made-up language.",hi:"Ek banayi hui language mein friendly greeting banao.",mode:["mixed","funny"]},
+{en:"Describe your favourite place using only positive words.",hi:"Apni favourite jagah ko sirf positive words se describe karo.",mode:["mixed","easy"]},
+
+{en:"Pretend to be a detective solving the mystery of a missing biscuit.",hi:"Detective bankar gayab biscuit ki mystery solve karne ka natak karo.",mode:["mixed","funny"]},
+{en:"Make up a short rhyme about a sunny day.",hi:"Dhoop wale din par ek chhoti rhyme banao.",mode:["mixed","easy"]},
+{en:"Give an imaginary award to someone in the group for being helpful.",hi:"Group ke kisi helpful member ko imaginary award do.",mode:["mixed","friends"]},
+{en:"Explain how to organise a desk in three steps.",hi:"Desk ko organise karne ke teen steps samjhao.",mode:["mixed","easy"]},
+{en:"Invent a name for a café run by penguins.",hi:"Penguins ke chalaye hue café ka naam invent karo.",mode:["mixed","funny"]},
+{en:"Speak in a slow-motion voice for the next 15 seconds.",hi:"Agale 15 seconds tak slow-motion awaaz mein bolo.",mode:["mixed","funny"]},
+{en:"Name five things you might see in a park.",hi:"Park mein dikhne wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Create a funny slogan for a pillow.",hi:"Takiye ke liye ek funny slogan banao.",mode:["mixed","funny"]},
+{en:"Pretend to host a quiz show and ask the group one question.",hi:"Quiz show host bankar group se ek sawaal poochho.",mode:["mixed","friends"]},
+{en:"Describe a bicycle as if it were a luxury car.",hi:"Cycle ko aise describe karo jaise woh luxury car ho.",mode:["mixed","funny"]},
+
+{en:"Make up a two-line thank-you message for your friends.",hi:"Apne doston ke liye do lines ka thank-you message banao.",mode:["mixed","friends"]},
+{en:"Name five things that make a good teammate.",hi:"Ek achhe teammate ki paanch qualities batao.",mode:["mixed","easy"]},
+{en:"Pretend to be a news anchor reporting that homework has disappeared.",hi:"News anchor bankar report do ki homework gayab ho gaya hai.",mode:["mixed","funny"]},
+{en:"Invent a funny name for a school subject about snacks.",hi:"Snacks ke baare mein ek school subject ka funny naam banao.",mode:["mixed","funny"]},
+{en:"Explain your favourite celebration in three sentences.",hi:"Apni favourite celebration ko teen sentences mein samjhao.",mode:["mixed","easy"]},
+{en:"Give an imaginary weather forecast for a planet made of chocolate.",hi:"Chocolate se bane planet ka imaginary weather forecast do.",mode:["mixed","funny"]},
+{en:"Tell the group one helpful thing someone has taught you.",hi:"Group ko ek helpful baat batao jo tumhe kisi ne sikhayi ho.",mode:["mixed","friends"]},
+{en:"Make a funny dialogue between a cloud and the sun.",hi:"Badal aur suraj ke beech funny dialogue banao.",mode:["mixed","funny"]},
+{en:"Name five things you would take on a day trip.",hi:"Ek din ki trip par le jaane wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Give a cheerful introduction for the next player.",hi:"Agale player ka cheerful introduction do.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a game-show host announcing a silly prize.",hi:"Game-show host bankar ek silly prize announce karo.",mode:["mixed","funny"]},
+{en:"Invent a new name for a very slow turtle.",hi:"Bahut dheeme kachhue ke liye ek naya naam banao.",mode:["mixed","funny"]},
+{en:"Describe your favourite drink like a professional food reviewer.",hi:"Professional food reviewer ki tarah apne favourite drink ka review do.",mode:["mixed","funny"]},
+{en:"Say three encouraging sentences to the group.",hi:"Group ko teen encouraging sentences bolo.",mode:["mixed","friends"]},
+{en:"Name five objects that are usually found in a kitchen.",hi:"Kitchen mein aam taur par milne wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Pretend to be an astronaut describing your imaginary space trip.",hi:"Astronaut bankar apni imaginary space trip describe karo.",mode:["mixed","funny"]},
+{en:"Create a funny title for a story about a dancing potato.",hi:"Naachte hue aloo ki kahani ke liye funny title banao.",mode:["mixed","funny"]},
+{en:"Explain one way to make a new student feel welcome.",hi:"Naye student ko welcome feel karane ka ek tareeka samjhao.",mode:["mixed","friends"]},
+{en:"Make up a short chant using your team's name.",hi:"Apni team ke naam ka use karke ek chhota chant banao.",mode:["mixed","friends"]},
+{en:"Describe your perfect study break in three steps.",hi:"Apne perfect study break ko teen steps mein describe karo.",mode:["mixed","easy"]},
+
+{en:"Pretend to be a librarian recommending an imaginary book.",hi:"Librarian bankar ek imaginary book recommend karo.",mode:["mixed","funny"]},
+{en:"Invent a new flavour of popcorn and give it a name.",hi:"Popcorn ka naya flavour invent karke uska naam rakho.",mode:["mixed","funny"]},
+{en:"Say five words that rhyme with 'day'.",hi:"'Day' ke saath rhyme karne wale paanch words bolo.",mode:["mixed","easy"]},
+{en:"Give a short speech about why learning new things is fun.",hi:"Nayi cheezein seekhna mazedaar kyun hai, is par chhoti speech do.",mode:["mixed","friends"]},
+{en:"Pretend to interview an imaginary alien about its hobbies.",hi:"Ek imaginary alien ka uske hobbies ke baare mein interview lo.",mode:["mixed","funny"]},
+{en:"Create a positive motto for your group.",hi:"Apne group ke liye ek positive motto banao.",mode:["mixed","friends"]},
+{en:"Describe a notebook as if it were a treasure chest.",hi:"Notebook ko aise describe karo jaise woh khazane ka box ho.",mode:["mixed","funny"]},
+{en:"Name five ways to show appreciation to someone.",hi:"Kisi ke prati appreciation dikhane ke paanch tareeke batao.",mode:["mixed","easy"]},
+{en:"Make up a funny announcement for an imaginary snack break.",hi:"Imaginary snack break ke liye funny announcement banao.",mode:["mixed","funny"]},
+{en:"Give the next player a friendly and creative introduction.",hi:"Agale player ka friendly aur creative introduction do.",mode:["mixed","friends"]},
+{en:"Pretend to be a famous chef presenting a simple sandwich.",hi:"Mashhoor chef bankar ek simple sandwich present karo.",mode:["mixed","funny"]},
+{en:"Make up a funny name for a team of penguins.",hi:"Penguins ki team ke liye ek funny naam banao.",mode:["mixed","funny"]},
+{en:"Describe your favourite school day in three sentences.",hi:"Apne favourite school day ko teen sentences mein describe karo.",mode:["mixed","easy"]},
+{en:"Speak like a friendly robot introducing yourself.",hi:"Friendly robot ki tarah apna introduction do.",mode:["mixed","funny"]},
+{en:"Name five things that make a rainy day enjoyable.",hi:"Baarish ke din ko mazedaar banane wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Create a slogan for a shop that sells only cookies.",hi:"Sirf cookies bechne wali dukaan ke liye slogan banao.",mode:["mixed","funny"]},
+{en:"Give an imaginary award to the most creative person in the group.",hi:"Group ke sabse creative person ko imaginary award do.",mode:["mixed","friends"]},
+{en:"Explain how to make your favourite drink in four steps.",hi:"Apni favourite drink banane ke chaar steps samjhao.",mode:["mixed","easy"]},
+{en:"Pretend to be a tour guide showing a city on Mars.",hi:"Tour guide bankar Mars ke ek shehar ki sair karao.",mode:["mixed","funny"]},
+{en:"Make up a two-line poem about your favourite colour.",hi:"Apne favourite colour par do lines ki poem banao.",mode:["mixed","easy"]},
+
+{en:"Describe a school bag as if it were a magical object.",hi:"School bag ko aise describe karo jaise woh jaadui cheez ho.",mode:["mixed","funny"]},
+{en:"Name five things you would put in a dream treehouse.",hi:"Apne dream treehouse mein rakhne wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Pretend to host a cooking show about making toast.",hi:"Toast banane ke baare mein cooking show host karo.",mode:["mixed","funny"]},
+{en:"Create a friendly handshake using only two simple movements.",hi:"Sirf do simple movements se ek friendly handshake banao.",mode:["mixed","friends"]},
+{en:"Say a tongue twister in your clearest voice.",hi:"Ek tongue twister apni sabse saaf awaaz mein bolo.",mode:["mixed","funny"]},
+{en:"Invent a funny name for a sleepy dragon.",hi:"Ek neend mein doobe dragon ka funny naam banao.",mode:["mixed","funny"]},
+{en:"Give a short speech about your favourite hobby.",hi:"Apne favourite hobby par chhoti speech do.",mode:["mixed","easy"]},
+{en:"Describe a banana like a luxury product advertisement.",hi:"Banana ko luxury product ke advertisement ki tarah describe karo.",mode:["mixed","funny"]},
+{en:"Name five things that help you stay organised.",hi:"Organised rehne mein madad karne wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Pretend to be a news anchor reporting a chocolate festival.",hi:"News anchor bankar chocolate festival ki report do.",mode:["mixed","funny"]},
+
+{en:"Invent a new subject for an imaginary school.",hi:"Ek imaginary school ke liye naya subject invent karo.",mode:["mixed","funny"]},
+{en:"Tell a story that includes a rainbow, a key and a bicycle.",hi:"Rainbow, chaabi aur cycle ko lekar ek kahani sunao.",mode:["mixed","funny"]},
+{en:"Give the group three tips for having a fun game night.",hi:"Game night ko mazedaar banane ke liye group ko teen tips do.",mode:["mixed","friends"]},
+{en:"Pretend to be a scientist explaining why popcorn pops.",hi:"Scientist bankar samjhao ki popcorn kyun phoolta hai.",mode:["mixed","easy"]},
+{en:"Create a funny advertisement for an imaginary flying umbrella.",hi:"Ek imaginary udne wale chhate ka funny advertisement banao.",mode:["mixed","funny"]},
+{en:"Name five things you would take to a beach.",hi:"Beach par le jaane wali paanch cheezon ke naam batao.",mode:["mixed","easy"]},
+{en:"Speak like a royal announcer introducing the next player.",hi:"Royal announcer ki tarah agle player ka introduction do.",mode:["mixed","funny"]},
+{en:"Invent a new flavour of chocolate and describe it.",hi:"Chocolate ka naya flavour invent karke uska description do.",mode:["mixed","funny"]},
+{en:"Say three kind words to someone in the group.",hi:"Group mein kisi ek insaan ko teen achhe shabd bolo.",mode:["mixed","friends"]},
+{en:"Describe your favourite festival without naming it.",hi:"Apne favourite festival ka naam liye bina uska description do.",mode:["mixed","easy"]},
+
+{en:"Pretend to be a sports commentator describing a paper-plane contest.",hi:"Sports commentator bankar paper-plane competition describe karo.",mode:["mixed","funny"]},
+{en:"Create a motto for a team of friendly aliens.",hi:"Friendly aliens ki team ke liye motto banao.",mode:["mixed","funny"]},
+{en:"Name five things that are useful on a camping trip.",hi:"Camping trip mein kaam aane wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Explain how to care for a small plant in three steps.",hi:"Ek chhote plant ki dekhbhaal ke teen steps samjhao.",mode:["mixed","easy"]},
+{en:"Pretend to interview a talking refrigerator.",hi:"Ek bolte hue refrigerator ka interview lene ka natak karo.",mode:["mixed","funny"]},
+{en:"Make up a funny title for a movie about a lost sock.",hi:"Ek khoe hue moze par movie ka funny title banao.",mode:["mixed","funny"]},
+{en:"Give a 20-second speech praising your favourite fruit.",hi:"Apne favourite fruit ki tareef mein 20 seconds ki speech do.",mode:["mixed","funny"]},
+{en:"Name five things that make a good friend.",hi:"Ek achhe dost ki paanch qualities batao.",mode:["mixed","friends"]},
+{en:"Describe a pencil sharpener as if it were a tiny machine from the future.",hi:"Pencil sharpener ko future ki chhoti machine ki tarah describe karo.",mode:["mixed","funny"]},
+{en:"Create a short welcome message for a new team member.",hi:"Naye team member ke liye chhota welcome message banao.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a radio host announcing a holiday.",hi:"Radio host bankar holiday ki announcement karo.",mode:["mixed","funny"]},
+{en:"Invent a name for a restaurant run by friendly robots.",hi:"Friendly robots ke restaurant ka naam invent karo.",mode:["mixed","funny"]},
+{en:"Say five words that rhyme with 'star'.",hi:"'Star' ke saath rhyme karne wale paanch words bolo.",mode:["mixed","easy"]},
+{en:"Explain your favourite sport to someone who has never seen it.",hi:"Apna favourite sport aise samjhao jaise saamne wale ne kabhi dekha hi na ho.",mode:["mixed","easy"]},
+{en:"Make up a funny conversation between a cloud and a kite.",hi:"Badal aur patang ke beech funny conversation banao.",mode:["mixed","funny"]},
+{en:"Give a creative name to an imaginary underwater city.",hi:"Ek imaginary underwater city ko creative naam do.",mode:["mixed","funny"]},
+{en:"Name five things you can do to make someone feel welcome.",hi:"Kisi ko welcome feel karane ke paanch tareeke batao.",mode:["mixed","friends"]},
+{en:"Pretend to sell an invisible bicycle in a shop.",hi:"Dukaan mein invisible bicycle bechne ka natak karo.",mode:["mixed","funny"]},
+{en:"Describe your perfect birthday celebration in four sentences.",hi:"Apni perfect birthday celebration ko chaar sentences mein describe karo.",mode:["mixed","easy"]},
+{en:"Create a short cheer for everyone playing the game.",hi:"Game khelne wale sabhi logon ke liye ek chhota cheer banao.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a teacher explaining how a rainbow forms.",hi:"Teacher bankar samjhao ki rainbow kaise banta hai.",mode:["mixed","easy"]},
+{en:"Invent a funny name for a very forgetful robot.",hi:"Ek bahut bhulakkad robot ka funny naam banao.",mode:["mixed","funny"]},
+{en:"Tell a story using the words 'pencil', 'planet' and 'pizza'.",hi:"Pencil, planet aur pizza words ka use karke kahani sunao.",mode:["mixed","funny"]},
+{en:"Name five things you would include in a perfect picnic.",hi:"Perfect picnic mein rakhne wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Give a friendly introduction to an imaginary pet.",hi:"Ek imaginary pet ka friendly introduction do.",mode:["mixed","funny"]},
+{en:"Pretend to be a museum guide explaining a pair of slippers.",hi:"Museum guide bankar chappal ke baare mein samjhao.",mode:["mixed","funny"]},
+{en:"Create a slogan about helping others.",hi:"Doosron ki madad karne par ek slogan banao.",mode:["mixed","friends"]},
+{en:"Describe your favourite place using exactly five words.",hi:"Apni favourite jagah ko bilkul paanch words mein describe karo.",mode:["mixed","easy"]},
+{en:"Make up a funny headline about a dancing giraffe.",hi:"Naachte hue giraffe ke baare mein funny headline banao.",mode:["mixed","funny"]},
+{en:"Name five activities that can be enjoyed indoors.",hi:"Ghar ke andar ki ja sakne wali paanch activities batao.",mode:["mixed","easy"]},
+
+{en:"Pretend to be an astronaut giving a welcome message from the Moon.",hi:"Astronaut bankar chaand se welcome message do.",mode:["mixed","funny"]},
+{en:"Invent a new name for a magical library.",hi:"Ek jaadui library ka naya naam invent karo.",mode:["mixed","funny"]},
+{en:"Give a short speech about why teamwork matters.",hi:"Teamwork kyun zaroori hai, is par chhoti speech do.",mode:["mixed","friends"]},
+{en:"Explain how to organise a bookshelf in three steps.",hi:"Bookshelf organise karne ke teen steps samjhao.",mode:["mixed","easy"]},
+{en:"Create a funny dialogue between a clock and a calendar.",hi:"Clock aur calendar ke beech funny dialogue banao.",mode:["mixed","funny"]},
+{en:"Name five things that make a classroom comfortable.",hi:"Classroom ko comfortable banane wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Pretend to host an award ceremony for imaginary animals.",hi:"Imaginary animals ke liye award ceremony host karo.",mode:["mixed","funny"]},
+{en:"Invent a new game that can be played with paper.",hi:"Paper se khela ja sakne wala ek naya game invent karo.",mode:["mixed","friends"]},
+{en:"Describe your favourite meal like a food blogger.",hi:"Food blogger ki tarah apne favourite meal ko describe karo.",mode:["mixed","funny"]},
+{en:"Say three encouraging things to the player on your left.",hi:"Apne baayein taraf baithe player ko teen encouraging baatein bolo.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a detective investigating a missing library book.",hi:"Detective bankar gayab library book ki jaanch karo.",mode:["mixed","funny"]},
+{en:"Create a funny name for a school attended by dinosaurs.",hi:"Dinosaurs ke school ke liye funny naam banao.",mode:["mixed","funny"]},
+{en:"Name five things that can be used to make art.",hi:"Art banane ke liye use hone wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Give a 30-second presentation about your favourite animal.",hi:"Apne favourite animal par 30 seconds ki presentation do.",mode:["mixed","easy"]},
+{en:"Make up a short song about a rainy afternoon.",hi:"Baarish wali dopahar par ek chhota gaana banao.",mode:["mixed","funny"]},
+{en:"Pretend to be a shopkeeper selling imaginary moon rocks.",hi:"Dukaanwala bankar imaginary moon rocks becho.",mode:["mixed","funny"]},
+{en:"Invent a funny award for the best storyteller.",hi:"Sabse achhe storyteller ke liye funny award invent karo.",mode:["mixed","friends"]},
+{en:"Describe a normal chair as if it were a royal throne.",hi:"Ek normal chair ko royal throne ki tarah describe karo.",mode:["mixed","funny"]},
+{en:"Name five ways to spend a screen-free afternoon.",hi:"Screen ke bina dopahar bitane ke paanch tareeke batao.",mode:["mixed","easy"]},
+{en:"Give the group a positive message for the day.",hi:"Group ko aaj ke liye ek positive message do.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a presenter introducing a brand-new invention.",hi:"Presenter bankar ek bilkul nayi invention ka introduction do.",mode:["mixed","funny"]},
+{en:"Create a funny title for a book about a clever potato.",hi:"Ek hoshiyaar aloo ki book ke liye funny title banao.",mode:["mixed","funny"]},
+{en:"Say five words that rhyme with 'play'.",hi:"'Play' ke saath rhyme karne wale paanch words bolo.",mode:["mixed","easy"]},
+{en:"Explain how to prepare for a fun family game night.",hi:"Family game night ki taiyaari kaise karni hai, samjhao.",mode:["mixed","easy"]},
+{en:"Invent a name for a friendly monster who loves books.",hi:"Kitabein pasand karne wale friendly monster ka naam banao.",mode:["mixed","funny"]},
+{en:"Pretend to be a weather reporter on a planet of ice cream.",hi:"Ice cream ke planet par weather reporter banne ka natak karo.",mode:["mixed","funny"]},
+{en:"Tell the group one thing you admire about teamwork.",hi:"Group ko teamwork ki ek achhi baat batao jo tumhe pasand hai.",mode:["mixed","friends"]},
+{en:"Describe your favourite holiday destination without naming it.",hi:"Apni favourite holiday destination ka naam liye bina describe karo.",mode:["mixed","easy"]},
+{en:"Make a funny conversation between a backpack and a lunchbox.",hi:"Backpack aur lunchbox ke beech funny conversation banao.",mode:["mixed","funny"]},
+{en:"Give a short motivational message to the next player.",hi:"Agale player ko ek chhota motivational message do.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a game-show host asking a simple riddle.",hi:"Game-show host bankar ek simple paheli poochho.",mode:["mixed","funny"]},
+{en:"Invent a new flavour of popcorn for a movie night.",hi:"Movie night ke liye popcorn ka naya flavour invent karo.",mode:["mixed","funny"]},
+{en:"Name five things that make a good holiday.",hi:"Ek achhi holiday banane wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Explain your favourite subject as if it were a TV show.",hi:"Apne favourite subject ko TV show ki tarah samjhao.",mode:["mixed","funny"]},
+{en:"Create a two-line poem about a friendly dog.",hi:"Ek friendly dog par do lines ki poem banao.",mode:["mixed","easy"]},
+{en:"Pretend to be a librarian announcing a book festival.",hi:"Librarian bankar book festival ki announcement karo.",mode:["mixed","funny"]},
+{en:"Invent a funny name for a group of dancing bananas.",hi:"Naachte hue bananas ke group ka funny naam banao.",mode:["mixed","funny"]},
+{en:"Tell the group three things you enjoy learning.",hi:"Group ko teen cheezein batao jo tumhe seekhna pasand hain.",mode:["mixed","friends"]},
+{en:"Describe a paper clip as if it were a useful invention.",hi:"Paper clip ko ek useful invention ki tarah describe karo.",mode:["mixed","funny"]},
+{en:"Give a cheerful farewell speech for an imaginary festival.",hi:"Ek imaginary festival ke liye cheerful farewell speech do.",mode:["mixed","funny"]},
+
+{en:"Pretend to be a chef creating a menu for friendly aliens.",hi:"Chef bankar friendly aliens ke liye menu banao.",mode:["mixed","funny"]},
+{en:"Make up a funny headline about a flying school bag.",hi:"Udte hue school bag ke baare mein funny headline banao.",mode:["mixed","funny"]},
+{en:"Name five things you would like to see in a science museum.",hi:"Science museum mein dekhna chahoge aisi paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Give a 20-second talk about the value of patience.",hi:"Patience ki importance par 20 seconds baat karo.",mode:["mixed","friends"]},
+{en:"Invent a new name for a tiny planet made of jelly.",hi:"Jelly se bane chhote planet ka naya naam banao.",mode:["mixed","funny"]},
+{en:"Pretend to be a radio host interviewing a talking pencil.",hi:"Radio host bankar ek bolte hue pencil ka interview lo.",mode:["mixed","funny"]},
+{en:"Create a friendly team cheer using three short lines.",hi:"Teen chhoti lines mein friendly team cheer banao.",mode:["mixed","friends"]},
+{en:"Describe your favourite outdoor activity in four words.",hi:"Apni favourite outdoor activity ko chaar words mein describe karo.",mode:["mixed","easy"]},
+{en:"Make up a funny conversation between two sleepy clouds.",hi:"Do neend mein doobe badalon ke beech funny conversation banao.",mode:["mixed","funny"]},
+{en:"Give the group one simple idea for a creative activity.",hi:"Group ko ek creative activity ka simple idea do.",mode:["mixed","friends"]},
+
+{en:"Pretend to be a travel presenter describing an imaginary island.",hi:"Travel presenter bankar ek imaginary island describe karo.",mode:["mixed","funny"]},
+{en:"Invent a funny name for a robot that loves gardening.",hi:"Gardening pasand karne wale robot ka funny naam banao.",mode:["mixed","funny"]},
+{en:"Name five things that help you have a productive day.",hi:"Productive din bitane mein madad karne wali paanch cheezein batao.",mode:["mixed","easy"]},
+{en:"Explain how to make a simple paper bookmark.",hi:"Ek simple paper bookmark banana samjhao.",mode:["mixed","easy"]},
+{en:"Create a short advertisement for an imaginary talking alarm clock.",hi:"Ek imaginary bolne wali alarm clock ka chhota advertisement banao.",mode:["mixed","funny"]},
+{en:"Pretend to announce the winners of a friendly drawing contest.",hi:"Friendly drawing contest ke winners announce karne ka natak karo.",mode:["mixed","friends"]},
+{en:"Tell a short story about a cloud that wanted to become a kite.",hi:"Ek aise badal ki chhoti kahani sunao jo patang banna chahta tha.",mode:["mixed","funny"]},
+{en:"Describe your favourite snack using only positive adjectives.",hi:"Apne favourite snack ko sirf positive adjectives se describe karo.",mode:["mixed","easy"]},
+{en:"Give a kind compliment to the player on your right.",hi:"Apne daayein taraf baithe player ko ek achha compliment do.",mode:["mixed","friends"]},
+{en:"Create a funny closing announcement for the game.",hi:"Game ke end ke liye ek funny closing announcement banao.",mode:["mixed","funny"]}
+];
+</script>
+
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+
+</main>
+
+<footer>
+            <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+<script src="../common/theme.js"></script>
+
+<!-- PART 2: INSERT THE GAME DATA AND SCRIPT HERE -->
+
+<script>
+(function () {
+    "use strict";
+
+    const usedPrompts = new Set();
+
+    let currentType = "";
+    let currentPrompt = null;
+    let currentIndex = -1;
+    let currentPool = [];
+
+    const el = {
+        mode: document.getElementById("gameMode"),
+        truth: document.getElementById("truthButton"),
+        dare: document.getElementById("dareButton"),
+        next: document.getElementById("nextButton"),
+        copy: document.getElementById("copyButton"),
+        skip: document.getElementById("skipButton"),
+        reset: document.getElementById("resetButton"),
+        type: document.getElementById("promptType"),
+        placeholder: document.getElementById("promptPlaceholder"),
+        hindi: document.getElementById("promptHindi"),
+        english: document.getElementById("promptEnglish"),
+        status: document.getElementById("statusMessage"),
+        used: document.getElementById("usedCount"),
+        remaining: document.getElementById("remainingCount")
+    };
+
+    function getSource(type) {
+        return type === "truth" ? truthQuestions : dareChallenges;
+    }
+
+    function getPool(type) {
+        const mode = el.mode.value;
+        const source = getSource(type);
+
+        return source
+            .map((prompt, index) => ({ prompt, index }))
+            .filter(item => {
+                const modes = item.prompt.mode || ["mixed"];
+
+                return mode === "mixed" || modes.includes(mode);
+            });
+    }
+
+    function updateStats() {
+        const truthUsed = [...usedPrompts].filter(
+            key => key.startsWith("truth-")
+        ).length;
+
+        const dareUsed = [...usedPrompts].filter(
+            key => key.startsWith("dare-")
+        ).length;
+
+        const total = truthQuestions.length + dareChallenges.length;
+        const used = truthUsed + dareUsed;
+
+        el.used.textContent = used;
+        el.remaining.textContent = Math.max(0, total - used);
+    }
+
+    function displayPrompt(type) {
+        currentType = type;
+        currentPool = getPool(type);
+
+        const available = currentPool.filter(item =>
+            !usedPrompts.has(type + "-" + item.index)
+        );
+
+        if (available.length === 0) {
+            currentPrompt = null;
+            currentIndex = -1;
+
+            el.type.textContent = type.toUpperCase();
+            el.hindi.textContent =
+                "इस मोड के सभी prompts इस्तेमाल हो चुके हैं।";
+            el.english.textContent =
+                "All prompts in this mode have been used. Choose another mode or reset the game.";
+
+            el.placeholder.style.display = "none";
+            el.status.textContent = "No prompts remaining in this mode.";
+
+            updateStats();
+            return;
+        }
+
+        const selected =
+            available[Math.floor(Math.random() * available.length)];
+
+        currentPrompt = selected.prompt;
+        currentIndex = selected.index;
+
+        usedPrompts.add(type + "-" + currentIndex);
+
+        el.type.textContent = type.toUpperCase();
+        el.hindi.textContent = currentPrompt.hi;
+        el.english.textContent = currentPrompt.en;
+
+        el.placeholder.style.display = "none";
+        el.status.textContent = "New prompt selected!";
+
+        updateStats();
+    }
+
+    function nextPrompt() {
+        if (currentType) {
+            displayPrompt(currentType);
+        } else {
+            el.status.textContent = "Please choose Truth or Dare first.";
+        }
+    }
+
+    function copyPrompt() {
+        if (!currentPrompt) {
+            el.status.textContent = "Choose a prompt first.";
+            return;
+        }
+
+        const text =
+            currentType.toUpperCase() +
+            "\n\n" +
+            currentPrompt.hi +
+            "\n\n" +
+            currentPrompt.en;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    el.status.textContent = "Prompt copied successfully!";
+                })
+                .catch(() => {
+                    el.status.textContent =
+                        "Copy failed. Please copy the text manually.";
+                });
+        } else {
+            el.status.textContent =
+                "Clipboard is not supported in this browser.";
+        }
+    }
+
+    function resetGame() {
+        usedPrompts.clear();
+
+        currentType = "";
+        currentPrompt = null;
+        currentIndex = -1;
+        currentPool = [];
+
+        el.type.textContent = "READY TO PLAY";
+        el.hindi.textContent = "";
+        el.english.textContent = "";
+
+        el.placeholder.textContent =
+            "Choose Truth or Dare to get your first prompt.";
+        el.placeholder.style.display = "block";
+
+        el.status.textContent = "Game reset successfully.";
+
+        updateStats();
+    }
+
+    el.truth.addEventListener("click", () => {
+        displayPrompt("truth");
+    });
+
+    el.dare.addEventListener("click", () => {
+        displayPrompt("dare");
+    });
+
+    el.next.addEventListener("click", nextPrompt);
+
+    el.skip.addEventListener("click", nextPrompt);
+
+    el.copy.addEventListener("click", copyPrompt);
+
+    el.reset.addEventListener("click", resetGame);
+
+    el.mode.addEventListener("change", resetGame);
+
+    updateStats();
+
+    if (
+        truthQuestions.length !== 500 ||
+        dareChallenges.length !== 500
+    ) {
+        el.status.textContent =
+            "Check prompt data: Truth " + truthQuestions.length +
+            ", Dare " + dareChallenges.length +
+            ". Expected 500 each.";
+    }
+})();
+</script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   <!--=========================================-->
+   
+
+</body>
+</html>

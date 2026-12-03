@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free QR Code Generator – Create Custom QR Codes | TOOLVERSE</title>
+
+  <meta name="description" content="Create and download QR codes for websites, text, Wi-Fi, WhatsApp, email, phone, contact cards, locations, events and UPI payments with the free TOOLVERSE QR Code Generator.">
+
+  <meta name="keywords" content="QR code generator, free QR code maker, create QR code online, website QR code, WiFi QR code, WhatsApp QR code, UPI QR code, contact QR code, custom QR code">
+
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1769d2">
+
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/qr-generator.html">
+  <script>
+(function () {
+    try {
+        const savedTheme = localStorage.getItem("toolverse-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+    } catch (error) {
+        console.warn("Theme could not be loaded.");
+    }
+})();
+</script>
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free QR Code Generator – TOOLVERSE">
+  <meta property="og:description" content="Create custom QR codes for websites, Wi-Fi, WhatsApp, UPI and more.">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/qr-generator.html">
+  <meta property="og:site_name" content="TOOLVERSE">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free QR Code Generator – TOOLVERSE">
+  <meta name="twitter:description" content="Generate and download QR codes for different types of information.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 16px;
+      line-height: 1.6;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .back-link {
+      display: inline-block;
+      margin: 5px 0 18px;
+      color: #1769d2;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto 25px;
+      background: #fff;
+      border: 1px solid #dce9f8;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1769d2;
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    
+
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input:not([type="checkbox"]):not([type="color"]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+      color: #172b4d;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 44px;
+      padding: 4px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 7px;
+      accent-color: #1769d2;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2478df;
+      box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+    }
+
+    .field-group {
+      display: none;
+      margin-top: 12px;
+      padding: 15px;
+      background: #f8fbff;
+      border: 1px solid #e1ecf8;
+      border-radius: 10px;
+    }
+
+    .field-group.active {
+      display: block;
+    }
+
+    .field-note {
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #1769d2;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    button:hover {
+      background: #1058b5;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .secondary-button {
+      background: #eaf2fc;
+      color: #1769d2;
+    }
+
+    .secondary-button:hover {
+      background: #dceaff;
+    }
+
+    .result {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      text-align: center;
+      background: #f8fbff;
+      border: 1px solid #dce9f8;
+      border-radius: 12px;
+    }
+
+    .result h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .message {
+      display: none;
+      margin-top: 14px;
+      padding: 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.error {
+      display: block;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .message.success {
+      display: block;
+      color: #166534;
+      background: #f0fdf4;
+    }
+
+    .section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .section h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .section h3 {
+      color: #24558b;
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .section p,
+    .section li {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .section p {
+      margin-bottom: 12px;
+    }
+
+    .section ul {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    .faq-item {
+      margin-bottom: 11px;
+      padding: 14px;
+      background: #f8fbff;
+      border: 1px solid #e1ecf8;
+      border-radius: 9px;
+    }
+
+    .faq-item h3 {
+      color: #24558b;
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .faq-item p {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .note {
+      margin-top: 15px;
+      padding: 13px;
+      background: #eef6ff;
+      border-left: 4px solid #1976df;
+      border-radius: 7px;
+      color: #405574;
+      font-size: 13px;
+    }
+
+    .footer {
+      max-width: 760px;
+      margin: 20px auto;
+      padding: 18px 10px;
+      text-align: center;
+      border-top: 1px solid #dce9f8;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-top: 12px;
+    }
+
+    .footer a {
+      color: #1769d2;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 11px;
+      }
+
+      .container {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .two-columns,
+      .result-actions {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    /* DARK MODE */
+    html[data-theme="dark"] body {
+      background: #0f172a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .container {
+      background: #172338 !important;
+      color: #e5e7eb !important;
+      border-color: #334155 !important;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] .field-group,
+    html[data-theme="dark"] .result,
+    html[data-theme="dark"] .faq-item {
+      background: #223650 !important;
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] input:not([type="checkbox"]):not([type="color"]),
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background: #223650 !important;
+      color: #e5e7eb !important;
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] input[type="color"] {
+      background: #223650 !important;
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] #qrcode {
+      background: #fff !important;
+    }
+
+    html[data-theme="dark"] .section {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] .section p,
+    html[data-theme="dark"] .section li,
+    html[data-theme="dark"] .faq-item p,
+    html[data-theme="dark"] .field-note {
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .section h3,
+    html[data-theme="dark"] .faq-item h3 {
+      color: #bfdbfe !important;
+    }
+
+    html[data-theme="dark"] .note {
+      background: #223650 !important;
+      color: #cbd5e1 !important;
+      border-left-color: #60a5fa !important;
+    }
+
+    html[data-theme="dark"] .secondary-button {
+      background: #29476b !important;
+      color: #dbeafe !important;
+    }
+
+    html[data-theme="dark"] .back-link,
+    html[data-theme="dark"] .footer a {
+      color: #93c5fd !important;
+    }
+
+    html[data-theme="dark"] .footer {
+      color: #aebed2 !important;
+      border-color: #334155 !important;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOOLVERSE QR Code Generator",
+    "url": "https://toolverse-pro.pages.dev/tools/qr-generator.html",
+    "description": "Create QR codes for websites, text, Wi-Fi, WhatsApp, email, phone numbers, contact cards, locations, events and UPI payments.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <a class="back-link" href="../index.html">← Back to Home</a>
+
+  <main class="container">
+
+    <h1>QR Code Generator</h1>
+
+    <p class="subtitle">
+      Create QR codes for websites, WhatsApp, Wi-Fi, UPI and more.
+    </p>
+    
+
+    <label for="qrType">Choose QR Code Type</label>
+
+    <select id="qrType">
+      <option value="website">Website URL</option>
+      <option value="text">Plain Text</option>
+      <option value="wifi">Wi-Fi Connection</option>
+      <option value="email">Email</option>
+      <option value="phone">Phone Number</option>
+      <option value="sms">SMS Message</option>
+      <option value="whatsapp">WhatsApp</option>
+      <option value="contact">Contact Card</option>
+      <option value="location">Location</option>
+      <option value="event">Event</option>
+      <option value="upi">UPI Payment</option>
+    </select>
+
+    <!-- WEBSITE -->
+    <section class="field-group" data-type="website">
+      <label for="websiteUrl">Website URL</label>
+      <input id="websiteUrl" type="url" placeholder="https://example.com">
+      <p class="field-note">Enter the complete website address.</p>
+    </section>
+
+    <!-- TEXT -->
+    <section class="field-group" data-type="text">
+      <label for="plainText">Your Text</label>
+      <textarea id="plainText" placeholder="Enter your text here"></textarea>
+    </section>
+
+    <!-- WIFI -->
+    <section class="field-group" data-type="wifi">
+      <label for="wifiName">Wi-Fi Network Name (SSID)</label>
+      <input id="wifiName" type="text" placeholder="Enter Wi-Fi name">
+
+      <label for="wifiPassword">Wi-Fi Password</label>
+      <input id="wifiPassword" type="password" placeholder="Enter Wi-Fi password">
+
+      <label for="wifiSecurity">Security Type</label>
+      <select id="wifiSecurity">
+        <option value="WPA">WPA / WPA2</option>
+        <option value="WEP">WEP</option>
+        <option value="nopass">No Password</option>
+      </select>
+
+      <label>
+        <input id="wifiHidden" type="checkbox">
+        Hidden Network
+      </label>
+    </section>
+
+    <!-- EMAIL -->
+    <section class="field-group" data-type="email">
+      <label for="emailAddress">Email Address</label>
+      <input id="emailAddress" type="email" placeholder="name@example.com">
+
+      <label for="emailSubject">Subject</label>
+      <input id="emailSubject" type="text" placeholder="Email subject">
+
+      <label for="emailBody">Message</label>
+      <textarea id="emailBody" placeholder="Write your email message"></textarea>
+    </section>
+
+    <!-- PHONE -->
+    <section class="field-group" data-type="phone">
+      <label for="phoneNumber">Phone Number</label>
+      <input id="phoneNumber" type="tel" placeholder="+919876543210">
+    </section>
+
+    <!-- SMS -->
+    <section class="field-group" data-type="sms">
+      <label for="smsNumber">Phone Number</label>
+      <input id="smsNumber" type="tel" placeholder="+919876543210">
+
+      <label for="smsMessage">SMS Message</label>
+      <textarea id="smsMessage" placeholder="Enter your message"></textarea>
+    </section>
+
+    <!-- WHATSAPP -->
+    <section class="field-group" data-type="whatsapp">
+      <label for="whatsappNumber">WhatsApp Phone Number</label>
+      <input id="whatsappNumber" type="tel" placeholder="919876543210">
+
+      <p class="field-note">
+        Enter country code and number without the + sign.
+        Example: 919876543210
+      </p>
+
+      <label for="whatsappMessage">Pre-filled Message (Optional)</label>
+      <textarea id="whatsappMessage" placeholder="Hello! I want to contact you."></textarea>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="field-group" data-type="contact">
+      <label for="contactName">Full Name</label>
+      <input id="contactName" type="text" placeholder="Your name">
+
+      <label for="contactPhone">Phone Number</label>
+      <input id="contactPhone" type="tel" placeholder="+919876543210">
+
+      <label for="contactEmail">Email Address (Optional)</label>
+      <input id="contactEmail" type="email" placeholder="name@example.com">
+
+      <label for="contactCompany">Company (Optional)</label>
+      <input id="contactCompany" type="text" placeholder="Company name">
+
+      <label for="contactWebsite">Website (Optional)</label>
+      <input id="contactWebsite" type="url" placeholder="https://example.com">
+    </section>
+
+    <!-- LOCATION -->
+    <section class="field-group" data-type="location">
+      <label for="latitude">Latitude</label>
+      <input id="latitude" type="number" step="any" placeholder="19.0760">
+
+      <label for="longitude">Longitude</label>
+      <input id="longitude" type="number" step="any" placeholder="72.8777">
+
+      <p class="field-note">
+        Enter the latitude and longitude of the place.
+      </p>
+    </section>
+
+    <!-- EVENT -->
+    <section class="field-group" data-type="event">
+      <label for="eventTitle">Event Title</label>
+      <input id="eventTitle" type="text" placeholder="Event name">
+
+      <label for="eventLocation">Event Location</label>
+      <input id="eventLocation" type="text" placeholder="Event venue">
+
+      <div class="two-columns">
+        <div>
+          <label for="eventStart">Start Date and Time</label>
+          <input id="eventStart" type="datetime-local">
+        </div>
+
+        <div>
+          <label for="eventEnd">End Date and Time</label>
+          <input id="eventEnd" type="datetime-local">
+        </div>
+      </div>
+
+      <label for="eventDescription">Description (Optional)</label>
+      <textarea id="eventDescription" placeholder="Event details"></textarea>
+    </section>
+
+    <!-- UPI -->
+    <section class="field-group" data-type="upi">
+      <label for="upiId">UPI ID</label>
+      <input id="upiId" type="text" placeholder="yourname@bank">
+
+      <label for="upiName">Payee Name</label>
+      <input id="upiName" type="text" placeholder="Your name">
+
+      <label for="upiAmount">Amount (Optional)</label>
+      <input id="upiAmount" type="number" min="0" step="0.01" placeholder="100">
+
+      <label for="upiNote">Payment Note (Optional)</label>
+      <input id="upiNote" type="text" placeholder="Payment for">
+    </section>
+
+    <!-- QR DESIGN -->
+    <section class="section">
+      <h2>QR Code Design</h2>
+
+      <div class="two-columns">
+        <div>
+          <label for="qrSize">QR Code Size</label>
+          <select id="qrSize">
+            <option value="180">Small</option>
+            <option value="250" selected>Medium</option>
+            <option value="350">Large</option>
+            <option value="500">Extra Large</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="qrLevel">Error Correction</label>
+          <select id="qrLevel">
+            <option value="L">Low</option>
+            <option value="M" selected>Medium</option>
+            <option value="Q">Quartile</option>
+            <option value="H">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-columns">
+        <div>
+          <label for="qrForeground">QR Colour</label>
+          <input id="qrForeground" type="color" value="#000000">
+        </div>
+
+        <div>
+          <label for="qrBackground">Background Colour</label>
+          <input id="qrBackground" type="color" value="#ffffff">
+        </div>
+      </div>
+
+      <p class="field-note">
+        For better scanning, use a dark QR colour with a light background.
+      </p>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <button type="button" id="generateButton">
+      Generate QR Code
+    </button>
+
+    <button type="button" class="secondary-button" id="clearButton">
+      Clear All
+    </button>
+
+    <section class="result" id="result">
+      <h2>Your QR Code</h2>
+
+      <div id="qrcode"></div>
+
+      <div class="result-actions">
+        <button type="button" id="downloadButton">
+          Download PNG
+        </button>
+
+        <button type="button" class="secondary-button" id="generateAgainButton">
+          Generate Again
+        </button>
+      </div>
+    </section>
+    
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+    <section class="section">
+      <h2>About QR Code Generator</h2>
+
+      <p>
+        The TOOLVERSE QR Code Generator helps you create QR codes
+        for different types of information. You can make codes for
+        websites, plain text, Wi-Fi connections, email addresses,
+        phone numbers, SMS messages, WhatsApp chats, contact details,
+        locations, events and UPI payment information.
+      </p>
+
+      <p>
+        Select a QR code type and enter the information requested
+        in the fields. Then choose the QR code size, colour and
+        error correction level. Select Generate QR Code to create
+        your code. You can download the generated QR code as a PNG
+        image and share it where needed.
+      </p>
+
+      <p>
+        A QR code stores information that a compatible camera or
+        QR scanner can read. For example, scanning a website QR
+        code can open a website, while scanning a Wi-Fi QR code
+        may allow a compatible device to connect to that network.
+        A WhatsApp QR code can open a chat with the selected number.
+      </p>
+
+      <p>
+        Always check the information before sharing your QR code.
+        Do not include private passwords or sensitive information
+        in a QR code unless you understand who can access it.
+        UPI QR codes should be checked carefully before sharing
+        or using them for payments.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>How to Create a QR Code</h2>
+
+      <p>
+        Creating a QR code with TOOLVERSE is straightforward.
+        First, choose the type of information you want to encode.
+        The form will display the fields required for that type.
+        Enter the information carefully and review it before
+        generating the code.
+      </p>
+
+      <ul>
+        <li>Choose a QR code type from the selection menu.</li>
+        <li>Enter the required information in the displayed fields.</li>
+        <li>Select the preferred QR code size.</li>
+        <li>Choose an error correction level.</li>
+        <li>Set the QR foreground and background colours.</li>
+        <li>Select Generate QR Code.</li>
+        <li>Scan the result to check that it contains the correct information.</li>
+        <li>Download the PNG image when you are satisfied.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Different Types of QR Codes</h2>
+
+      <h3>Website QR Code</h3>
+      <p>
+        A website QR code stores a web address. When someone scans
+        it using a compatible camera or QR scanner, the device may
+        offer to open the encoded website. It can be useful for
+        sharing a website, webpage, online portfolio or other web
+        destination without typing the full address.
+      </p>
+
+      <h3>Plain Text QR Code</h3>
+      <p>
+        A text QR code stores a written message or other text.
+        The information can be displayed by a compatible scanner.
+        It is useful for sharing short instructions, notes or
+        information that does not need to open a website.
+      </p>
+
+      <h3>Wi-Fi QR Code</h3>
+      <p>
+        A Wi-Fi QR code can store a network name, security type
+        and password. Some compatible devices can use the scanned
+        information to connect to the network. Anyone who can
+        access the code may be able to read or use the network
+        details, so share it carefully.
+      </p>
+
+      <h3>Email and Phone QR Codes</h3>
+      <p>
+        An email QR code can contain an email address and optional
+        subject or message. A phone QR code stores a telephone
+        link that compatible devices may offer to call. The person
+        scanning the code should review the action before continuing.
+      </p>
+
+      <h3>SMS and WhatsApp QR Codes</h3>
+      <p>
+        An SMS QR code can store a phone number and message.
+        A WhatsApp QR code can open a chat with a selected number
+        and may include a pre-filled message. The scanner can
+        review the message before sending it.
+      </p>
+
+      <h3>Contact Card QR Code</h3>
+      <p>
+        A contact QR code stores selected contact details in a
+        vCard format. Depending on the scanning device, a person
+        may be able to save the contact information to their
+        address book.
+      </p>
+
+      <h3>Location QR Code</h3>
+      <p>
+        A location QR code stores geographic coordinates.
+        Compatible mapping applications may recognize the
+        coordinates and offer to show the location on a map.
+      </p>
+
+      <h3>Event QR Code</h3>
+      <p>
+        An event QR code stores event details such as its title,
+        location, start time and end time. The information can
+        be interpreted by compatible calendar or QR applications.
+      </p>
+
+      <h3>UPI Payment QR Code</h3>
+      <p>
+        A UPI QR code can store payment information such as a
+        UPI ID, payee name, optional amount and payment note.
+        A compatible UPI application may read the information
+        and prepare a payment screen. Always verify the payee
+        name and amount inside your payment app before approving
+        a transaction. Generating a QR code does not complete
+        or verify a payment.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Understanding QR Size and Error Correction</h2>
+
+      <h3>QR Code Size</h3>
+      <p>
+        The size setting controls the dimensions of the generated
+        QR image. A larger image can be useful when the code needs
+        to be printed or displayed at a larger size. The actual
+        scanning experience also depends on print quality,
+        contrast, distance and the capabilities of the scanning
+        device.
+      </p>
+
+      <h3>Error Correction Levels</h3>
+      <p>
+        QR codes include error correction so that some information
+        can still be recovered if parts of the code are damaged
+        or obscured. The available levels are Low, Medium,
+        Quartile and High. Higher error correction generally
+        adds more redundancy and can make the code denser.
+        The best choice depends on how much information is stored
+        and how the QR code will be used.
+      </p>
+
+      <h3>Choosing QR Colours</h3>
+      <p>
+        A strong contrast between the QR pattern and its background
+        helps scanning devices read the code. A dark foreground
+        and light background are generally recommended. Very
+        similar colours may make the code difficult to scan.
+        Test the downloaded image with a QR scanner before
+        printing or sharing it.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>QR Code Safety and Privacy</h2>
+
+      <p>
+        A QR code is a convenient way to share information, but
+        scanning one can open a website, start an action or display
+        information that you may not expect. Before scanning a
+        QR code from an unknown source, consider whether you trust
+        where it came from.
+      </p>
+
+      <p>
+        Check website addresses before opening them. Do not enter
+        passwords, payment details or personal information on a
+        page simply because a QR code directed you there. For
+        payment codes, verify the recipient and amount inside
+        your payment application before approving a transaction.
+      </p>
+
+      <p>
+        Remember that information encoded in a QR code can be
+        accessed by people who obtain the image. Avoid placing
+        private passwords, confidential messages or sensitive
+        personal details in a code that may be shared publicly.
+      </p>
+
+      <div class="note">
+        <strong>Important:</strong> TOOLVERSE creates QR images
+        from the information you enter. It does not verify the
+        identity of a website, contact, Wi-Fi network, event
+        organizer or UPI recipient.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>1. What is a QR code?</h3>
+        <p>
+          A QR code is a two-dimensional code that stores
+          information in a pattern of dark and light modules.
+          Compatible cameras and QR scanners can read the
+          encoded information.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. Is the TOOLVERSE QR Generator free?</h3>
+        <p>
+          Yes. You can use this QR code generator without
+          paying a tool usage fee. Internet access may be
+          needed to load the QR generation library.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. Which types of QR codes can I create?</h3>
+        <p>
+          You can create QR codes for websites, plain text,
+          Wi-Fi, email, phone numbers, SMS, WhatsApp, contact
+          cards, locations, events and UPI payment information.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>4. Can I download my QR code?</h3>
+        <p>
+          Yes. After generating the code, select Download PNG
+          to save the QR image to your device.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>5. Can I change the QR code colour?</h3>
+        <p>
+          Yes. You can select a foreground colour for the QR
+          pattern and a background colour for the image.
+          Use strong contrast and test the code before sharing.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>6. What is QR error correction?</h3>
+        <p>
+          Error correction adds redundancy to a QR code so
+          that compatible scanners can recover information
+          even if part of the pattern is damaged. This tool
+          provides Low, Medium, Quartile and High levels.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>7. Can I create a Wi-Fi QR code?</h3>
+        <p>
+          Yes. Enter the network name, password and security
+          type. A compatible device may use the scanned
+          information to connect to the network.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>8. Can I create a UPI QR code?</h3>
+        <p>
+          Yes. Enter the UPI ID and payee name, and optionally
+          add an amount and payment note. Always verify the
+          details in your UPI application before approving
+          any payment.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>9. Why is my QR code not scanning?</h3>
+        <p>
+          The code may have low contrast, too much encoded
+          information, a small display size or poor print
+          quality. Try a larger size, use a dark foreground
+          with a light background and test the code again.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>10. Does generating a QR code complete a payment?</h3>
+        <p>
+          No. Generating a UPI QR code only creates an image
+          containing payment information. A payment requires
+          a compatible payment application and user approval.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Summary</h2>
+
+      <p>
+        The TOOLVERSE QR Code Generator lets you create QR codes
+        for many everyday purposes, including websites, text,
+        Wi-Fi, WhatsApp, email, contacts, locations, events and
+        UPI payment details. You can customize the image size,
+        error correction level and colours, then download the
+        result as a PNG. Always review encoded information and
+        test the QR code before sharing it with others.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+            <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    const qrType = document.getElementById("qrType");
+    const fieldGroups = document.querySelectorAll(".field-group");
+    const result = document.getElementById("result");
+    const qrContainer = document.getElementById("qrcode");
+    const messageBox = document.getElementById("message");
+
+    let lastQrText = "";
+
+    function showMessage(text, type) {
+      messageBox.textContent = text;
+      messageBox.className = "message " + type;
+    }
+
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function showSelectedFields() {
+      const selectedType = qrType.value;
+
+      fieldGroups.forEach(function(group) {
+        group.classList.toggle(
+          "active",
+          group.dataset.type === selectedType
+        );
+      });
+
+      result.style.display = "none";
+      qrContainer.innerHTML = "";
+      lastQrText = "";
+      clearMessage();
+    }
+
+    qrType.addEventListener("change", showSelectedFields);
+
+    function getValue(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function requiredValue(id, label) {
+      const value = getValue(id);
+
+      if (!value) {
+        throw new Error("Please enter " + label + ".");
+      }
+
+      return value;
+    }
+
+    function validatePhone(value) {
+      const cleaned = value.replace(/[^\d+]/g, "");
+
+      if (!/^\+?\d{7,15}$/.test(cleaned)) {
+        throw new Error("Please enter a valid phone number.");
+      }
+
+      return cleaned;
+    }
+
+    function escapeWifi(value) {
+      return value
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/:/g, "\\:")
+        .replace(/"/g, '\\"');
+    }
+
+    function validateWebAddress(value) {
+      let url = value.trim();
+
+      if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+      }
+
+      let parsed;
+
+      try {
+        parsed = new URL(url);
+      } catch (error) {
+        throw new Error("Please enter a valid website URL.");
+      }
+
+      if (!["http:", "https:"].includes(parsed.protocol)) {
+        throw new Error("Only HTTP and HTTPS website addresses are supported.");
+      }
+
+      return parsed.href;
+    }
+
+    function makeQrText() {
+      const type = qrType.value;
+
+      switch (type) {
+
+        case "website": {
+          return validateWebAddress(
+            requiredValue("websiteUrl", "a website URL")
+          );
+        }
+
+        case "text": {
+          return requiredValue("plainText", "some text");
+        }
+
+        case "wifi": {
+          const ssid = requiredValue(
+            "wifiName",
+            "the Wi-Fi network name"
+          );
+
+          const security = getValue("wifiSecurity");
+          const password = getValue("wifiPassword");
+
+          if (security !== "nopass" && !password) {
+            throw new Error("Please enter the Wi-Fi password.");
+          }
+
+          return "WIFI:T:" + security +
+            ";S:" + escapeWifi(ssid) +
+            ";P:" + (security === "nopass" ? "" : escapeWifi(password)) +
+            ";H:" + document.getElementById("wifiHidden").checked +
+            ";;";
+        }
+
+        case "email": {
+          const email = requiredValue(
+            "emailAddress",
+            "an email address"
+          );
+
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            throw new Error("Please enter a valid email address.");
+          }
+
+          const subject = encodeURIComponent(
+            getValue("emailSubject")
+          );
+
+          const body = encodeURIComponent(
+            getValue("emailBody")
+          );
+
+          return "mailto:" + email +
+            "?subject=" + subject +
+            "&body=" + body;
+        }
+
+        case "phone": {
+          const phone = validatePhone(
+            requiredValue("phoneNumber", "a phone number")
+          );
+
+          return "tel:" + phone;
+        }
+
+        case "sms": {
+          const phone = validatePhone(
+            requiredValue("smsNumber", "a phone number")
+          );
+
+          const text = getValue("smsMessage");
+
+          return "SMSTO:" + phone + ":" + text;
+        }
+
+        case "whatsapp": {
+          const number = requiredValue(
+            "whatsappNumber",
+            "a WhatsApp phone number"
+          ).replace(/\D/g, "");
+
+          if (number.length < 8 || number.length > 15) {
+            throw new Error(
+              "Please enter a valid phone number with country code."
+            );
+          }
+
+          const text = getValue("whatsappMessage");
+
+          return "https://wa.me/" + number +
+            (text ? "?text=" + encodeURIComponent(text) : "");
+        }
+
+        case "contact": {
+          const name = requiredValue(
+            "contactName",
+            "a contact name"
+          );
+
+          const phone = getValue("contactPhone");
+          const email = getValue("contactEmail");
+          const company = getValue("contactCompany");
+          const website = getValue("contactWebsite");
+
+          if (!phone && !email) {
+            throw new Error(
+              "Enter at least a phone number or email address."
+            );
+          }
+
+          if (phone) validatePhone(phone);
+
+          if (
+            email &&
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+          ) {
+            throw new Error("Please enter a valid contact email.");
+          }
+
+          const lines = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "FN:" + name,
+            phone ? "TEL:" + phone : "",
+            email ? "EMAIL:" + email : "",
+            company ? "ORG:" + company : "",
+            website ? "URL:" + validateWebAddress(website) : "",
+            "END:VCARD"
+          ];
+
+          return lines.filter(Boolean).join("\r\n");
+        }
+
+        case "location": {
+          const latText = requiredValue("latitude", "a latitude");
+          const lonText = requiredValue("longitude", "a longitude");
+
+          const lat = Number(latText);
+          const lon = Number(lonText);
+
+          if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            lat < -90 || lat > 90 ||
+            lon < -180 || lon > 180
+          ) {
+            throw new Error(
+              "Enter valid latitude and longitude values."
+            );
+          }
+
+          return "geo:" + lat + "," + lon;
+        }
+
+        case "event": {
+          const title = requiredValue("eventTitle", "an event title");
+          const location = getValue("eventLocation");
+          const start = requiredValue("eventStart", "a start date and time");
+          const end = requiredValue("eventEnd", "an end date and time");
+
+          const startDate = new Date(start);
+          const endDate = new Date(end);
+
+          if (
+            Number.isNaN(startDate.getTime()) ||
+            Number.isNaN(endDate.getTime()) ||
+            endDate <= startDate
+          ) {
+            throw new Error(
+              "Please check the event start and end times."
+            );
+          }
+
+          function escapeIcs(value) {
+            return String(value)
+              .replace(/\\/g, "\\\\")
+              .replace(/\n/g, "\\n")
+              .replace(/,/g, "\\,")
+              .replace(/;/g, "\\;");
+          }
+
+          function toIcsDate(date) {
+            return date.toISOString()
+              .replace(/[-:]/g, "")
+              .replace(/\.\d{3}/, "");
+          }
+
+          const description = getValue("eventDescription");
+
+          return [
+            "BEGIN:VCALENDAR",
+            "VERSION:2.0",
+            "BEGIN:VEVENT",
+            "SUMMARY:" + escapeIcs(title),
+            location ? "LOCATION:" + escapeIcs(location) : "",
+            "DTSTART:" + toIcsDate(startDate),
+            "DTEND:" + toIcsDate(endDate),
+            description ? "DESCRIPTION:" + escapeIcs(description) : "",
+            "END:VEVENT",
+            "END:VCALENDAR"
+          ].filter(Boolean).join("\r\n");
+        }
+
+        case "upi": {
+          const id = requiredValue("upiId", "a UPI ID");
+          const name = requiredValue("upiName", "the payee name");
+          const amountText = getValue("upiAmount");
+          const note = getValue("upiNote");
+
+          if (!/^[^@\s]+@[^@\s]+$/.test(id)) {
+            throw new Error("Please enter a valid UPI ID.");
+          }
+
+          let amount = "";
+
+          if (amountText !== "") {
+            const numericAmount = Number(amountText);
+
+            if (
+              !Number.isFinite(numericAmount) ||
+              numericAmount <= 0
+            ) {
+              throw new Error(
+                "Enter a valid payment amount greater than zero."
+              );
+            }
+
+            amount = "&am=" +
+              encodeURIComponent(numericAmount.toFixed(2));
+          }
+
+          return "upi://pay?pa=" + encodeURIComponent(id) +
+            "&pn=" + encodeURIComponent(name) +
+            amount +
+            (note ? "&tn=" + encodeURIComponent(note) : "") +
+            "&cu=INR";
+        }
+
+        default:
+          throw new Error("Please select a valid QR code type.");
+      }
+    }
+
+    function generateQR() {
+      clearMessage();
+
+      if (typeof QRCode === "undefined") {
+        showMessage(
+          "QR library could not load. Please connect to the internet and reload this page.",
+          "error"
+        );
+        return;
+      }
+
+      let qrText;
+
+      try {
+        qrText = makeQrText();
+      } catch (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      const size = Number(getValue("qrSize"));
+      const foreground = getValue("qrForeground");
+      const background = getValue("qrBackground");
+      const levelName = getValue("qrLevel");
+
+      const correctionLevels = {
+        L: QRCode.CorrectLevel.L,
+        M: QRCode.CorrectLevel.M,
+        Q: QRCode.CorrectLevel.Q,
+        H: QRCode.CorrectLevel.H
+      };
+
+      qrContainer.innerHTML = "";
+      result.style.display = "block";
+      lastQrText = qrText;
+
+      try {
+        new QRCode(qrContainer, {
+          text: qrText,
+          width: size,
+          height: size,
+          colorDark: foreground,
+          colorLight: background,
+          correctLevel: correctionLevels[levelName]
+        });
+
+        showMessage(
+          "QR code generated successfully. Scan it to verify the information.",
+          "success"
+        );
+
+      } catch (error) {
+        console.error(error);
+
+        qrContainer.innerHTML = "";
+        result.style.display = "none";
+        lastQrText = "";
+
+        showMessage(
+          "Could not generate this QR code. Please check the entered information or try a shorter message.",
+          "error"
+        );
+      }
+    }
+
+    function downloadQR() {
+      const qrCanvas = qrContainer.querySelector("canvas");
+      const qrImage = qrContainer.querySelector("img");
+
+      if (!qrCanvas && !qrImage) {
+        showMessage("Please generate a QR code first.", "error");
+        return;
+      }
+
+      let imageUrl;
+
+      try {
+        if (qrCanvas) {
+          imageUrl = qrCanvas.toDataURL("image/png");
+        } else {
+          imageUrl = qrImage.src;
+        }
+      } catch (error) {
+        showMessage("Unable to prepare the QR image for download.", "error");
+        return;
+      }
+
+      const link = document.createElement("a");
+
+      link.href = imageUrl;
+      link.download = "toolverse-qr-code.png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      showMessage(
+        "Your QR code download has started.",
+        "success"
+      );
+    }
+
+    function clearAll() {
+      document.querySelectorAll(
+        "input:not([type='color']):not([type='checkbox']), textarea"
+      ).forEach(function(input) {
+        input.value = "";
+      });
+
+      document.getElementById("wifiSecurity").value = "WPA";
+      document.getElementById("wifiHidden").checked = false;
+
+      document.getElementById("qrSize").value = "250";
+      document.getElementById("qrLevel").value = "M";
+      document.getElementById("qrForeground").value = "#000000";
+      document.getElementById("qrBackground").value = "#ffffff";
+
+      qrType.value = "website";
+
+      showSelectedFields();
+
+      qrContainer.innerHTML = "";
+      result.style.display = "none";
+      lastQrText = "";
+
+      clearMessage();
+    }
+
+    document.getElementById("generateButton")
+      .addEventListener("click", generateQR);
+
+    document.getElementById("generateAgainButton")
+      .addEventListener("click", generateQR);
+
+    document.getElementById("downloadButton")
+      .addEventListener("click", downloadQR);
+
+    document.getElementById("clearButton")
+      .addEventListener("click", clearAll);
+
+    showSelectedFields();
+  </script>
+
+  <script src="../common/theme.js"></script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   <!--=========================================-->
+   
+</body>
+</html>

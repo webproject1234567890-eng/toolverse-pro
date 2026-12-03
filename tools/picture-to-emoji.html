@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Picture to Emoji Art Generator – Free Photo to Emoji Tool | TOOLVERSE</title>
+
+  <meta name="description" content="Turn your photo into colourful emoji mosaic art with the free TOOLVERSE Picture to Emoji Generator. Upload an image, customize emoji density and download your artwork as PNG.">
+
+  <meta name="keywords" content="picture to emoji, photo to emoji, image to emoji converter, emoji art generator, emoji mosaic, photo emoji maker, picture emoji generator, free image to emoji tool">
+
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1769d2">
+
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/picture-to-emoji.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Picture to Emoji Art Generator – TOOLVERSE">
+  <meta property="og:description" content="Transform your photo into colourful emoji mosaic artwork. Customize and download your creation for free.">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/picture-to-emoji.html">
+  <meta property="og:site_name" content="TOOLVERSE">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Picture to Emoji Art Generator – TOOLVERSE">
+  <meta name="twitter:description" content="Create a colourful emoji mosaic from your photo with this free online tool.">
+
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 14px;
+      line-height: 1.6;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .back {
+      display: inline-block;
+      margin: 5px 0 15px;
+      color: #1769d2;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .header,
+    .card {
+      background: white;
+      border: 1px solid #dceaff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .header {
+      text-align: center;
+    }
+
+    .header h1 {
+      color: #1769d2;
+      font-size: 25px;
+      margin-bottom: 9px;
+    }
+
+    .header p {
+      color: #64748b;
+      font-size: 14px;
+    }
+    
+
+
+    h2 {
+      font-size: 19px;
+      margin-bottom: 16px;
+      color: #1769d2;
+    }
+
+    .upload-box {
+      border: 2px dashed #80b7f5;
+      border-radius: 12px;
+      padding: 25px 12px;
+      text-align: center;
+      background: #f5faff;
+    }
+
+    .upload-box input {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .preview-img {
+      display: none;
+      max-width: 100%;
+      max-height: 300px;
+      margin: 15px auto 0;
+      border-radius: 9px;
+      object-fit: contain;
+    }
+
+    .control {
+      margin-bottom: 22px;
+    }
+
+    .control label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #1976df;
+    }
+
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbdcf2;
+      border-radius: 8px;
+      background: white;
+      font-size: 15px;
+      color: #172b4d;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 9px;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #1976df;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #1058b5;
+    }
+
+    .secondary {
+      background: #e8f2ff;
+      color: #1769d2;
+    }
+
+    .secondary:hover {
+      background: #dceaff;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .progress-area {
+      display: none;
+      margin-top: 17px;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: #e5edf8;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #1976df;
+      transition: width .15s;
+    }
+
+    .status {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #resultCanvas {
+      display: none;
+      width: 100%;
+      height: auto;
+      margin: 12px auto;
+      border: 1px solid #dceaff;
+      border-radius: 8px;
+    }
+
+    .note {
+      background: #eef6ff;
+      border-left: 4px solid #1976df;
+      padding: 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      margin-top: 16px;
+      color: #405574;
+    }
+
+    .info-text {
+      color: #405574;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .info-text p {
+      margin-bottom: 13px;
+    }
+
+    .info-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-text h3 {
+      color: #24558b;
+      font-size: 16px;
+      margin: 20px 0 8px;
+    }
+
+    .info-text ul {
+      padding-left: 22px;
+      margin: 10px 0 16px;
+    }
+
+    .info-text li {
+      margin-bottom: 7px;
+    }
+
+    .content-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .faq-item {
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #f5f9ff;
+      border: 1px solid #e0ebf8;
+      border-radius: 8px;
+    }
+
+    .faq-item h3 {
+      color: #24558b;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8291a8;
+      padding: 20px 10px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .footer-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 450px) {
+      .header,
+      .card {
+        padding: 17px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+      }
+    }
+
+    /* Dark mode */
+    html[data-theme="dark"] body {
+      background: #0f172a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .header,
+    html[data-theme="dark"] .card {
+      background: #172338 !important;
+      border-color: #334155 !important;
+      color: #e5e7eb !important;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] .header p,
+    html[data-theme="dark"] .info-text,
+    html[data-theme="dark"] .status {
+      color: #aebed2 !important;
+    }
+
+    html[data-theme="dark"] .upload-box {
+      background: #223650 !important;
+      border-color: #54769d !important;
+    }
+
+    html[data-theme="dark"] select {
+      background: #223650 !important;
+      color: #e5e7eb !important;
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] .note {
+      background: #223650 !important;
+      color: #cbd5e1 !important;
+      border-left-color: #60a5fa !important;
+    }
+
+    html[data-theme="dark"] .faq-item {
+      background: #223650 !important;
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] .faq-item h3,
+    html[data-theme="dark"] .info-text h3 {
+      color: #bfdbfe !important;
+    }
+
+    html[data-theme="dark"] .faq-item p {
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .content-section {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] .progress-track {
+      background: #334155 !important;
+    }
+
+    html[data-theme="dark"] #resultCanvas {
+      border-color: #475569 !important;
+    }
+
+    html[data-theme="dark"] .secondary {
+      background: #29476b !important;
+      color: #dbeafe !important;
+    }
+
+    html[data-theme="dark"] .back {
+      color: #93c5fd !important;
+    }
+
+    html[data-theme="dark"] .footer {
+      color: #aebed2 !important;
+    }
+
+    html[data-theme="dark"] .footer-links a {
+      color: #93c5fd !important;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOOLVERSE Picture to Emoji Art Generator",
+    "url": "https://toolverse-pro.pages.dev/tools/picture-to-emoji.html",
+    "description": "Convert an uploaded photo into a colourful emoji mosaic and download it as a PNG image.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <a href="../index.html" class="back">
+    ← Back to Home
+  </a>
+
+  <div class="header">
+    <h1>Picture to Emoji Art</h1>
+    <p>Transform your photo into a detailed emoji mosaic portrait.</p>
+    
+
+  </div>
+  
+  
+
+  <div class="card">
+    <h2>1. Upload Photo</h2>
+
+    <div class="upload-box">
+      <p>Choose an image from your device</p>
+
+      <input type="file" id="imageInput" accept="image/*">
+
+      <img
+        id="previewImage"
+        class="preview-img"
+        alt="Preview of your uploaded photo"
+      >
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Customize Artwork</h2>
+
+    <div class="control">
+      <label for="density">
+        <span>Emoji Density</span>
+        <span id="densityValue">200</span>
+      </label>
+
+      <input
+        type="range"
+        id="density"
+        min="100"
+        max="220"
+        value="200"
+      >
+
+      <p class="status">
+        Higher density creates smaller emoji cells and more detail.
+      </p>
+    </div>
+
+    <div class="control">
+      <label for="emojiSize">
+        <span>Emoji Size</span>
+        <span id="sizeValue">110%</span>
+      </label>
+
+      <input
+        type="range"
+        id="emojiSize"
+        min="85"
+        max="130"
+        value="110"
+      >
+    </div>
+
+    <div class="control">
+      <label for="colourMode">
+        <span>Colour Matching</span>
+      </label>
+
+      <select id="colourMode">
+        <option value="accurate">Accurate Colour Matching</option>
+        <option value="soft">Soft Colour Matching</option>
+        <option value="vivid">Vivid Colour Matching</option>
+        <option value="grayscale">Grayscale Mosaic</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label for="background">
+        <span>Background</span>
+      </label>
+
+      <select id="background">
+        <option value="white">White</option>
+        <option value="black">Black</option>
+      </select>
+    </div>
+
+    <button class="primary" id="generateBtn" disabled>
+      Generate Emoji Mosaic
+    </button>
+
+    <div class="progress-area" id="progressArea">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p class="status" id="progressText">
+        Preparing...
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Your Emoji Artwork</h2>
+
+    <canvas id="resultCanvas"></canvas>
+
+    <button class="primary" id="downloadBtn" disabled>
+      Download PNG Image
+    </button>
+
+    <button class="secondary" id="clearBtn">
+      Clear Everything
+    </button>
+
+    <p class="status" id="status" role="status" aria-live="polite">
+      Upload a photo to get started.
+    </p>
+
+    <div class="note">
+      <strong>How it works:</strong>
+      The tool measures the rendered colours of its emoji collection
+      and matches them to the colours in your photo.
+
+      <br><br>
+
+      Your photo is processed locally in your browser.
+      It is not uploaded to a TOOLVERSE server by this tool.
+    </div>
+  </div>
+  
+  <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+  <div class="card">
+    <h2>How Colour Matching Works</h2>
+
+    <div class="info-text">
+      <p>
+        The tool first creates a small sample image from your
+        uploaded photo. It divides this image into individual
+        cells and reads the colour of each cell.
+      </p>
+
+      <p>
+        Next, it measures the visible colours of the emojis
+        available in its collection. These colours are converted
+        from RGB into the CIELAB colour space. This helps compare
+        colours using their perceived differences rather than
+        relying only on raw RGB values.
+      </p>
+
+      <p>
+        For each photo cell, the tool compares its colour with
+        the measured emoji colours. It uses the squared distance
+        between the L, a and b colour values to find close matches.
+        A selection from the closest matches helps create some
+        variation in the artwork.
+      </p>
+
+      <p>
+        Finally, the selected emojis are drawn onto a canvas in
+        rows and columns. The canvas can then be exported as a
+        PNG image for saving on your device.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>About Picture to Emoji Art</h2>
+
+    <div class="info-text">
+      <p>
+        Picture to Emoji Art is a creative image tool that turns
+        an uploaded photo into an emoji mosaic. Instead of
+        displaying the original image directly, it uses a
+        collection of colourful emojis to recreate its overall
+        appearance. The result is a playful artwork made from
+        many small emoji symbols.
+      </p>
+
+      <p>
+        Start by selecting an image from your device. You can
+        then adjust the emoji density and size to change the
+        level of detail and appearance. The colour matching
+        options let you choose accurate, soft, vivid or grayscale
+        results. You can also select a white or black background
+        to suit your preferred style.
+      </p>
+
+      <p>
+        When you generate the artwork, the tool samples colours
+        from your photo and compares them with colours measured
+        from its emoji collection. It selects close matches and
+        arranges them on a canvas to create the mosaic. A progress
+        indicator shows how much of the artwork has been completed.
+      </p>
+
+      <p>
+        Once the result is ready, preview it and use the PNG
+        download button to save your creation. You can experiment
+        with different settings to produce different versions
+        of the same photo. The tool is useful for creative
+        projects, decorative designs and personalised digital
+        artwork.
+      </p>
+
+      <p>
+        Image processing happens locally in your browser. This
+        tool does not upload your selected photo to a TOOLVERSE
+        server. Emoji appearance and colour can vary between
+        devices because operating systems may use different
+        emoji designs and rendering.
+      </p>
+
+      <h3>How to Use Picture to Emoji</h3>
+
+      <ul>
+        <li>Select an image from your device using the upload option.</li>
+        <li>Wait for the image preview to appear.</li>
+        <li>Adjust the emoji density to change the mosaic detail.</li>
+        <li>Adjust emoji size to change how the symbols fit together.</li>
+        <li>Choose accurate, soft, vivid or grayscale colour matching.</li>
+        <li>Select a white or black artwork background.</li>
+        <li>Press Generate Emoji Mosaic and wait for completion.</li>
+        <li>Preview the result and download it as a PNG image.</li>
+      </ul>
+
+      <h3>Understanding Emoji Density</h3>
+
+      <p>
+        Emoji density controls the number of columns used to
+        represent the photo. A higher density generally creates
+        more, smaller cells and can preserve more visual detail.
+        A lower density produces a simpler mosaic with fewer,
+        larger areas. The best setting depends on the image,
+        the device and the appearance you want.
+      </p>
+
+      <h3>Choosing an Emoji Size</h3>
+
+      <p>
+        Emoji size changes the font size used to draw each symbol
+        inside its cell. Larger emojis may overlap neighbouring
+        cells, creating a denser appearance. Smaller emojis can
+        leave more space between symbols. Try a few settings to
+        find a result that looks clear on your screen.
+      </p>
+
+      <h3>Colour Matching Options</h3>
+
+      <p>
+        Accurate Colour Matching uses the sampled photo colours
+        directly. Soft Colour Matching reduces colour intensity
+        for a gentler appearance. Vivid Colour Matching increases
+        colour contrast, while Grayscale Mosaic converts sampled
+        colours to shades of grey before matching them with emojis.
+      </p>
+
+      <h3>Where Can You Use Emoji Artwork?</h3>
+
+      <p>
+        Emoji mosaics can be used as creative digital artwork,
+        personal design experiments, profile-image ideas and
+        decorative images. You can also compare different
+        settings to see how the same photo looks when represented
+        by a different number or size of emoji symbols.
+      </p>
+
+      <h3>Image Privacy and Local Processing</h3>
+
+      <p>
+        The image processing in this tool takes place in your
+        browser using the selected local image and a canvas.
+        The tool does not send the photo to a TOOLVERSE image
+        processing server. Be careful when selecting personal
+        photos on shared devices, and close the page when you
+        have finished using it.
+      </p>
+
+      <h3>Device and Emoji Differences</h3>
+
+      <p>
+        Emoji artwork can look slightly different across devices.
+        Browsers use the emoji fonts and rendering available on
+        the operating system. As a result, the colours, shapes
+        and appearance of some symbols may vary. The downloaded
+        PNG captures the canvas as rendered by the browser
+        at the time of generation.
+      </p>
+
+      <h3>Tips for Better Results</h3>
+
+      <ul>
+        <li>Use a clear image with good lighting.</li>
+        <li>Try a few density settings to compare detail.</li>
+        <li>Use a simple background when the subject is difficult to see.</li>
+        <li>Compare accurate and vivid colour matching.</li>
+        <li>Allow the progress indicator to reach completion.</li>
+        <li>Download the PNG after checking the preview.</li>
+      </ul>
+
+      <h3>Free Online Picture to Emoji Tool</h3>
+
+      <p>
+        TOOLVERSE Picture to Emoji Art is designed as a simple
+        browser-based creative tool. It does not require an
+        account to generate a mosaic. Upload a supported image,
+        choose your preferred settings and create an emoji
+        version of your photo. The tool works in modern browsers
+        on supported phones, tablets and computers, although
+        processing speed depends on your device and image size.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>1. What does Picture to Emoji do?</h3>
+      <p>
+        It converts an uploaded photo into a mosaic made from
+        colourful emoji symbols. The emojis are selected by
+        comparing their measured colours with the colours in
+        different parts of your photo.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>2. Is this tool free?</h3>
+      <p>
+        Yes. The TOOLVERSE Picture to Emoji tool is free to use
+        in your browser.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>3. Which image formats can I upload?</h3>
+      <p>
+        You can select image files supported by your browser.
+        Common formats such as JPEG, PNG and WebP are generally
+        supported.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>4. Is my photo uploaded to a server?</h3>
+      <p>
+        This tool processes the selected photo locally in your
+        browser. It does not upload the photo to a TOOLVERSE
+        image processing server.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>5. What does emoji density mean?</h3>
+      <p>
+        Density controls how many columns are used to create
+        the mosaic. Higher density generally creates more
+        detailed artwork with smaller cells.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>6. What is the difference between the colour modes?</h3>
+      <p>
+        Accurate uses sampled colours, Soft reduces colour
+        intensity, Vivid increases it, and Grayscale converts
+        the photo colours to shades of grey before matching.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>7. Can I choose the background colour?</h3>
+      <p>
+        Yes. You can choose either a white or black background
+        for the generated emoji artwork.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>8. How can I save my emoji artwork?</h3>
+      <p>
+        After generation is complete, press Download PNG Image
+        to save the artwork as a PNG file on your device.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>9. Why does the artwork look different on another device?</h3>
+      <p>
+        Different devices and operating systems can use different
+        emoji designs and fonts. This can change the appearance
+        and colours of the generated mosaic.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>10. Why does generating artwork take time?</h3>
+      <p>
+        The tool measures emoji colours and compares them with
+        many image cells. Processing time depends on image size,
+        selected density and your device's performance.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Summary</h2>
+
+    <div class="info-text">
+      <p>
+        TOOLVERSE Picture to Emoji Art turns an uploaded photo
+        into a colourful emoji mosaic. You can adjust emoji
+        density and size, choose different colour matching modes
+        and select a white or black background. The generated
+        artwork can be previewed and downloaded as a PNG image.
+        Image processing takes place locally in your browser.
+        Results may vary depending on the image, device and
+        available emoji rendering.
+      </p>
+    </div>
+  </div>
+
+  <footer class="footer">
+
+
+        <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+/* =====================================
+   1. ELEMENTS AND APP STATE
+===================================== */
+
+const imageInput = document.getElementById("imageInput");
+const previewImage = document.getElementById("previewImage");
+
+const densityInput = document.getElementById("density");
+const sizeInput = document.getElementById("emojiSize");
+
+const colourMode = document.getElementById("colourMode");
+const backgroundInput = document.getElementById("background");
+
+const generateBtn = document.getElementById("generateBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const clearBtn = document.getElementById("clearBtn");
+
+const canvas = document.getElementById("resultCanvas");
+const ctx = canvas.getContext("2d");
+
+const statusText = document.getElementById("status");
+const progressArea = document.getElementById("progressArea");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+
+let uploadedImage = null;
+let generated = false;
+let generationId = 0;
+
+let emojiDatabase = [];
+let emojiDatabaseReady = false;
+
+
+/* =====================================
+   2. EMOJI COLLECTION
+===================================== */
+
+const EMOJIS = [
+  "😀","😃","😄","😁","😆","😅","😂","🤣",
+  "😊","😇","🙂","🙃","😉","😍","🥰","😘",
+  "😎","🤩","🥳","😋","😜","🤗","🤔","🤓",
+
+  "❤️","🧡","💛","💚","💙","💜","🖤","🤍",
+  "🤎","🩷","🩵","💗","💖","💞","💕","💝",
+
+  "🌸","🌺","🌻","🌼","🌷","🌹","🥀","🌱",
+  "🌿","☘️","🍀","🌳","🌲","🌴","🌵","🌾",
+
+  "🍎","🍏","🍊","🍋","🍌","🍉","🍇","🍓",
+  "🫐","🍒","🍑","🥭","🍍","🥝","🥥","🥑",
+
+  "🥕","🌽","🥦","🍅","🍆","🥔","🍠","🧄",
+  "🧅","🥐","🍞","🥖","🥨","🧀","🥚","🍳",
+
+  "🐻","🐼","🐨","🐯","🦁","🐸","🐵","🐶",
+  "🐱","🐭","🐹","🐰","🦊","🐻‍❄️","🐮",
+
+  "🦋","🐝","🐞","🐢","🐬","🐳","🐠","🦜",
+  "🦚","🦩","🦉","🦆","🦢","🐧","🦔","🐿️",
+
+  "⭐","🌟","✨","⚡","🔥","💥","💫","☀️",
+  "🌙","🌈","☁️","❄️","💧","🌊","🫧","💎",
+
+  "🔴","🟠","🟡","🟢","🔵","🟣","⚫","⚪",
+  "🟤","🔶","🔷","🔸","🔹","🔺","🔻","♻️",
+
+  "🎨","🎈","🎉","🎊","🎁","🎀","🎵","🎶",
+  "🎸","🎹","🎺","🎻","⚽","🏀","🏈","🎯",
+
+  "🧸","🪵","🪨","🪶","🧵","🧶","🪴","🪷",
+  "🪻","🪸","🪹","🪺","🪼","🪿","🪭","🪞",
+
+  "👋🏻","👍🏻","👌🏻","🤝🏻","🫶🏻","🙌🏻",
+  "👏🏻","🙏🏻","💅🏻","👋🏼","👍🏼","👌🏼",
+  "🤝🏼","🫶🏼","🙌🏼","👏🏼","🙏🏼","💅🏼",
+
+  "🥐","🥯","🍪","🍩","🍫","🍯","🥜","🌰",
+  "🍄","🥥","🧈","🧊"
+];
+
+
+/* =====================================
+   3. RGB TO LAB COLOUR CONVERSION
+===================================== */
+
+function rgbToLab(r, g, b) {
+
+  function linearize(value) {
+    value /= 255;
+
+    if (value <= 0.04045) {
+      return value / 12.92;
+    }
+
+    return Math.pow(
+      (value + 0.055) / 1.055,
+      2.4
+    );
+  }
+
+  r = linearize(r);
+  g = linearize(g);
+  b = linearize(b);
+
+  let x =
+    r * 0.4124564 +
+    g * 0.3575761 +
+    b * 0.1804375;
+
+  let y =
+    r * 0.2126729 +
+    g * 0.7151522 +
+    b * 0.0721750;
+
+  let z =
+    r * 0.0193339 +
+    g * 0.1191920 +
+    b * 0.9503041;
+
+  x /= 0.95047;
+  y /= 1.00000;
+  z /= 1.08883;
+
+  function f(t) {
+    if (t > 0.008856) {
+      return Math.cbrt(t);
+    }
+
+    return 7.787 * t + 16 / 116;
+  }
+
+  const fx = f(x);
+  const fy = f(y);
+  const fz = f(z);
+
+  return {
+    L: 116 * fy - 16,
+    a: 500 * (fx - fy),
+    b: 200 * (fy - fz)
+  };
+}
+
+
+/* =====================================
+   4. COLOUR DISTANCE
+===================================== */
+
+function colourDistance(first, second) {
+
+  const dl = first.L - second.L;
+  const da = first.a - second.a;
+  const db = first.b - second.b;
+
+  return (
+    dl * dl +
+    da * da +
+    db * db
+  );
+}
+
+
+/* =====================================
+   5. MEASURE ACTUAL EMOJI COLOURS
+===================================== */
+
+function measureEmoji(emoji) {
+
+  const sample = document.createElement("canvas");
+
+  sample.width = 64;
+  sample.height = 64;
+
+  const sampleCtx = sample.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  sampleCtx.clearRect(0, 0, 64, 64);
+
+  sampleCtx.font =
+    '48px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+  sampleCtx.textAlign = "center";
+  sampleCtx.textBaseline = "middle";
+
+  sampleCtx.fillText(emoji, 32, 34);
+
+  const pixels = sampleCtx.getImageData(
+    0, 0, 64, 64
+  ).data;
+
+  let totalR = 0;
+  let totalG = 0;
+  let totalB = 0;
+  let totalWeight = 0;
+
+  for (let i = 0; i < pixels.length; i += 4) {
+
+    const alpha = pixels[i + 3] / 255;
+
+    if (alpha < 0.15) continue;
+
+    totalR += pixels[i] * alpha;
+    totalG += pixels[i + 1] * alpha;
+    totalB += pixels[i + 2] * alpha;
+
+    totalWeight += alpha;
+  }
+
+  if (totalWeight < 2) {
+    return null;
+  }
+
+  const r = totalR / totalWeight;
+  const g = totalG / totalWeight;
+  const b = totalB / totalWeight;
+
+  return {
+    emoji,
+    r,
+    g,
+    b,
+    lab: rgbToLab(r, g, b)
+  };
+}
+
+
+/* =====================================
+   6. BUILD EMOJI DATABASE
+===================================== */
+
+function buildEmojiDatabase() {
+
+  if (emojiDatabaseReady) {
+    return Promise.resolve();
+  }
+
+  statusText.textContent =
+    "Measuring emoji colours on your device...";
+
+  return new Promise(resolve => {
+
+    setTimeout(() => {
+
+      emojiDatabase = [];
+
+      const uniqueEmojis = [...new Set(EMOJIS)];
+
+      for (const emoji of uniqueEmojis) {
+        try {
+          const measured = measureEmoji(emoji);
+
+          if (measured) {
+            emojiDatabase.push(measured);
+          }
+        } catch (error) {
+          console.warn("Emoji could not be measured:", emoji);
+        }
+      }
+
+      emojiDatabaseReady = true;
+
+      statusText.textContent =
+        emojiDatabase.length +
+        " emoji colours measured successfully.";
+
+      resolve();
+
+    }, 50);
+  });
+}
+
+
+/* =====================================
+   7. GET IMAGE TILE COLOUR
+===================================== */
+
+function getTileColour(pixels, width, x, y) {
+
+  const index = (y * width + x) * 4;
+
+  return {
+    r: pixels[index],
+    g: pixels[index + 1],
+    b: pixels[index + 2]
+  };
+}
+
+
+/* =====================================
+   8. COLOUR MODE ADJUSTMENTS
+===================================== */
+
+function adjustTargetColour(r, g, b) {
+
+  const mode = colourMode.value;
+
+  if (mode === "grayscale") {
+
+    const gray =
+      0.299 * r +
+      0.587 * g +
+      0.114 * b;
+
+    return {
+      r: gray,
+      g: gray,
+      b: gray
+    };
+  }
+
+  if (mode === "soft") {
+
+    const average = (r + g + b) / 3;
+
+    return {
+      r: average + (r - average) * 0.75,
+      g: average + (g - average) * 0.75,
+      b: average + (b - average) * 0.75
+    };
+  }
+
+  if (mode === "vivid") {
+
+    const average = (r + g + b) / 3;
+
+    return {
+      r: Math.min(
+        255,
+        average + (r - average) * 1.25
+      ),
+
+      g: Math.min(
+        255,
+        average + (g - average) * 1.25
+      ),
+
+      b: Math.min(
+        255,
+        average + (b - average) * 1.25
+      )
+    };
+  }
+
+  return { r, g, b };
+}
+
+
+/* =====================================
+   9. FIND CLOSEST EMOJI COLOUR
+===================================== */
+
+function findClosestEmoji(r, g, b, x, y) {
+
+  const adjusted = adjustTargetColour(r, g, b);
+
+  const target = rgbToLab(
+    adjusted.r,
+    adjusted.g,
+    adjusted.b
+  );
+
+  const ranked = [];
+
+  for (const item of emojiDatabase) {
+
+    const distance = colourDistance(
+      target,
+      item.lab
+    );
+
+    ranked.push({
+      item,
+      distance
+    });
+  }
+
+  ranked.sort((a, b) => {
+    return a.distance - b.distance;
+  });
+
+  const topCount = Math.min(3, ranked.length);
+
+  const randomValue = Math.abs(
+    Math.sin(
+      x * 12.9898 +
+      y * 78.233
+    ) * 43758.5453
+  );
+
+  const selectedIndex = Math.floor(
+    (randomValue % 1) * topCount
+  );
+
+  return ranked[selectedIndex].item.emoji;
+}
+
+
+/* =====================================
+   10. LOAD IMAGE
+===================================== */
+
+imageInput.addEventListener("change", function(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    statusText.textContent =
+      "Please select a valid image.";
+
+    imageInput.value = "";
+    return;
+  }
+
+  if (file.size > 20 * 1024 * 1024) {
+    statusText.textContent =
+      "Please select an image smaller than 20 MB.";
+
+    imageInput.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    const img = new Image();
+
+    img.onload = function() {
+
+      generationId++;
+
+      uploadedImage = img;
+
+      previewImage.src = e.target.result;
+      previewImage.style.display = "block";
+
+      canvas.style.display = "none";
+
+      generateBtn.disabled = false;
+      downloadBtn.disabled = true;
+
+      generated = false;
+
+      progressArea.style.display = "none";
+
+      statusText.textContent =
+        "Photo loaded successfully.";
+
+    };
+
+    img.onerror = function() {
+      statusText.textContent =
+        "Unable to load this photo.";
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.onerror = function() {
+    statusText.textContent =
+      "Unable to read this image file.";
+  };
+
+  reader.readAsDataURL(file);
+});
+
+
+/* =====================================
+   11. UPDATE SLIDERS
+===================================== */
+
+densityInput.addEventListener("input", function() {
+
+  document.getElementById("densityValue").textContent =
+    densityInput.value;
+});
+
+sizeInput.addEventListener("input", function() {
+
+  document.getElementById("sizeValue").textContent =
+    sizeInput.value + "%";
+});
+
+
+/* =====================================
+   12. PREPARE SOURCE IMAGE
+===================================== */
+
+function prepareSourceImage(columns) {
+
+  const ratio =
+    uploadedImage.naturalHeight /
+    uploadedImage.naturalWidth;
+
+  let rows = Math.max(
+    1,
+    Math.round(columns * ratio)
+  );
+
+  const maxCells = 60000;
+
+  if (columns * rows > maxCells) {
+
+    columns = Math.floor(
+      Math.sqrt(maxCells / ratio)
+    );
+
+    rows = Math.max(
+      1,
+      Math.round(columns * ratio)
+    );
+  }
+
+  const source = document.createElement("canvas");
+
+  source.width = columns;
+  source.height = rows;
+
+  const sourceCtx = source.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  sourceCtx.imageSmoothingEnabled = true;
+  sourceCtx.imageSmoothingQuality = "high";
+
+  sourceCtx.drawImage(
+    uploadedImage,
+    0,
+    0,
+    columns,
+    rows
+  );
+
+  const imageData = sourceCtx.getImageData(
+    0,
+    0,
+    columns,
+    rows
+  );
+
+  return {
+    columns,
+    rows,
+    pixels: imageData.data
+  };
+}
+
+
+/* =====================================
+   13. GENERATE EMOJI ART
+===================================== */
+
+async function generateEmojiArt() {
+
+  if (!uploadedImage) return;
+
+  generationId++;
+
+  const currentId = generationId;
+
+  generated = false;
+
+  generateBtn.disabled = true;
+  downloadBtn.disabled = true;
+
+  canvas.style.display = "none";
+
+  progressArea.style.display = "block";
+  progressFill.style.width = "0%";
+
+  statusText.textContent =
+    "Preparing emoji colour matching...";
+
+  try {
+
+    await buildEmojiDatabase();
+
+    if (currentId !== generationId) return;
+
+    if (emojiDatabase.length === 0) {
+      throw new Error("No emoji colours could be measured.");
+    }
+
+    const source = prepareSourceImage(
+      Number(densityInput.value)
+    );
+
+    const columns = source.columns;
+    const rows = source.rows;
+
+    const cellSize = 12;
+
+    canvas.width = columns * cellSize;
+    canvas.height = rows * cellSize;
+
+    ctx.fillStyle =
+      backgroundInput.value === "black"
+        ? "#000000"
+        : "#ffffff";
+
+    ctx.fillRect(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    const fontSize =
+      cellSize *
+      Number(sizeInput.value) / 100;
+
+    ctx.font =
+      fontSize +
+      'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    let currentRow = 0;
+
+    const rowsPerBatch = 4;
+
+    function renderBatch() {
+
+      if (currentId !== generationId) {
+        return;
+      }
+
+      const endRow = Math.min(
+        currentRow + rowsPerBatch,
+        rows
+      );
+
+      for (let y = currentRow; y < endRow; y++) {
+
+        for (let x = 0; x < columns; x++) {
+
+          const pixel = getTileColour(
+            source.pixels,
+            columns,
+            x,
+            y
+          );
+
+          const emoji = findClosestEmoji(
+            pixel.r,
+            pixel.g,
+            pixel.b,
+            x,
+            y
+          );
+
+          const posX =
+            x * cellSize + cellSize / 2;
+
+          const posY =
+            y * cellSize + cellSize / 2;
+
+          ctx.fillText(
+            emoji,
+            posX,
+            posY
+          );
+        }
+      }
+
+      currentRow = endRow;
+
+      const percentage = Math.round(
+        currentRow / rows * 100
+      );
+
+      progressFill.style.width =
+        percentage + "%";
+
+      progressText.textContent =
+        "Creating mosaic: " +
+        percentage +
+        "%";
+
+      if (currentRow < rows) {
+        requestAnimationFrame(renderBatch);
+      } else {
+        finishGeneration();
+      }
+    }
+
+    function finishGeneration() {
+
+      if (currentId !== generationId) {
+        return;
+      }
+
+      canvas.style.display = "block";
+
+      generated = true;
+
+      generateBtn.disabled = false;
+      downloadBtn.disabled = false;
+
+      progressFill.style.width = "100%";
+
+      progressText.textContent =
+        "Artwork completed!";
+
+      statusText.textContent =
+        "Your emoji mosaic is ready.";
+    }
+
+    requestAnimationFrame(renderBatch);
+
+  } catch (error) {
+
+    console.error(error);
+
+    if (currentId !== generationId) return;
+
+    generateBtn.disabled = false;
+    downloadBtn.disabled = true;
+
+    statusText.textContent =
+      "Something went wrong while creating the artwork. Please try another image.";
+  }
+}
+
+
+/* =====================================
+   14. DOWNLOAD PNG
+===================================== */
+
+function downloadArtwork() {
+
+  if (!generated) return;
+
+  try {
+
+    const link = document.createElement("a");
+
+    link.download = "toolverse-emoji-art.png";
+    link.href = canvas.toDataURL("image/png");
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    statusText.textContent =
+      "Your PNG artwork has been downloaded.";
+
+  } catch (error) {
+
+    console.error(error);
+
+    statusText.textContent =
+      "Unable to download the image. Please try again.";
+  }
+}
+
+
+/* =====================================
+   15. CLEAR EVERYTHING
+===================================== */
+
+function clearEverything() {
+
+  generationId++;
+
+  uploadedImage = null;
+  generated = false;
+
+  imageInput.value = "";
+
+  previewImage.removeAttribute("src");
+  previewImage.style.display = "none";
+
+  canvas.width = 0;
+  canvas.height = 0;
+  canvas.style.display = "none";
+
+  generateBtn.disabled = true;
+  downloadBtn.disabled = true;
+
+  progressArea.style.display = "none";
+  progressFill.style.width = "0%";
+
+  densityInput.value = 200;
+  sizeInput.value = 110;
+
+  colourMode.value = "accurate";
+  backgroundInput.value = "white";
+
+  document.getElementById("densityValue").textContent = "200";
+  document.getElementById("sizeValue").textContent = "110%";
+
+  statusText.textContent =
+    "Upload a photo to get started.";
+
+  progressText.textContent =
+    "Preparing...";
+}
+
+
+/* =====================================
+   16. BUTTON EVENTS
+===================================== */
+
+generateBtn.addEventListener(
+  "click",
+  generateEmojiArt
+);
+
+downloadBtn.addEventListener(
+  "click",
+  downloadArtwork
+);
+
+clearBtn.addEventListener(
+  "click",
+  clearEverything
+);
+
+</script>
+
+<script src="../common/theme.js"></script>
+   <!-- ==========ADESTRRA ADS==================-->
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  
+<script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+
+
+</div>
+   
+   <!--=========================================-->
+   
+</body>
+</html>

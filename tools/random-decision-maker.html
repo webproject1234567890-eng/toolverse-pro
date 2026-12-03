@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f9ff">
+
+  <title>Random Decision Maker Online - Pick a Choice | TOOLVERSE</title>
+  <meta name="description" content="Use the free TOOLVERSE Random Decision Maker to pick one option from your list. Add choices, try quick examples, copy results and view your decision history.">
+  <meta name="keywords" content="random decision maker, random choice picker, decision picker, random option selector, make a random choice, online decision tool, TOOLVERSE">
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/random-decision-maker.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Random Decision Maker - TOOLVERSE">
+  <meta property="og:description" content="Add your choices and let the Random Decision Maker select one for you.">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/random-decision-maker.html">
+  <meta property="og:site_name" content="TOOLVERSE">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Random Decision Maker - TOOLVERSE">
+  <meta name="twitter:description" content="Pick a random option from your list with the free TOOLVERSE Random Decision Maker.">
+
+  <!-- Apply the saved theme before the page styles are loaded. -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("toolverse-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (error) {
+        // The page will use the default theme if storage is unavailable.
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOOLVERSE Random Decision Maker",
+    "url": "https://toolverse-pro.pages.dev/tools/random-decision-maker.html",
+    "description": "A free online tool that randomly selects one option from a list of choices.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 16px;
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .back-link {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px 0 18px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 10px auto 25px;
+      background: #ffffff;
+      padding: 24px;
+      border: 1px solid #dce9f8;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1769d2;
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    
+
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      background: #ffffff;
+      color: #172b4d;
+    }
+
+    input:focus {
+      border-color: #2478df;
+      box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #1769d2;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    button:hover {
+      background: #1058b5;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .secondary-button {
+      background: #eaf2fc;
+      color: #1769d2;
+    }
+
+    .secondary-button:hover {
+      background: #dceaff;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 9px;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-row button {
+      width: 105px;
+      flex-shrink: 0;
+      margin-top: 0;
+    }
+
+    .option-count {
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .options-list {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .options-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f5f9ff;
+      border: 1px solid #e0ebf8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .option-text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .remove-button {
+      width: auto;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 6px 10px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 12px;
+    }
+
+    .remove-button:hover {
+      background: #fecaca;
+    }
+
+    .quick-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .quick-options button {
+      width: auto;
+      margin: 0;
+      padding: 8px 12px;
+      background: #eff6ff;
+      color: #1769d2;
+      border: 1px solid #dbeafe;
+      font-size: 12px;
+    }
+
+    .quick-options button:hover {
+      background: #dceaff;
+    }
+
+    .decision-area {
+      margin-top: 25px;
+      padding: 20px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .decision-area h2 {
+      color: #1769d2;
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    .decision-result {
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 9px;
+      color: #1d4ed8;
+      font-size: 24px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .decision-result.animate {
+      animation: resultPop 0.45s ease;
+    }
+
+    @keyframes resultPop {
+      0% {
+        transform: scale(0.94);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .decision-area .main-button {
+      margin-top: 15px;
+      font-size: 17px;
+      padding: 15px;
+    }
+
+    .status {
+      min-height: 22px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 12px;
+      color: #dc2626;
+    }
+
+    .history-section,
+    .content-section {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .history-section h2,
+    .content-section h2 {
+      color: #1769d2;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .history-list {
+      list-style: none;
+    }
+
+    .history-list li {
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #f5f9ff;
+      border: 1px solid #e0ebf8;
+      border-radius: 7px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-history {
+      color: #64748b;
+    }
+
+    .content-section p {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .content-section strong {
+      color: #243b5a;
+    }
+
+    footer {
+      max-width: 650px;
+      margin: 25px auto 10px;
+      padding: 18px 10px;
+      text-align: center;
+      border-top: 1px solid #dce9f8;
+    }
+
+    footer a {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      font-size: 13px;
+      margin: 5px 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dark theme overrides for this page's custom elements. */
+    html[data-theme="dark"] body {
+      background: #0f172a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .container {
+      background: #172338 !important;
+      border-color: #334155 !important;
+      color: #e5e7eb !important;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] .subtitle,
+    html[data-theme="dark"] .option-count,
+    html[data-theme="dark"] .empty-history {
+      color: #aebed2 !important;
+    }
+
+    html[data-theme="dark"] input {
+      background: #0f1b2d !important;
+      border-color: #475569 !important;
+      color: #f1f5f9 !important;
+    }
+
+    html[data-theme="dark"] input::placeholder {
+      color: #94a3b8;
+    }
+
+    html[data-theme="dark"] .options-list li,
+    html[data-theme="dark"] .history-list li {
+      background: #223650 !important;
+      border-color: #3b506a !important;
+      color: #e5e7eb !important;
+    }
+
+    html[data-theme="dark"] .decision-area {
+      background: #1e3552 !important;
+      border-color: #3b5b80 !important;
+    }
+
+    html[data-theme="dark"] .decision-result {
+      background: #0f1b2d !important;
+      border-color: #3b506a !important;
+      color: #93c5fd !important;
+    }
+
+    html[data-theme="dark"] .secondary-button,
+    html[data-theme="dark"] .quick-options button {
+      background: #263c58 !important;
+      border-color: #405a78 !important;
+      color: #bfdbfe !important;
+    }
+
+    html[data-theme="dark"] .secondary-button:hover,
+    html[data-theme="dark"] .quick-options button:hover {
+      background: #314c6e !important;
+    }
+
+    html[data-theme="dark"] .remove-button {
+      background: #512b35 !important;
+      border-color: #713b49 !important;
+      color: #fecaca !important;
+    }
+
+    html[data-theme="dark"] .remove-button:hover {
+      background: #693442 !important;
+    }
+
+    html[data-theme="dark"] .content-section p,
+    html[data-theme="dark"] .content-section strong {
+      color: #cbd5e1 !important;
+    }
+
+    html[data-theme="dark"] .history-section,
+    html[data-theme="dark"] .content-section,
+    html[data-theme="dark"] footer {
+      border-color: #334155 !important;
+    }
+
+    html[data-theme="dark"] footer a,
+    html[data-theme="dark"] .back-link {
+      color: #93c5fd !important;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .input-row button {
+        width: 85px;
+      }
+
+      .decision-result {
+        font-size: 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .decision-result.animate {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="back-link" href="../index.html">
+    ← Back to Home
+  </a>
+
+  <main class="container">
+
+    <h1>Random Decision Maker</h1>
+
+    <p class="subtitle">
+      Add your options and let random selection make a choice.
+    </p>
+    
+
+    <label for="optionInput">Enter Your Options</label>
+
+    <div class="input-row">
+      <input
+        type="text"
+        id="optionInput"
+        maxlength="80"
+        placeholder="Example: Watch a movie"
+        autocomplete="off"
+      >
+
+      <button type="button" id="addButton">
+        Add Option
+      </button>
+    </div>
+
+    <p class="option-count" id="optionCount" aria-live="polite">
+      0 options added
+    </p>
+
+    <ul class="options-list" id="optionsList">
+      <li class="empty-history">
+        Your options will appear here.
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      class="secondary-button"
+      id="clearOptionsButton"
+    >
+      Clear All Options
+    </button>
+
+    <label>Quick Example Options</label>
+
+    <div class="quick-options">
+      <button type="button" data-example="food">
+        Food Ideas
+      </button>
+
+      <button type="button" data-example="activities">
+        Activities
+      </button>
+
+      <button type="button" data-example="study">
+        Study Choices
+      </button>
+    </div>
+
+    <section class="decision-area">
+
+      <h2>Your Random Decision</h2>
+
+      <div
+        class="decision-result"
+        id="decisionResult"
+        aria-live="polite"
+      >
+        Your result will appear here
+      </div>
+
+      <button
+        type="button"
+        class="main-button"
+        id="decideButton"
+      >
+        Make My Decision
+      </button>
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="copyButton"
+        disabled
+      >
+        Copy Decision
+      </button>
+
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="history-section">
+
+      <h2>Decision History</h2>
+
+      <ul class="history-list" id="historyList">
+        <li class="empty-history">
+          No decisions made yet.
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="clearHistoryButton"
+      >
+        Clear History
+      </button>
+
+    </section>
+    
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+    <section class="content-section">
+
+      <h2>How to Use Random Decision Maker</h2>
+
+      <p>
+        The TOOLVERSE Random Decision Maker helps you select one
+        option from a list of choices. Enter your options one by
+        one and select Make My Decision. The tool will randomly
+        select one of the available options.
+      </p>
+
+      <p>
+        You can add your own choices or use the quick example
+        buttons for food ideas, activities and study choices.
+        Remove individual options whenever you want and clear
+        the complete list to start again.
+      </p>
+
+      <p>
+        After making a decision, you can copy the selected option.
+        Your recent decisions are also displayed in the history
+        section while the page remains open.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>About Random Decision Maker</h2>
+
+      <p>
+        A random decision maker is an online tool that selects
+        one choice from several available options. It can be
+        useful when you have multiple ideas and want a random
+        selection instead of choosing manually.
+      </p>
+
+      <p>
+        You can use this tool for casual activities such as
+        choosing a movie, selecting a meal idea, picking a game
+        or deciding which hobby to try. It can also make simple
+        group activities more interesting.
+      </p>
+
+      <p>
+        The tool uses JavaScript's Math.random() function to
+        select an option. Every listed option has an equal
+        chance of being selected in each selection. The result
+        is intended for casual choices, not important financial,
+        medical, legal or safety-related decisions.
+      </p>
+
+      <p>
+        You can add up to 100 different options. Duplicate
+        options are not accepted, so the list remains easier
+        to manage. The decision history shows up to the latest
+        10 selections and is cleared when the page is refreshed.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Benefits of Using a Random Choice Picker</h2>
+
+      <p>
+        A random choice picker can save time when you are choosing
+        between several similar everyday options. Instead of
+        repeatedly comparing a list, you can enter the available
+        choices and let the tool select one.
+      </p>
+
+      <p>
+        It can also be useful for group activities. For example,
+        friends can add movie titles, food ideas or games to a
+        list and use the result as a fun suggestion. Everyone
+        can see the available options before the selection.
+      </p>
+
+      <p>
+        For study planning, you can add subjects or topics when
+        you want a random starting point. Remember that the tool
+        does not understand your priorities or deadlines. You
+        should still use your own judgement to decide what is
+        most important.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <p>
+        <strong>1. What is a Random Decision Maker?</strong><br>
+        It is a tool that randomly selects one option from a list
+        of choices you enter.
+      </p>
+
+      <p>
+        <strong>2. How many options can I add?</strong><br>
+        You can add up to 100 options at a time.
+      </p>
+
+      <p>
+        <strong>3. Can I remove an option?</strong><br>
+        Yes. Each option has its own Remove button.
+      </p>
+
+      <p>
+        <strong>4. Can I use my own choices?</strong><br>
+        Yes. Enter any suitable text as an option.
+      </p>
+
+      <p>
+        <strong>5. Is the selection random?</strong><br>
+        The tool uses JavaScript's Math.random() function to
+        select an option from your list.
+      </p>
+
+      <p>
+        <strong>6. Can I add duplicate options?</strong><br>
+        No. Duplicate options are prevented, ignoring differences
+        between uppercase and lowercase letters.
+      </p>
+
+      <p>
+        <strong>7. Can I copy the selected decision?</strong><br>
+        Yes. Use the Copy Decision button after a result appears.
+      </p>
+
+      <p>
+        <strong>8. Is decision history saved permanently?</strong><br>
+        No. It stays only while the current page remains open.
+        Refreshing the page clears the history.
+      </p>
+
+      <p>
+        <strong>9. Can I use this tool on a mobile phone?</strong><br>
+        Yes. The page is designed to adjust to mobile screens
+        as well as desktop browsers.
+      </p>
+
+      <p>
+        <strong>10. Should I use it for important decisions?</strong><br>
+        No. Use it for casual choices only. Important financial,
+        medical, legal and safety-related decisions need careful
+        consideration and appropriate guidance.
+      </p>
+
+    </section>
+
+    <section class="content-section">
+
+      <h2>Summary</h2>
+
+      <p>
+        The TOOLVERSE Random Decision Maker provides a simple
+        way to select one option from a list. Add your choices,
+        remove unwanted entries, try the quick examples and
+        generate a random result. You can also copy the selected
+        choice and review your recent decisions during the
+        current page session.
+      </p>
+
+      <p>
+        This free tool is designed for everyday entertainment
+        and casual choices. It does not replace personal
+        judgement when a decision has important consequences.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+            <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+  <script>
+    const optionInput = document.getElementById("optionInput");
+    const addButton = document.getElementById("addButton");
+
+    const optionsList = document.getElementById("optionsList");
+    const optionCount = document.getElementById("optionCount");
+
+    const decideButton = document.getElementById("decideButton");
+    const decisionResult = document.getElementById("decisionResult");
+    const copyButton = document.getElementById("copyButton");
+
+    const clearOptionsButton =
+      document.getElementById("clearOptionsButton");
+
+    const historyList = document.getElementById("historyList");
+    const clearHistoryButton =
+      document.getElementById("clearHistoryButton");
+
+    const status = document.getElementById("status");
+
+    let options = [];
+    let history = [];
+    let currentDecision = "";
+
+    const examples = {
+      food: [
+        "Pizza",
+        "Burger",
+        "Pasta",
+        "Sandwich",
+        "Dosa",
+        "Fried Rice"
+      ],
+
+      activities: [
+        "Watch a movie",
+        "Play a game",
+        "Read a book",
+        "Go for a walk",
+        "Listen to music",
+        "Draw something"
+      ],
+
+      study: [
+        "Maths",
+        "Science",
+        "English",
+        "History",
+        "Geography",
+        "Hindi"
+      ]
+    };
+
+    function showStatus(message, type = "error") {
+      status.textContent = message;
+      status.style.color =
+        type === "success" ? "#15803d" : "#dc2626";
+    }
+
+    function resetDecision() {
+      currentDecision = "";
+      decisionResult.textContent = "Your result will appear here";
+      decisionResult.classList.remove("animate");
+      copyButton.disabled = true;
+    }
+
+    function addOption() {
+      const value = optionInput.value.trim();
+
+      if (!value) {
+        showStatus("Please enter an option first.");
+        optionInput.focus();
+        return;
+      }
+
+      if (options.length >= 100) {
+        showStatus("You can add a maximum of 100 options.");
+        return;
+      }
+
+      const alreadyExists = options.some(
+        option => option.toLowerCase() === value.toLowerCase()
+      );
+
+      if (alreadyExists) {
+        showStatus("This option has already been added.");
+        optionInput.focus();
+        return;
+      }
+
+      options.push(value);
+      optionInput.value = "";
+
+      renderOptions();
+      resetDecision();
+
+      showStatus("Option added successfully.", "success");
+      optionInput.focus();
+    }
+
+    function removeOption(index) {
+      options.splice(index, 1);
+
+      renderOptions();
+
+      if (currentDecision && !options.includes(currentDecision)) {
+        resetDecision();
+      }
+
+      showStatus("Option removed.", "success");
+    }
+
+    function renderOptions() {
+      optionsList.innerHTML = "";
+
+      optionCount.textContent =
+        options.length + (options.length === 1
+          ? " option added"
+          : " options added");
+
+      if (options.length === 0) {
+        const item = document.createElement("li");
+
+        item.className = "empty-history";
+        item.textContent = "Your options will appear here.";
+
+        optionsList.appendChild(item);
+        return;
+      }
+
+      options.forEach((option, index) => {
+        const item = document.createElement("li");
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = (index + 1) + ". " + option;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-button";
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute(
+          "aria-label",
+          "Remove " + option
+        );
+
+        removeButton.addEventListener("click", () => {
+          removeOption(index);
+        });
+
+        item.appendChild(text);
+        item.appendChild(removeButton);
+
+        optionsList.appendChild(item);
+      });
+    }
+
+    function makeDecision() {
+      if (options.length < 2) {
+        showStatus(
+          "Please add at least two options before deciding."
+        );
+        return;
+      }
+
+      const randomIndex = Math.floor(
+        Math.random() * options.length
+      );
+
+      currentDecision = options[randomIndex];
+
+      decisionResult.classList.remove("animate");
+
+      void decisionResult.offsetWidth;
+
+      decisionResult.textContent = currentDecision;
+      decisionResult.classList.add("animate");
+
+      copyButton.disabled = false;
+
+      addToHistory(currentDecision);
+
+      showStatus("Your decision has been made!", "success");
+    }
+
+    function addToHistory(decision) {
+      history.unshift(decision);
+
+      if (history.length > 10) {
+        history.pop();
+      }
+
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = "";
+
+      if (history.length === 0) {
+        const item = document.createElement("li");
+
+        item.className = "empty-history";
+        item.textContent = "No decisions made yet.";
+
+        historyList.appendChild(item);
+        return;
+      }
+
+      history.forEach((decision, index) => {
+        const item = document.createElement("li");
+
+        item.textContent =
+          "Decision " + (index + 1) + ": " + decision;
+
+        historyList.appendChild(item);
+      });
+    }
+
+    async function copyDecision() {
+      if (!currentDecision) {
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(currentDecision);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+
+          temporaryInput.value = currentDecision;
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+
+          if (!copied) {
+            throw new Error("Copy command unavailable");
+          }
+        }
+
+        showStatus("Decision copied successfully.", "success");
+      } catch (error) {
+        showStatus(
+          "Copy unavailable. Please copy the result manually."
+        );
+      }
+    }
+
+    function clearOptions() {
+      options = [];
+
+      renderOptions();
+      resetDecision();
+
+      showStatus("All options cleared.", "success");
+    }
+
+    function clearHistory() {
+      history = [];
+
+      renderHistory();
+
+      showStatus("Decision history cleared.", "success");
+    }
+
+    function loadExample(type) {
+      if (!examples[type]) {
+        return;
+      }
+
+      options = [...examples[type]];
+
+      renderOptions();
+      resetDecision();
+
+      showStatus("Example options loaded.", "success");
+    }
+
+    addButton.addEventListener("click", addOption);
+
+    optionInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        addOption();
+      }
+    });
+
+    decideButton.addEventListener("click", makeDecision);
+    copyButton.addEventListener("click", copyDecision);
+    clearOptionsButton.addEventListener("click", clearOptions);
+    clearHistoryButton.addEventListener("click", clearHistory);
+
+    document.querySelectorAll("[data-example]").forEach(button => {
+      button.addEventListener("click", () => {
+        loadExample(button.dataset.example);
+      });
+    });
+
+    renderOptions();
+    renderHistory();
+  </script>
+
+  <script src="../common/theme.js"></script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   <!--=========================================-->
+   
+</body>
+</html>

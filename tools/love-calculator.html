@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f9ff">
+
+  <title>Love Calculator - Fun Compatibility Test | TOOLVERSE</title>
+
+  <meta name="description" content="Try the free TOOLVERSE Love Calculator. Enter two names to generate a fun love compatibility percentage and a playful message.">
+  <meta name="keywords" content="love calculator, love percentage calculator, name compatibility calculator, love test, fun compatibility test, couple name calculator, TOOLVERSE">
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/love-calculator.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="TOOLVERSE">
+  <meta property="og:title" content="Love Calculator - TOOLVERSE">
+  <meta property="og:description" content="Enter two names and discover a fun love compatibility percentage with TOOLVERSE.">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/love-calculator.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Love Calculator - TOOLVERSE">
+  <meta name="twitter:description" content="Try a fun name-based compatibility calculator and share your result.">
+
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 18px;
+      line-height: 1.7;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .back-link {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 10px auto 25px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dce9f8;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(30, 80, 140, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1769d2;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    
+
+
+    .heart {
+      text-align: center;
+      font-size: 43px;
+      margin-bottom: 10px;
+      color: #e05283;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 17px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      background: #ffffff;
+      color: #172b4d;
+    }
+
+    input:focus {
+      border-color: #2478df;
+      box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #1769d2;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1058b5;
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.3);
+      outline-offset: 3px;
+    }
+
+    .secondary-button {
+      background: #eaf2fc;
+      color: #1769d2;
+    }
+
+    .secondary-button:hover {
+      background: #dceaff;
+    }
+
+    .message {
+      display: none;
+      margin-top: 13px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .message.error {
+      display: block;
+      color: #b42318;
+      background: #fff0ee;
+      border: 1px solid #fecaca;
+    }
+
+    .result {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      text-align: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+    }
+
+    .result h2 {
+      color: #1769d2;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .names {
+      color: #475569;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    .score {
+      color: #1769d2;
+      font-size: 48px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .meter {
+      height: 13px;
+      width: 100%;
+      background: #dbeafe;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+
+    .meter-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #60a5fa, #1769d2);
+      border-radius: 20px;
+      transition: width 0.8s ease;
+    }
+
+    .result-message {
+      color: #1e40af;
+      font-size: 15px;
+      margin-top: 12px;
+    }
+
+    .result-note {
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .content-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .content-section h2 {
+      color: #1769d2;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .content-section h3 {
+      color: #1e40af;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .content-section p {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .faq-item {
+      padding: 13px 0;
+      border-bottom: 1px solid #e2eaf5;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .summary h2 {
+      margin-bottom: 8px;
+    }
+
+    .summary p {
+      margin-bottom: 0;
+    }
+
+    footer {
+      max-width: 650px;
+      margin: 25px auto 10px;
+      padding: 20px 10px;
+      text-align: center;
+      border-top: 1px solid #dce9f8;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    footer a {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      margin: 5px 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .score {
+        font-size: 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .meter-fill {
+        transition: none;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOOLVERSE Love Calculator",
+    "url": "https://toolverse-pro.pages.dev/tools/love-calculator.html",
+    "description": "A free entertainment tool that generates a playful compatibility percentage using two names.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript enabled",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <a class="back-link" href="../index.html">
+      ← Back to Home
+    </a>
+
+    <section class="card">
+
+      <div class="heart" aria-hidden="true">♥</div>
+
+      <h1>Love Calculator</h1>
+
+      <p class="subtitle">
+        Enter two names and discover your fun compatibility score.
+      </p>
+      
+
+
+      <form id="loveForm" novalidate>
+
+        <label for="nameOne">First Name</label>
+
+        <input
+          type="text"
+          id="nameOne"
+          maxlength="50"
+          placeholder="Enter first name"
+          autocomplete="off"
+          required
+        >
+
+        <label for="nameTwo">Second Name</label>
+
+        <input
+          type="text"
+          id="nameTwo"
+          maxlength="50"
+          placeholder="Enter second name"
+          autocomplete="off"
+          required
+        >
+
+        <div id="message" class="message" role="alert"></div>
+
+        <button type="submit" id="calculateButton">
+          Calculate Love Percentage
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="swapButton"
+        >
+          Swap Names
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="clearButton"
+        >
+          Clear
+        </button>
+
+      </form>
+
+      <section
+        class="result"
+        id="result"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+
+        <h2>Your Fun Result</h2>
+
+        <p class="names" id="resultNames"></p>
+
+        <div class="score" id="score">0%</div>
+
+        <div
+          class="meter"
+          role="progressbar"
+          aria-label="Fun compatibility score"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="meter"
+        >
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <button type="button" id="copyButton">
+          Copy Result
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="shareButton"
+        >
+          Share Result
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="tryAgainButton"
+        >
+          Try Another Pair
+        </button>
+
+        <p class="result-note">
+          This is an entertainment result, not a real measure
+          of feelings or compatibility.
+        </p>
+
+      </section>
+
+    </section>
+    
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+    <article class="card">
+
+      <section class="content-section">
+
+        <h2>About Love Calculator</h2>
+
+        <p>
+          The TOOLVERSE Love Calculator is a free online
+          entertainment tool that generates a playful compatibility
+          percentage using two names. Enter the first name and
+          second name to receive a fun score and a short message.
+          The calculator is designed for casual entertainment
+          and simple name-based activities.
+        </p>
+
+        <p>
+          Using the calculator is easy. Type the first name in
+          the first field and enter the second name in the next
+          field. Select Calculate Love Percentage to display
+          the result. The calculator shows both names, a
+          percentage, a visual progress bar and a message
+          based on the generated score.
+        </p>
+
+        <h2>How Does the Love Calculator Work?</h2>
+
+        <p>
+          This calculator uses a repeatable name-based calculation.
+          It processes the two entered names in a consistent order
+          and generates a number between zero and one hundred.
+          The same pair of names will therefore produce the same
+          score when entered again.
+        </p>
+
+        <p>
+          The order of the names does not affect the result.
+          For example, entering one name first and then entering
+          the same two names in reverse order will produce the
+          same percentage. This makes it possible to try the
+          calculator again without receiving a different result
+          merely because the names were swapped.
+        </p>
+
+        <p>
+          The calculation only uses the text entered into the
+          name fields. It does not analyse a person's personality,
+          emotions, behaviour, private messages or personal
+          relationship history. It is a simple programmed
+          calculation made for entertainment.
+        </p>
+
+        <h2>How to Use the Love Calculator</h2>
+
+        <p>
+          Open the TOOLVERSE Love Calculator page and enter
+          the first name. Then enter the second name in the
+          next field. Select Calculate Love Percentage to
+          generate the result. If either field is empty,
+          the calculator will ask you to enter both names.
+        </p>
+
+        <p>
+          After the result appears, you can read the percentage
+          and its matching message. The progress bar gives
+          a visual representation of the score. You can use
+          Swap Names to switch the two entries, Clear to
+          reset the calculator or Try Another Pair to start
+          a new calculation.
+        </p>
+
+        <p>
+          The Copy Result button copies the generated result.
+          The Share Result button can open your device's
+          sharing options if your browser supports sharing.
+          If sharing is unavailable, the calculator offers
+          the copy option instead.
+        </p>
+
+        <h2>What Does the Love Percentage Mean?</h2>
+
+        <p>
+          The percentage is a playful output from the
+          calculator. It is not a scientific measurement,
+          prediction or assessment of a real relationship.
+          A higher percentage does not prove that two people
+          are more compatible, and a lower percentage does
+          not mean that a connection cannot be positive.
+        </p>
+
+        <p>
+          The result should be treated like a small online
+          game. It can be shared as a fun activity, but it
+          should not be used to judge someone or make
+          important personal decisions. A number generated
+          from names cannot explain how people feel or
+          understand one another.
+        </p>
+
+        <h2>Why Do the Same Names Give the Same Result?</h2>
+
+        <p>
+          The calculator uses a consistent calculation
+          method instead of selecting a completely new
+          random number every time. This means that the
+          same two names produce the same percentage.
+          Reversing the order of the names also gives
+          the same result.
+        </p>
+
+        <p>
+          This repeatable behaviour makes the calculator
+          predictable and easy to use. It does not mean
+          that the score has any scientific significance.
+          It simply means that the tool applies the same
+          calculation method to the same name combination.
+        </p>
+
+        <h2>Real Connections Are More Than a Percentage</h2>
+
+        <p>
+          Real relationships and personal connections
+          depend on many things that cannot be calculated
+          from two names. Communication, honesty, respect,
+          kindness, patience and understanding all matter.
+          People also have different interests and opinions,
+          and healthy connections allow room for those
+          differences.
+        </p>
+
+        <p>
+          A fun calculator result cannot tell you what
+          another person feels or what may happen in the
+          future. It is better to communicate respectfully
+          and understand people through their actions
+          rather than relying on an automatically generated
+          percentage.
+        </p>
+
+        <h2>Privacy and Responsible Use</h2>
+
+        <p>
+          The name-based calculation is performed in your
+          browser by the calculator's JavaScript. The
+          calculation script does not send the entered
+          names to a TOOLVERSE server. However, browsers,
+          devices and third-party website services may
+          have their own data practices.
+        </p>
+
+        <p>
+          Avoid entering sensitive personal information
+          into online tools. Use the Love Calculator only
+          for casual entertainment, and do not treat its
+          output as a factual prediction or a serious
+          assessment of another person.
+        </p>
+
+      </section>
+
+      <section class="content-section">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>1. What is a Love Calculator?</h3>
+          <p>
+            A Love Calculator is an entertainment tool that
+            uses two names to generate a playful compatibility
+            percentage and a short message.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. How do I calculate a love percentage?</h3>
+          <p>
+            Enter two names in the input fields and select
+            Calculate Love Percentage. The generated result
+            will appear below the form.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Is the Love Calculator scientifically accurate?</h3>
+          <p>
+            No. The percentage is generated for entertainment.
+            It is not a scientific test and cannot measure
+            real feelings or compatibility.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. Will the same names always get the same result?</h3>
+          <p>
+            Yes. The calculator uses a repeatable name-based
+            calculation, so the same pair of names produces
+            the same percentage.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Does swapping the names change the percentage?</h3>
+          <p>
+            No. The calculation processes the two names in
+            a consistent order. Swapping them does not
+            change the generated score.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Can I use the calculator with any two names?</h3>
+          <p>
+            Yes. You can enter two different names to
+            generate a fun result. The calculator does
+            not verify any real-world relationship.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Can I copy or share my result?</h3>
+          <p>
+            Yes. Select Copy Result to copy the text.
+            You can select Share Result to open your
+            device's sharing options when supported.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>8. Does a high percentage predict the future?</h3>
+          <p>
+            No. The score does not predict future events,
+            feelings or relationship outcomes. It is
+            only a playful calculation.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>9. Does the calculator save the entered names?</h3>
+          <p>
+            The calculator's own script does not save
+            or send the entered names to a TOOLVERSE
+            server. Avoid entering sensitive information
+            into online tools.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>10. Can I use the Love Calculator on my phone?</h3>
+          <p>
+            Yes. The page is designed to adapt to mobile
+            phones, tablets and desktop screens. The
+            experience may vary depending on your browser.
+          </p>
+        </div>
+
+      </section>
+
+      <section class="content-section summary">
+
+        <h2>Summary</h2>
+
+        <p>
+          The TOOLVERSE Love Calculator is a free,
+          name-based entertainment tool. Enter two names
+          to generate a playful compatibility percentage,
+          view a message and copy or share the result.
+          The same pair of names always receives the same
+          score, even when the order is swapped. Remember
+          that real feelings and connections cannot be
+          measured by a percentage generated from names.
+        </p>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer>
+        <p>© 2026  TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+  <script src="../common/theme.js"></script>
+
+  <script>
+    "use strict";
+
+    const nameOne = document.getElementById("nameOne");
+    const nameTwo = document.getElementById("nameTwo");
+
+    const result = document.getElementById("result");
+    const messageBox = document.getElementById("message");
+
+    let currentResult = "";
+
+    function showError(text) {
+      messageBox.textContent = text;
+      messageBox.className = "message error";
+    }
+
+    function clearError() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function normalizeName(name) {
+      return name
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function calculateScore(first, second) {
+      const names = [
+        normalizeName(first),
+        normalizeName(second)
+      ].sort();
+
+      const combined = names[0] + "|" + names[1];
+
+      let hash = 2166136261;
+
+      for (let i = 0; i < combined.length; i++) {
+        hash ^= combined.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      return (hash >>> 0) % 101;
+    }
+
+    function getResultMessage(score) {
+      if (score >= 90) {
+        return "A fun result with lots of positive vibes!";
+      }
+
+      if (score >= 75) {
+        return "A cheerful result for this name combination!";
+      }
+
+      if (score >= 60) {
+        return "A playful result. Enjoy the moment!";
+      }
+
+      if (score >= 40) {
+        return "A balanced result. Every connection is unique!";
+      }
+
+      return "A fun result! Remember, numbers don't define feelings.";
+    }
+
+    function calculateLove(event) {
+      event.preventDefault();
+      clearError();
+
+      const first = nameOne.value.trim();
+      const second = nameTwo.value.trim();
+
+      if (!first || !second) {
+        showError("Please enter both names.");
+        result.style.display = "none";
+        return;
+      }
+
+      const score = calculateScore(first, second);
+      const message = getResultMessage(score);
+
+      document.getElementById("resultNames").textContent =
+        first + " + " + second;
+
+      document.getElementById("score").textContent =
+        score + "%";
+
+      document.getElementById("resultMessage").textContent =
+        message;
+
+      currentResult = [
+        "TOOLVERSE Love Calculator Result",
+        first + " + " + second,
+        "Fun Compatibility Score: " + score + "%",
+        message
+      ].join("\n");
+
+      const meter = document.getElementById("meter");
+      const meterFill = document.getElementById("meterFill");
+
+      result.style.display = "block";
+
+      meter.setAttribute("aria-valuenow", String(score));
+
+      meterFill.style.width = "0%";
+
+      requestAnimationFrame(function() {
+        meterFill.style.width = score + "%";
+      });
+
+      result.scrollIntoView({
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
+        block: "nearest"
+      });
+    }
+
+    async function copyResult() {
+      if (!currentResult) {
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(currentResult);
+          alert("Result copied successfully!");
+          return;
+        }
+
+        fallbackCopy();
+      } catch (error) {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const temporary = document.createElement("textarea");
+
+      temporary.value = currentResult;
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+
+      document.body.appendChild(temporary);
+      temporary.select();
+
+      try {
+        const copied = document.execCommand("copy");
+
+        alert(
+          copied
+            ? "Result copied successfully!"
+            : "Copy failed. Please copy the result manually."
+        );
+      } catch (error) {
+        alert("Copy failed. Please copy the result manually.");
+      }
+
+      temporary.remove();
+    }
+
+    async function shareResult() {
+      if (!currentResult) {
+        return;
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "TOOLVERSE Love Calculator",
+            text: currentResult
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            alert("Unable to share this result.");
+          }
+        }
+      } else {
+        await copyResult();
+      }
+    }
+
+    function swapNames() {
+      const first = nameOne.value;
+
+      nameOne.value = nameTwo.value;
+      nameTwo.value = first;
+
+      clearError();
+      result.style.display = "none";
+    }
+
+    function clearAll() {
+      nameOne.value = "";
+      nameTwo.value = "";
+
+      currentResult = "";
+
+      result.style.display = "none";
+
+      document.getElementById("meterFill").style.width = "0%";
+      document.getElementById("meter").setAttribute("aria-valuenow", "0");
+
+      document.getElementById("score").textContent = "0%";
+      document.getElementById("resultNames").textContent = "";
+      document.getElementById("resultMessage").textContent = "";
+
+      clearError();
+    }
+
+    document.getElementById("loveForm")
+      .addEventListener("submit", calculateLove);
+
+    document.getElementById("swapButton")
+      .addEventListener("click", swapNames);
+
+    document.getElementById("clearButton")
+      .addEventListener("click", clearAll);
+
+    document.getElementById("copyButton")
+      .addEventListener("click", copyResult);
+
+    document.getElementById("shareButton")
+      .addEventListener("click", shareResult);
+
+    document.getElementById("tryAgainButton")
+      .addEventListener("click", function() {
+        clearAll();
+        nameOne.focus();
+      });
+
+    [nameOne, nameTwo].forEach(function(input) {
+      input.addEventListener("input", function() {
+        clearError();
+        result.style.display = "none";
+      });
+    });
+  </script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   
+   <!--=========================================-->
+   
+</body>
+</html>

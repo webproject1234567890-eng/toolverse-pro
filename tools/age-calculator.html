@@ -1,0 +1,1245 @@
+<!DOCTYPE html>  <html lang="en">    <head>    
+  <meta charset="UTF-8">    
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Free Age Calculator – Calculate Your Exact Age | TOOLVERSE</title>    <meta name="description" content="Use the free TOOLVERSE Age Calculator to calculate your exact age in years, months and days. Find total days, weeks, birth weekday and your next birthday.">    
+  <meta name="keywords" content="age calculator, free age calculator, calculate age, exact age calculator, age in years months days, date of birth calculator, birthday calculator, days lived calculator,TOOLVERSE">    
+  <meta name="author" content="TOOLVERSE">    
+  <meta name="robots" content="index, follow, max-image-preview:large">    
+  <meta name="googlebot" content="index, follow">    
+  <meta name="theme-color" content="#f8fbff">    
+  <meta name="application-name" content="TOOLVERSE">    
+  <meta name="referrer" content="strict-origin-when-cross-origin">    <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/age-calculator.html">    
+  <link rel="stylesheet" href="../common/theme.css">    <!-- Open Graph -->    <meta property="og:type" content="website">    
+  <meta property="og:site_name" content="TOOLVERSE">    
+  <meta property="og:title" content="Free Age Calculator – Calculate Your Exact Age">    
+  <meta property="og:description" content="Calculate your exact age in years, months and days. Find your total days, birth weekday and next birthday with TOOLVERSE.">    
+  <meta property="og:url" content="https://toolverse-pro.pages.app/tools/age-calculator.html">    
+  <meta property="og:locale" content="en_IN">    <!-- Twitter Card -->    <meta name="twitter:card" content="summary">    
+  <meta name="twitter:title" content="Free Age Calculator | TOOLVERSE">    
+  <meta name="twitter:description" content="Find your exact age, total days lived and next birthday using the free TOOLVERSE Age Calculator.">    <!-- Web Application Structured Data -->    <script type="application/ld+json">    
+  {    
+    "@context": "https://schema.org",    
+    "@type": "WebApplication",    
+    "name": "TOOLVERSE Age Calculator",    
+    "url": "https://toolverse-pro.pages.dev/tools/age-calculator.html",    
+    "description": "A free online age calculator that calculates age in years, months and days and provides additional date information.",    
+    "applicationCategory": "UtilitiesApplication",    
+    "operatingSystem": "Any",    
+    "browserRequirements": "Requires JavaScript and a modern web browser",    
+    "offers": {    
+      "@type": "Offer",    
+      "price": "0",    
+      "priceCurrency": "INR"    
+    },    
+    "isAccessibleForFree": true,    
+    "inLanguage": "en-IN",    
+    "publisher": {    
+      "@type": "Organization",    
+      "name": "TOOLVERSE",    
+      "url": "https://toolverse-pro.pages.dev/"    
+    }    
+  }    
+  </script>    <!-- FAQ Structured Data -->    <script type="application/ld+json">    
+  {    
+    "@context": "https://schema.org",    
+    "@type": "FAQPage",    
+    "mainEntity": [    
+      {    
+        "@type": "Question",    
+        "name": "How does an age calculator work?",    
+        "acceptedAnswer": {    
+          "@type": "Answer",    
+          "text": "An age calculator compares a date of birth with a selected calculation date and calculates the elapsed time in completed years, months and days."    
+        }    
+      },    
+      {    
+        "@type": "Question",    
+        "name": "Can I calculate my age on a past or future date?",    
+        "acceptedAnswer": {    
+          "@type": "Answer",    
+          "text": "Yes. Enter your date of birth and select a calculation date that is the same as or later than your date of birth."    
+        }    
+      },    
+      {    
+        "@type": "Question",    
+        "name": "Does the age calculator account for leap years?",    
+        "acceptedAnswer": {    
+          "@type": "Answer",    
+          "text": "The calculator uses calendar dates and accounts for different month lengths and leap-year dates when calculating age."    
+        }    
+      },    
+      {    
+        "@type": "Question",    
+        "name": "Is my date of birth uploaded to a server?",    
+        "acceptedAnswer": {    
+          "@type": "Answer",    
+          "text": "The age calculation is performed in the browser by this page. The calculator code does not send the entered dates to a server."    
+        }    
+      },    
+      {    
+        "@type": "Question",    
+        "name": "Can I copy my age calculation result?",    
+        "acceptedAnswer": {    
+          "@type": "Answer",    
+          "text": "Yes. After calculating your age, use the Copy Age Result button to copy the displayed calculation details."    
+        }    
+      }    
+    ]    
+  }    
+  </script>    <style>    
+    * {    
+      box-sizing: border-box;    
+      margin: 0;    
+      padding: 0;    
+      font-family: Arial, sans-serif;    
+    }    html {    
+  scroll-behavior: smooth;    
+}    
+
+body {    
+  background: #f5f9ff;    
+  color: #172b4d;    
+  padding: 16px;    
+  line-height: 1.7;    
+}    
+
+body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+a {    
+  text-decoration: none;    
+}    
+
+.back-link {    
+  display: inline-block;    
+  max-width: 760px;    
+  margin: 5px auto 18px;    
+  color: #1769d2;    
+  font-weight: bold;    
+}    
+
+.container {    
+  max-width: 760px;    
+  margin: 0 auto 25px;    
+  padding: 24px;    
+  background: #ffffff;    
+  border: 1px solid #dce9f8;    
+  border-radius: 14px;    
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);    
+}    
+
+h1 {    
+  text-align: center;    
+  color: #1769d2;    
+  font-size: 28px;    
+  line-height: 1.35;    
+  margin-bottom: 7px;    
+}    
+
+.subtitle {    
+  text-align: center;    
+  color: #64748b;    
+  font-size: 14px;    
+  margin-bottom: 23px;    
+}    
+  
+  
+
+label {    
+  display: block;    
+  margin: 16px 0 7px;    
+  font-weight: bold;    
+  font-size: 14px;    
+}    
+
+input {    
+  width: 100%;    
+  min-height: 47px;    
+  padding: 12px;    
+  border: 1px solid #cbd5e1;    
+  border-radius: 8px;    
+  background: #ffffff;    
+  color: #172b4d;    
+  font-size: 16px;    
+}    
+
+input:focus {    
+  outline: none;    
+  border-color: #2478df;    
+  box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);    
+}    
+
+button {    
+  width: 100%;    
+  min-height: 46px;    
+  padding: 12px;    
+  margin-top: 16px;    
+  border: none;    
+  border-radius: 8px;    
+  background: #1769d2;    
+  color: #ffffff;    
+  font-size: 15px;    
+  font-weight: bold;    
+  cursor: pointer;    
+}    
+
+button:hover {    
+  background: #1058b5;    
+}    
+
+button:focus-visible,    
+a:focus-visible {    
+  outline: 3px solid #93c5fd;    
+  outline-offset: 3px;    
+}    
+
+.secondary-button {    
+  background: #eaf2fc;    
+  color: #1769d2;    
+  border: 1px solid #d5e5f7;    
+}    
+
+.secondary-button:hover {    
+  background: #dceaff;    
+}    
+
+.message {    
+  display: none;    
+  margin-top: 13px;    
+  padding: 11px;    
+  border-radius: 8px;    
+  font-size: 14px;    
+}    
+
+.message.error {    
+  display: block;    
+  color: #b91c1c;    
+  background: #fef2f2;    
+  border: 1px solid #fecaca;    
+}    
+
+.result {    
+  display: none;    
+  margin-top: 23px;    
+  padding: 19px;    
+  border: 1px solid #bfdbfe;    
+  border-radius: 11px;    
+  background: #eff6ff;    
+}    
+
+.result h2 {    
+  color: #1769d2;    
+  font-size: 21px;    
+  text-align: center;    
+  margin-bottom: 15px;    
+}    
+
+.main-age {    
+  text-align: center;    
+  color: #1769d2;    
+  font-size: 26px;    
+  font-weight: bold;    
+  margin: 12px 0 20px;    
+  overflow-wrap: anywhere;    
+}    
+
+.result-row {    
+  display: flex;    
+  justify-content: space-between;    
+  gap: 12px;    
+  padding: 11px 0;    
+  border-bottom: 1px solid #d5e5f7;    
+  font-size: 14px;    
+}    
+
+.result-row:last-of-type {    
+  border-bottom: none;    
+}    
+
+.result-row span {    
+  color: #475569;    
+}    
+
+.result-row strong {    
+  color: #173b68;    
+  text-align: right;    
+  overflow-wrap: anywhere;    
+}    
+
+.section {    
+  margin-top: 30px;    
+  padding-top: 22px;    
+  border-top: 1px solid #e2eaf5;    
+}    
+
+.section h2 {    
+  color: #1769d2;    
+  font-size: 21px;    
+  line-height: 1.4;    
+  margin-bottom: 12px;    
+}    
+
+.section h3 {    
+  color: #245b99;    
+  font-size: 17px;    
+  margin: 20px 0 8px;    
+}    
+
+.section p {    
+  color: #475569;    
+  font-size: 14px;    
+  margin-bottom: 13px;    
+}    
+
+.section ul {    
+  padding-left: 22px;    
+  margin: 8px 0 16px;    
+  color: #475569;    
+  font-size: 14px;    
+}    
+
+.section li {    
+  margin-bottom: 7px;    
+}    
+
+.info-box {    
+  margin: 16px 0;    
+  padding: 15px;    
+  background: #eff6ff;    
+  border: 1px solid #bfdbfe;    
+  border-radius: 9px;    
+  color: #315b8d;    
+  font-size: 14px;    
+}    
+
+.footer {    
+  max-width: 760px;    
+  margin: 20px auto;    
+  padding: 18px 10px;    
+  text-align: center;    
+  border-top: 1px solid #dce9f8;    
+  color: #64748b;    
+  font-size: 13px;    
+}    
+
+.footer p {    
+  margin-bottom: 8px;    
+}    
+
+.footer a {    
+  display: inline-block;    
+  margin: 5px 8px;    
+  color: #1769d2;    
+  font-size: 13px;    
+}    
+
+.footer a:hover {    
+  text-decoration: underline;    
+}    
+
+@media (max-width: 520px) {    
+  body {    
+    padding: 11px;    
+  }    
+
+  .container {    
+    padding: 18px;    
+  }    
+
+  h1 {    
+    font-size: 24px;    
+  }    
+
+  .main-age {    
+    font-size: 22px;    
+  }    
+
+  .result-row {    
+    font-size: 13px;    
+  }    
+}
+
+</style>  </head>  <body>    <a class="back-link" href="../index.html">
+← Back to Home
+</a>    <main class="container">  <h1>Free Age Calculator</h1>
+
+<p class="subtitle">    
+  Calculate your exact age in years, months and days.    
+  Find your total days, weeks and next birthday.    
+</p>    <!-- AGE CALCULATOR -->    <section aria-label="Age calculator">      <label for="birthDate">    
+    Enter Your Date of Birth    
+  </label>    <input
+type="date"
+id="birthDate"
+autocomplete="bday"
+required
+
+> 
+
+  <label for="targetDate">    
+    Calculate Age On    
+  </label>    <input
+type="date"
+id="targetDate"
+required
+
+> 
+
+  <div id="message" class="message" role="alert"></div>     
+  <button type="button" id="calculateButton">    
+    Calculate Age    
+  </button>   
+  <button type="button" class="secondary-button" id="todayButton">    
+    Use Today's Date    
+  </button>    
+  <button type="button" class="secondary-button" id="clearButton">    
+    Clear    
+  </button>  
+  </section>    <!-- CALCULATION RESULT -->    <section class="result" id="result" aria-live="polite">    
+  <h2>Your Age Result</h2>   
+  <div class="main-age" id="mainAge"></div>      <div class="result-row">    
+    <span>Date of Birth</span>    
+    <strong id="dobResult"></strong>    
+  </div>    
+  <div class="result-row">    
+    <span>Age in Total Months</span>    
+    <strong id="monthsResult"></strong>    
+  </div>    
+  <div class="result-row">    
+    <span>Age in Total Weeks</span>    
+    <strong id="weeksResult"></strong>    
+  </div>   
+  <div class="result-row">    
+    <span>Total Days Lived</span>    
+    <strong id="daysResult"></strong>    
+  </div>    
+  <div class="result-row">    
+    <span>Day of Birth</span>    
+    <strong id="weekdayResult"></strong>    
+  </div>     
+  <div class="result-row">    
+    <span>Next Birthday</span>    
+    <strong id="nextBirthdayResult"></strong>    
+  </div>    
+  <div class="result-row">    
+    <span>Days Until Next Birthday</span>    
+    <strong id="remainingResult"></strong>    
+  </div>    
+  <button type="button" id="copyButton">    
+    Copy Age Result    
+  </button>  
+  </section>   
+  
+  <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+  <!-- DETAILED ARTICLE -->   
+  <section class="section">    
+  <h2>About Age Calculator</h2>   
+  <p>    
+    An age calculator is an online date calculation tool that    
+    helps people find the time that has passed between a date    
+    of birth and another selected date. Instead of manually    
+    counting calendar years, months and days, users can enter    
+    two dates and allow the calculator to work out the result.    
+    The TOOLVERSE Age Calculator is designed to make this    
+    everyday calculation simple and convenient. It displays    
+    age in completed years, months and days and also provides    
+    additional date information.    
+  </p>     
+  
+  <p>    
+    The main purpose of an age calculator is to calculate    
+    elapsed calendar time. A person's age is not always    
+    accurately represented by dividing the number of days    
+    lived by 365. Different months have different numbers    
+    of days, and leap years include an additional calendar    
+    day. A date-based calculation takes these differences    
+    into account instead of treating every year as exactly    
+    the same number of days.    
+  </p>     
+  
+  <h3>How to Use the TOOLVERSE Age Calculator</h3>     
+  <p>    
+    Using this calculator requires only two date entries.    
+    First, select your date of birth in the Date of Birth    
+    field. Next, choose the date on which you want to    
+    calculate your age. By default, the second field is    
+    filled with the current date when the page opens.    
+    You can keep today's date or select another valid date.    
+  </p>     
+  
+  <p>    
+    After entering both dates, select the Calculate Age    
+    button. The calculator checks the entered values and    
+    displays the result if the dates are valid. If the    
+    date of birth is later than the selected calculation    
+    date, an error message is shown. Correct the dates    
+    and calculate again. The Clear button removes the    
+    entered date of birth and hides the previous result.    
+  </p>   
+  
+  
+  <p>    
+    The Use Today's Date button sets the calculation    
+    date to the current date. This is helpful when you    
+    have selected an earlier date and want to return    
+    to a calculation based on today. After calculating,    
+    you can also use the Copy Age Result button to copy    
+    the displayed details for personal reference.    
+  </p>    
+  
+  <h3>Understanding Your Age Result</h3>   
+  
+  <p>    
+    The main result displays your completed age in years,    
+    months and days. Completed years represent the full    
+    calendar years that have passed since the date of    
+    birth. The months and days show the additional time    
+    after those completed years. This format is often    
+    easier to understand than a result containing only    
+    a total number of days.    
+  </p>    
+  
+  
+  <p>    
+    The total months result combines completed years    
+    and additional months. The total weeks result is    
+    calculated by dividing the elapsed days into    
+    complete seven-day periods. Total days shows the    
+    number of calendar days between the two selected    
+    dates. These values describe the same elapsed    
+    period in different units, so they may be useful    
+    for different purposes.    
+  </p>     
+  
+  <p>    
+    The calculator also displays the weekday of birth.    
+    For example, it can show whether the selected date    
+    of birth was a Monday, Tuesday or another day of    
+    the week. The next birthday section shows the next    
+    calendar birthday after the selected calculation    
+    date and the number of days remaining until it.    
+  </p>   
+  
+  <h3>Why Leap Years and Month Lengths Matter</h3>    
+  
+  <p>    
+    Calendar calculations need to account for the fact    
+    that months do not all have the same length. Some    
+    months contain 30 days, some contain 31 days and    
+    February normally contains 28 days. During a leap    
+    year, February has 29 days. A simple calculation    
+    that assumes every month has 30 days can therefore    
+    produce an inaccurate calendar age.    
+  </p>    
+  
+  
+  <p>    
+    Leap years are especially relevant for people born    
+    on 29 February. That date does not occur in every    
+    year. This calculator uses calendar-date operations    
+    and adjusts the birthday date to the last valid    
+    day of February in a year when 29 February does    
+    not exist. Calendar conventions for recognising    
+    a leap-day birthday can differ depending on the    
+    purpose and location, so users should follow the    
+    relevant official rules when needed.    
+  </p>   
+  
+  <h3>When Can an Age Calculator Be Useful?</h3>    
+  
+  <p>    
+    An age calculator can be useful for everyday    
+    reference, personal planning and simple date    
+    calculations. Someone may want to check their    
+    current age, calculate the age they had on a    
+    past date or find how much time remains until    
+    their next birthday. It can also help people    
+    understand the difference between two calendar    
+    dates without counting each month manually.    
+  </p>    
+  
+  <p>    
+    Students can use date calculations as an example    
+    when learning about calendars, elapsed time and    
+    basic arithmetic. Families may use an age    
+    calculator when planning a birthday celebration.    
+    People organising personal records may find    
+    it convenient to calculate an age for their    
+    own reference. The result should still be    
+    checked against official documents whenever    
+    exact legal or administrative information    
+    is required.    
+  </p>    
+  
+  <h3>Age in Years, Months and Days Compared with Total Days</h3>    
+  
+  <p>    
+    These two formats provide different ways of    
+    understanding elapsed time. Years, months and    
+    days follow the calendar, which makes the result    
+    familiar for everyday use. Total days gives    
+    one overall count of the calendar days between    
+    the selected dates. Total weeks groups those    
+    days into complete seven-day periods.    
+  </p>    
+  
+  <p>    
+    The total number of days should not be converted    
+    into years by assuming that every year contains    
+    exactly 365 days. Leap years and the exact    
+    position of the dates affect the result. For    
+    this reason, the calculator presents calendar    
+    age separately from total days and weeks.    
+  </p>    
+  
+  <h3>Privacy and Browser-Based Calculation</h3>     
+  
+  <p>    
+    The age calculation on this page is performed    
+    by JavaScript in your web browser. The calculator    
+    code does not send the entered date of birth    
+    to a server. This means the calculation itself    
+    can be completed locally in the browser without    
+    requiring an account or a sign-in process.    
+  </p>   
+  
+  <p>    
+    However, visitors should understand that a    
+    website may use other services, such as hosting,    
+    analytics or advertising, depending on its    
+    configuration. Those services are separate    
+    from the age calculation code. Avoid sharing    
+    sensitive personal information unnecessarily    
+    and read the website's Privacy Policy to learn    
+    about its broader data practices.    
+  </p>   
+  
+  <h3>Important Limitations</h3>   
+  
+  <p>    
+    This calculator is intended for general    
+    informational use. It is not an official    
+    identity verification service and does not    
+    establish a person's legal age. Official    
+    organisations may follow specific rules    
+    for dates, time zones, leap-day birthdays    
+    or document verification.    
+  </p>   
+  
+  <p>    
+    The calculator works with calendar dates    
+    rather than exact birth times. It does not    
+    calculate a person's age down to hours,    
+    minutes or seconds. If an official process    
+    requires a precise time or a specific    
+    legal convention, use the instructions    
+    provided by the relevant authority.    
+  </p>  
+  
+  <div class="info-box">    
+    <strong>Helpful tip:</strong>    
+    Check both dates before calculating. For    
+    official forms or legal requirements, use    
+    the date of birth recorded on the relevant    
+    official document and follow the authority's    
+    calculation rules.    
+  </div>     
+  
+  <h3>Frequently Asked Questions</h3>    
+  
+  <p>    
+    <strong>1. Is the TOOLVERSE Age Calculator free?</strong>
+    
+    <br>    
+    Yes. The age calculation feature on this page    
+    is available to use without a payment or    
+    account registration.    
+  </p>   
+  
+  <p>    
+    <strong>2. Can I calculate my age on a past date?</strong>
+    
+    <br>    
+    Yes. Select the date of birth and then choose    
+    a past calculation date that is not earlier    
+    than the date of birth.    
+  </p>    
+  
+  <p>    
+    <strong>3. Can I calculate my age on a future date?</strong>
+    
+    <br>    
+    Yes. You can select a future calculation date    
+    to find the calendar age you would have on    
+    that date.    
+  </p>    
+  
+  <p>    
+    <strong>4. Does this calculator account for leap years?</strong>
+    
+    <br>    
+    Yes. Its date calculations use calendar dates    
+    and account for different month lengths and    
+    leap-year dates.    
+  </p>    
+  
+  <p>    
+    <strong>5. Why does the calculator ask for two dates?</strong>
+    
+    <br>    
+    The first date is your date of birth. The    
+    second date tells the calculator the date    
+    on which your age should be calculated.    
+  </p>   
+  
+  <p>    
+    <strong>6. Can I copy the result?</strong>
+    
+    <br>    
+    Yes. After a successful calculation, select    
+    Copy Age Result to copy the displayed age    
+    and date information.    
+  </p>      <p>    
+    <strong>7. Is the result an official age certificate?</strong>
+    
+    <br>    
+    No. It is an informational calculation only.    
+    Official age verification depends on    
+    accepted documents and the rules of the    
+    relevant organisation.    
+  </p>      <p>    
+    <strong>8. Does the calculator need my name?</strong>
+    
+    <br>    
+    No. This calculator only needs the two    
+    dates required for the calculation. It    
+    does not need your name, phone number    
+    or account password.    
+  </p>    
+  
+  <p>    
+    <strong>9. Why might my result differ from another calculator?</strong><br>    
+    Different calculators may use different    
+    conventions for month-end dates, leap-day    
+    birthdays and date boundaries. For official    
+    use, follow the calculation method required    
+    by the relevant authority.    
+  </p>    
+  
+  <p>    
+    <strong>10. Can I use this calculator on a mobile phone?</strong><br>    
+    Yes. The page is designed to adapt to    
+    smaller screens and can be opened in    
+    a modern mobile browser.    
+  </p>  
+  
+  </section>  
+  </main>  
+  <footer class="footer">
+      <p>© 2026 TOOLVERSE. All Rights Reserved.</p>   
+      <div class="footer-links">    
+    <a href="../index.html">Home</a>    
+    <a href="../imppage/about.html">About</a>    
+    <a href="../imppage/contact.html">Contact</a>    
+    <a href="../imppage/privacy-policy.html">Privacy Policy</a>    
+    <a href="../imppage/disclaimer.html">Disclaimer</a>    
+    <a href="../imppage/faq.html">Faq</a>    
+    <a href="../imppage/terms.html">Terms & Conditions</a>    
+</div>
+
+</footer>    <!-- Shared Theme Script -->    <script src="../common/theme.js"></script>    <script>    "use strict";    
+
+const birthDateInput =    
+  document.getElementById("birthDate");    
+
+const targetDateInput =    
+  document.getElementById("targetDate");    
+
+const result =    
+  document.getElementById("result");    
+
+const message =    
+  document.getElementById("message");    
+
+const DAY_MS = 24 * 60 * 60 * 1000;    
+
+/*    
+  Convert YYYY-MM-DD into a UTC calendar date.    
+  This avoids common date shifts caused by    
+  parsing date-only strings as local time.    
+*/    
+function dateFromInput(value) {    
+  if (!value) {    
+    return null;    
+  }    
+
+  const parts = value.split("-").map(Number);    
+
+  if (parts.length !== 3) {    
+    return null;    
+  }    
+
+  const [year, month, day] = parts;    
+
+  if (    
+    !Number.isInteger(year) ||    
+    !Number.isInteger(month) ||    
+    !Number.isInteger(day)    
+  ) {    
+    return null;    
+  }    
+
+  const date = new Date(    
+    Date.UTC(year, month - 1, day)    
+  );    
+
+  if (    
+    date.getUTCFullYear() !== year ||    
+    date.getUTCMonth() !== month - 1 ||    
+    date.getUTCDate() !== day    
+  ) {    
+    return null;    
+  }    
+
+  return date;    
+}    
+
+/*    
+  Get today's date using the visitor's    
+  local calendar date.    
+*/    
+function getTodayInputValue() {    
+  const now = new Date();    
+
+  const year = now.getFullYear();    
+  const month = String(    
+    now.getMonth() + 1    
+  ).padStart(2, "0");    
+
+  const day = String(    
+    now.getDate()    
+  ).padStart(2, "0");    
+
+  return year + "-" + month + "-" + day;    
+}    
+
+function formatDate(date) {    
+  return new Intl.DateTimeFormat("en-IN", {    
+    day: "2-digit",    
+    month: "long",    
+    year: "numeric",    
+    timeZone: "UTC"    
+  }).format(date);    
+}    
+
+function getDaysInMonth(year, month) {    
+  return new Date(    
+    Date.UTC(year, month + 1, 0)    
+  ).getUTCDate();    
+}    
+
+/*    
+  Add calendar years while keeping the    
+  resulting date valid for the destination year.    
+*/    
+function addYearsClamped(date, years) {    
+  const year =    
+    date.getUTCFullYear() + years;    
+
+  const month =    
+    date.getUTCMonth();    
+
+  const day = Math.min(    
+    date.getUTCDate(),    
+    getDaysInMonth(year, month)    
+  );    
+
+  return new Date(    
+    Date.UTC(year, month, day)    
+  );    
+}    
+
+/*    
+  Add calendar months without creating    
+  an invalid date at the end of a month.    
+*/    
+function addMonthsClamped(date, months) {    
+  const totalMonths =    
+    date.getUTCFullYear() * 12 +    
+    date.getUTCMonth() +    
+    months;    
+
+  const year = Math.floor(    
+    totalMonths / 12    
+  );    
+
+  const month =    
+    totalMonths % 12;    
+
+  const day = Math.min(    
+    date.getUTCDate(),    
+    getDaysInMonth(year, month)    
+  );    
+
+  return new Date(    
+    Date.UTC(year, month, day)    
+  );    
+}    
+
+function getAgeParts(birth, target) {    
+  let years =    
+    target.getUTCFullYear() -    
+    birth.getUTCFullYear();    
+
+  let cursor =    
+    addYearsClamped(birth, years);    
+
+  if (cursor > target) {    
+    years--;    
+
+    cursor =    
+      addYearsClamped(birth, years);    
+  }    
+
+  let months = 0;    
+
+  while (months < 11) {    
+    const next =    
+      addMonthsClamped(cursor, 1);    
+
+    if (next > target) {    
+      break;    
+    }    
+
+    cursor = next;    
+    months++;    
+  }    
+
+  const days = Math.floor(    
+    (target.getTime() - cursor.getTime()) /    
+    DAY_MS    
+  );    
+
+  return {    
+    years: years,    
+    months: months,    
+    days: days    
+  };    
+}    
+
+function getNextBirthday(birth, target) {    
+  const birthMonth =    
+    birth.getUTCMonth();    
+
+  const birthDay =    
+    birth.getUTCDate();    
+
+  let year =    
+    target.getUTCFullYear();    
+
+  function birthdayInYear(selectedYear) {    
+    const validDay = Math.min(    
+      birthDay,    
+      getDaysInMonth(    
+        selectedYear,    
+        birthMonth    
+      )    
+    );    
+
+    return new Date(    
+      Date.UTC(    
+        selectedYear,    
+        birthMonth,    
+        validDay    
+      )    
+    );    
+  }    
+
+  let birthday =    
+    birthdayInYear(year);    
+
+  if (birthday <= target) {    
+    year++;    
+    birthday =    
+      birthdayInYear(year);    
+  }    
+
+  return birthday;    
+}    
+
+function showError(text) {    
+  message.textContent = text;    
+  message.className = "message error";    
+}    
+
+function clearMessage() {    
+  message.textContent = "";    
+  message.className = "message";    
+}    
+
+function calculateAge() {    
+  clearMessage();    
+
+  const birth =    
+    dateFromInput(birthDateInput.value);    
+
+  const target =    
+    dateFromInput(targetDateInput.value);    
+
+  if (!birth) {    
+    showError(    
+      "Please enter a valid date of birth."    
+    );    
+
+    result.style.display = "none";    
+    return;    
+  }    
+
+  if (!target) {    
+    showError(    
+      "Please select a valid calculation date."    
+    );    
+
+    result.style.display = "none";    
+    return;    
+  }    
+
+  if (birth > target) {    
+    showError(    
+      "Date of birth cannot be after the calculation date."    
+    );    
+
+    result.style.display = "none";    
+    return;    
+  }    
+
+  const age =    
+    getAgeParts(birth, target);    
+
+  const totalDays = Math.floor(    
+    (target.getTime() - birth.getTime()) /    
+    DAY_MS    
+  );    
+
+  const totalMonths =    
+    age.years * 12 + age.months;    
+
+  const totalWeeks =    
+    Math.floor(totalDays / 7);    
+
+  const nextBirthday =    
+    getNextBirthday(birth, target);    
+
+  const remainingDays = Math.round(    
+    (nextBirthday.getTime() - target.getTime()) /    
+    DAY_MS    
+  );    
+
+  const weekday =    
+    new Intl.DateTimeFormat("en-IN", {    
+      weekday: "long",    
+      timeZone: "UTC"    
+    }).format(birth);    
+
+  document.getElementById("mainAge").textContent =    
+    age.years + " Years, " +    
+    age.months + " Months, " +    
+    age.days + " Days";    
+
+  document.getElementById("dobResult").textContent =    
+    formatDate(birth);    
+
+  document.getElementById("monthsResult").textContent =    
+    totalMonths.toLocaleString("en-IN");    
+
+  document.getElementById("weeksResult").textContent =    
+    totalWeeks.toLocaleString("en-IN");    
+
+  document.getElementById("daysResult").textContent =    
+    totalDays.toLocaleString("en-IN");    
+
+  document.getElementById("weekdayResult").textContent =    
+    weekday;    
+
+  document.getElementById("nextBirthdayResult").textContent =    
+    formatDate(nextBirthday);    
+
+  document.getElementById("remainingResult").textContent =    
+    remainingDays.toLocaleString("en-IN") + " days";    
+
+  result.style.display = "block";    
+
+  result.scrollIntoView({    
+    behavior: "smooth",    
+    block: "nearest"    
+  });    
+}    
+
+async function copyResult() {    
+  if (    
+    result.style.display === "none" ||    
+    !document.getElementById("mainAge").textContent    
+  ) {    
+    return;    
+  }    
+
+  const text = [    
+    "TOOLVERSE Age Calculator",    
+    "Age: " +    
+      document.getElementById("mainAge").textContent,    
+    "Date of Birth: " +    
+      document.getElementById("dobResult").textContent,    
+    "Total Months: " +    
+      document.getElementById("monthsResult").textContent,    
+    "Total Weeks: " +    
+      document.getElementById("weeksResult").textContent,    
+    "Total Days: " +    
+      document.getElementById("daysResult").textContent,    
+    "Day of Birth: " +    
+      document.getElementById("weekdayResult").textContent,    
+    "Next Birthday: " +    
+      document.getElementById("nextBirthdayResult").textContent,    
+    "Days Until Next Birthday: " +    
+      document.getElementById("remainingResult").textContent    
+  ].join("\n");    
+
+  try {    
+    if (    
+      navigator.clipboard &&    
+      window.isSecureContext    
+    ) {    
+      await navigator.clipboard.writeText(text);    
+      alert("Age result copied successfully!");    
+      return;    
+    }    
+
+    throw new Error("Clipboard API unavailable.");    
+
+  } catch (error) {    
+    const temporary =    
+      document.createElement("textarea");    
+
+    temporary.value = text;    
+    temporary.setAttribute("readonly", "");    
+    temporary.style.position = "fixed";    
+    temporary.style.left = "-9999px";    
+
+    document.body.appendChild(temporary);    
+    temporary.select();    
+
+    let copied = false;    
+
+    try {    
+      copied =    
+        document.execCommand("copy");    
+    } catch (copyError) {    
+      copied = false;    
+    }    
+
+    temporary.remove();    
+
+    alert(    
+      copied    
+        ? "Age result copied successfully!"    
+        : "Copy failed. Please copy the result manually."    
+    );    
+  }    
+}    
+
+function clearAll() {    
+  birthDateInput.value = "";    
+  targetDateInput.value =    
+    getTodayInputValue();    
+
+  result.style.display = "none";    
+  clearMessage();    
+}    
+
+function setToday() {    
+  targetDateInput.value =    
+    getTodayInputValue();    
+
+  clearMessage();    
+}    
+
+document    
+  .getElementById("calculateButton")    
+  .addEventListener("click", calculateAge);    
+
+document    
+  .getElementById("todayButton")    
+  .addEventListener("click", setToday);    
+
+document    
+  .getElementById("clearButton")    
+  .addEventListener("click", clearAll);    
+
+document    
+  .getElementById("copyButton")    
+  .addEventListener("click", copyResult);    
+
+// Set initial date limits and default date.    
+const today = getTodayInputValue();    
+
+targetDateInput.value = today;    
+targetDateInput.max = today;    
+birthDateInput.max = today;    
+
+// Recalculate the maximum allowed date if the    
+// visitor keeps the page open across midnight.    
+document.addEventListener(    
+  "visibilitychange",    
+  function() {    
+    if (!document.hidden) {    
+      const updatedToday =    
+        getTodayInputValue();    
+
+      targetDateInput.max =    
+        updatedToday;    
+
+      birthDateInput.max =    
+        updatedToday;    
+    }    
+  }    
+);
+
+</script>  
+<!-- ==========ADESTRRA ADS==================-->
+
+<script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+
+<!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+<!--=========================================-->  </body>
+
+</html>

@@ -1,0 +1,1447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Name Art Generator - 500 Stylish Name Designs | TOOLVERSE</title>
+
+    <meta name="description" content="Create 500 stylish name art designs for free. Generate fancy fonts, gaming names, cute text, decorative frames and creative Unicode name styles with TOOLVERSE.">
+    <meta name="keywords" content="name art generator, stylish name art, fancy name generator, decorative name generator, gaming name styles, cute name designs, Unicode text generator, creative name fonts, copy stylish name">
+    <meta name="author" content="TOOLVERSE">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="theme-color" content="#f5f9ff">
+
+    <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/name-art-generator.html">
+
+    <meta property="og:title" content="Name Art Generator - TOOLVERSE">
+    <meta property="og:description" content="Create 500 stylish and decorative name art combinations for free.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/name-art-generator.html">
+    <meta property="og:site_name" content="TOOLVERSE">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Name Art Generator - TOOLVERSE">
+    <meta name="twitter:description" content="Generate and copy 500 creative name art designs for free.">
+
+    <link rel="stylesheet" href="../common/theme.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+            background: #f5f9ff;
+            color: #172b4d;
+        }
+        
+        body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+        .page {
+            max-width: 850px;
+            margin: 15px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #1769d2;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .main-card {
+            background: #fff;
+            border: 1px solid #dce9f8;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(30, 80, 140, 0.06);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1769d2;
+            font-size: 27px;
+            margin: 5px 0 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        
+
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #fff;
+            color: #172b4d;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2478df;
+            box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            background: #1769d2;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1058b5;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .primary-btn {
+            width: 100%;
+            margin-top: 17px;
+            padding: 14px;
+            font-size: 16px;
+        }
+
+        .secondary-btn {
+            background: #eaf2fc;
+            color: #1769d2;
+        }
+
+        .secondary-btn:hover {
+            background: #dceaff;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .button-row button {
+            flex: 1;
+            min-width: 115px;
+        }
+
+        .category-area {
+            margin-top: 23px;
+        }
+
+        .category-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .category-btn {
+            background: #eff6ff;
+            color: #1769d2;
+            border: 1px solid #d6e7fb;
+            border-radius: 30px;
+            padding: 9px 15px;
+        }
+
+        .category-btn.active {
+            background: #1769d2;
+            color: #fff;
+            border-color: #1769d2;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px 0 12px;
+        }
+
+        .count {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+
+        .design-card {
+            min-width: 0;
+            background: #f8fbff;
+            border: 1px solid #dce9f8;
+            border-radius: 11px;
+            padding: 13px 10px;
+        }
+
+        .design-text {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 9px;
+        }
+
+        .design-card button {
+            width: 100%;
+            padding: 9px;
+            font-size: 13px;
+        }
+
+        .empty-message {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            background: #f8fbff;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .status-message {
+            min-height: 22px;
+            margin-top: 12px;
+            color: #1769d2;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .content-section {
+            margin-top: 27px;
+            padding-top: 21px;
+            border-top: 1px solid #e2eaf5;
+        }
+
+        .content-section h2 {
+            color: #1769d2;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content-section h3 {
+            color: #24558c;
+            font-size: 16px;
+            margin: 18px 0 7px;
+        }
+
+        .content-section p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .content-section ul,
+        .content-section ol {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.9;
+            padding-left: 22px;
+        }
+
+        .tips {
+            padding: 14px;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #334e70;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .faq-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #e2eaf5;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h3 {
+            margin-top: 0;
+        }
+
+        footer {
+            max-width: 850px;
+            margin: 25px auto 5px;
+            padding: 18px 10px;
+            text-align: center;
+            border-top: 1px solid #dce9f8;
+        }
+
+        footer p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        footer a {
+            display: inline-block;
+            margin: 5px 8px;
+            color: #1769d2;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 11px;
+            }
+
+            .main-card {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .design-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .design-text {
+                font-size: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* ===== NAME ART GENERATOR - DARK MODE FIX ===== */
+
+html[data-theme="dark"] body {
+    background: #0f172a !important;
+    color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .main-card,
+html[data-theme="dark"] .design-card,
+html[data-theme="dark"] .tips,
+html[data-theme="dark"] .empty-message {
+    background: #172338 !important;
+    color: #e5e7eb !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .design-text,
+html[data-theme="dark"] .count,
+html[data-theme="dark"] .status-message {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+html[data-theme="dark"] input::placeholder {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .category-btn {
+    background: #223650 !important;
+    color: #bfdbfe !important;
+    border-color: #3b506b !important;
+}
+
+html[data-theme="dark"] .category-btn.active {
+    background: #1769d2 !important;
+    color: #ffffff !important;
+    border-color: #1769d2 !important;
+}
+
+html[data-theme="dark"] .secondary-btn {
+    background: #263a55 !important;
+    color: #bfdbfe !important;
+}
+
+html[data-theme="dark"] .secondary-btn:hover {
+    background: #334e70 !important;
+}
+
+html[data-theme="dark"] .content-section h2,
+html[data-theme="dark"] .content-section h3 {
+    color: #93c5fd !important;
+}
+
+html[data-theme="dark"] .content-section p,
+html[data-theme="dark"] .content-section li {
+    color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .faq-item {
+    background: transparent !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] footer {
+    background: #172338 !important;
+    border-color: #334155 !important;
+}
+
+html[data-theme="dark"] footer p {
+    color: #aebed2 !important;
+}
+
+html[data-theme="dark"] footer a {
+    color: #93c5fd !important;
+}
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Name Art Generator",
+        "url": "https://toolverse-pro.pages.dev/tools/name-art-generator.html",
+        "description": "Create 500 creative name art combinations using text styles and decorative frames.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "publisher": {
+            "@type": "Organization",
+            "name": "TOOLVERSE",
+            "url": "https://toolverse-pro.pages.dev/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<main class="page">
+
+    <a href="../index.html" class="back">
+        ← Back to Home
+    </a>
+
+    <section class="main-card">
+
+        <h1>Name Art Generator</h1>
+
+        <p class="subtitle">
+            Create creative, fancy and decorative name designs
+            with 500 font and decoration combinations.
+        </p>
+        
+
+
+        <form id="nameForm">
+
+            <label for="nameInput">Enter Your Name</label>
+
+            <input
+                type="text"
+                id="nameInput"
+                maxlength="40"
+                placeholder="Example: Aman"
+                autocomplete="off"
+                required
+            >
+
+            <button class="primary-btn" type="submit">
+                Generate Name Art
+            </button>
+
+        </form>
+
+        <div class="button-row">
+
+            <button class="secondary-btn" id="randomBtn" type="button">
+                Random Design
+            </button>
+
+            <button class="secondary-btn" id="copyAllBtn" type="button">
+                Copy All Designs
+            </button>
+
+        </div>
+
+        <div class="category-area">
+
+            <div class="category-title">
+                Choose Design Category
+            </div>
+
+            <div class="categories">
+
+                <button class="category-btn active" data-category="All" type="button">
+                    All
+                </button>
+
+                <button class="category-btn" data-category="Gaming" type="button">
+                    Gaming
+                </button>
+
+                <button class="category-btn" data-category="Fancy" type="button">
+                    Fancy
+                </button>
+
+                <button class="category-btn" data-category="Cute" type="button">
+                    Cute
+                </button>
+
+                <button class="category-btn" data-category="Decorative" type="button">
+                    Decorative
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="toolbar">
+
+            <strong>Generated Name Designs</strong>
+
+            <span class="count" id="resultCount" aria-live="polite">
+                0 designs
+            </span>
+
+        </div>
+
+        <div class="design-grid" id="designGrid"></div>
+
+        <div class="empty-message" id="emptyMessage">
+            No designs found in this category.
+        </div>
+
+        <div class="button-row">
+
+            <button class="secondary-btn" id="showMoreBtn" type="button">
+                Show More Designs
+            </button>
+
+            <button class="secondary-btn" id="topBtn" type="button">
+                Back to Top
+            </button>
+
+        </div>
+        
+        <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+        <p class="status-message" id="statusMessage" aria-live="polite"></p>
+
+        <section class="content-section">
+
+            <h2>About Name Art Generator</h2>
+
+            <p>
+                TOOLVERSE Name Art Generator helps you turn an ordinary
+                name into a collection of creative text designs. You can
+                use the designs for social media profiles, gaming names,
+                display names, messages and other personal projects.
+                Instead of manually adding symbols and changing letters,
+                you can enter your name once and explore different
+                combinations in a few moments.
+            </p>
+
+            <p>
+                The generator combines 25 text-style transformations
+                with 20 decorative frames to create 500 design
+                combinations. These include bold, italic, script,
+                double-struck, monospace, circled, small caps,
+                superscript, underline and other text variations.
+                Decorative frames add symbols around the transformed
+                name to create a different appearance.
+            </p>
+
+            <h2>How the Name Art Generator Works</h2>
+
+            <p>
+                The tool works directly in your browser. When you enter
+                a name, JavaScript reads the text and applies a selected
+                Unicode character transformation. It then combines
+                each transformed version with decorative frames.
+                The result is a collection of text designs that you can
+                view, filter and copy.
+            </p>
+
+            <p>
+                Unicode is a standard that allows computers and phones
+                to represent characters from many writing systems.
+                Some mathematical-style letters and decorative symbols
+                are included in Unicode. This is why certain designs
+                can look different from ordinary keyboard text even
+                though they remain text characters.
+            </p>
+
+            <p>
+                The generator does not create a separate image for
+                every design. It produces text that can usually be
+                selected, copied and pasted into another text field.
+                This makes it convenient for places that support the
+                characters used in a design.
+            </p>
+
+            <h2>How to Use Name Art Generator</h2>
+
+            <div class="tips">
+                1. Enter your name in the input box.<br>
+                2. Press Generate Name Art.<br>
+                3. Select All, Gaming, Fancy, Cute or Decorative.<br>
+                4. Explore the designs shown on the screen.<br>
+                5. Press Copy Design under your favourite result.<br>
+                6. Paste the copied design wherever you want to use it.<br>
+                7. Use Show More Designs to view additional results.
+            </div>
+
+            <h2>Explore the Design Categories</h2>
+
+            <h3>Gaming Name Designs</h3>
+
+            <p>
+                Gaming designs use styles and frames that can give a
+                display name a bold or distinctive appearance. You may
+                find monospace letters, squared characters, regional
+                letter symbols, wings and bracket-style decorations.
+                These can be useful when choosing a display name for a
+                game or an online community. However, some games do not
+                allow every Unicode character, so check whether the
+                selected design is accepted by the platform.
+            </p>
+
+            <h3>Fancy Name Designs</h3>
+
+            <p>
+                Fancy designs focus on letter transformations such as
+                bold, italic, script, double-struck and fullwidth text.
+                Decorative elements such as sparkles, diamonds, royal
+                symbols and moon frames can add another visual style.
+                These options are suitable for experimenting with
+                different text appearances.
+            </p>
+
+            <h3>Cute Name Designs</h3>
+
+            <p>
+                Cute designs use softer-looking letter styles and
+                decorations such as hearts, flowers and butterfly
+                symbols. They can be used in casual messages, profile
+                descriptions and creative text projects. The result
+                remains ordinary text characters rather than a custom
+                illustration.
+            </p>
+
+            <h3>Decorative Name Designs</h3>
+
+            <p>
+                Decorative designs combine transformed letters with
+                symbols, lines and frames. This category includes
+                underline, overline and strikethrough effects, along
+                with star and Om-themed decorations. The appearance
+                depends on how the device or application displays
+                those characters.
+            </p>
+
+            <h2>Where Can You Use Name Art?</h2>
+
+            <p>
+                You can try copied designs in social media profile
+                names, biographies, messaging apps, gaming profiles,
+                online communities and personal notes. They can also
+                be useful for casual invitations, greeting messages
+                and other creative text activities.
+            </p>
+
+            <p>
+                Before using a design publicly, check how it appears
+                after pasting it into the intended application.
+                Some platforms limit the number of characters or
+                reject particular symbols. A design that looks good
+                in one application may look different in another.
+            </p>
+
+            <h2>Understanding Unicode Compatibility</h2>
+
+            <p>
+                Not every device includes the same fonts or character
+                support. A phone may display a symbol correctly while
+                another device may show a blank box or a different
+                shape. This is usually a display or compatibility
+                limitation rather than a problem with the generated
+                text.
+            </p>
+
+            <p>
+                Combining marks such as underline, overline and
+                strikethrough may also appear differently depending
+                on the font. If a design does not look right, try a
+                different style or use a simpler combination.
+            </p>
+
+            <h2>Tips for Choosing a Good Name Design</h2>
+
+            <ul>
+                <li>Choose a design that is easy to read.</li>
+                <li>Check the design on the platform where you plan to use it.</li>
+                <li>Avoid adding too many symbols if they make the name difficult to understand.</li>
+                <li>Try different categories before choosing a final design.</li>
+                <li>Keep a simple version of your name for platforms with character restrictions.</li>
+                <li>Use symbols respectfully and consider how other people may interpret them.</li>
+            </ul>
+
+            <h2>Privacy and Browser-Based Processing</h2>
+
+            <p>
+                Name Art Generator creates the text designs inside
+                your browser using the name entered into the input
+                field. This page does not need an account or a name
+                submission to a server to create the designs. As with
+                any website, other site features, hosting services
+                or browser settings may have their own data practices.
+                You can read the TOOLVERSE Privacy Policy for
+                information about the website.
+            </p>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>1. How many name designs can this tool create?</h3>
+                <p>
+                    It creates 500 combinations by combining 25 text
+                    styles with 20 decorative frames. The available
+                    categories help you browse different types of
+                    results.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>2. Is the Name Art Generator free?</h3>
+                <p>
+                    Yes. You can enter a name, generate designs,
+                    explore categories and copy results without
+                    paying to use this calculator page.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>3. Can I copy one design at a time?</h3>
+                <p>
+                    Yes. Every displayed design has its own Copy
+                    Design button. Press it to copy that particular
+                    text design.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>4. Can I copy all the generated designs?</h3>
+                <p>
+                    Yes. Use Copy All Designs to copy the designs
+                    in the currently selected category. The copied
+                    text is separated into individual lines.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>5. What does the Random Design button do?</h3>
+                <p>
+                    It selects one design from the generated
+                    collection and attempts to copy it. If the
+                    selected design belongs to the current category,
+                    the tool also brings it into view.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>6. Why do some letters look different on my phone?</h3>
+                <p>
+                    Different phones, browsers and applications
+                    support different fonts and Unicode characters.
+                    A symbol may have a different appearance or
+                    may not be supported on every device.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>7. Can I use these designs for gaming names?</h3>
+                <p>
+                    You can copy a design and try it in a game
+                    profile. However, each game has its own character
+                    rules and restrictions. The tool cannot guarantee
+                    that every generated design will be accepted.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>8. Does this tool generate name images?</h3>
+                <p>
+                    No. This version generates decorative text
+                    combinations, not downloadable image artwork.
+                    You can copy the text and use it in applications
+                    that support the characters.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>9. Can I use names in different languages?</h3>
+                <p>
+                    You can enter many kinds of text, but the special
+                    letter transformations mainly cover English
+                    alphabet characters. Unsupported characters are
+                    generally kept unchanged, and decorative frames
+                    can still be added around the text.
+                </p>
+            </div>
+
+            <div class="faq-item">
+                <h3>10. Why does a copied design not appear correctly?</h3>
+                <p>
+                    The destination application may not support
+                    some Unicode characters or combining marks.
+                    Try another design or use a simpler text style.
+                    You can also check whether the application
+                    accepts special characters.
+                </p>
+            </div>
+
+            <h2>Summary</h2>
+
+            <p>
+                TOOLVERSE Name Art Generator is a free browser-based
+                tool for creating decorative name text. It combines
+                25 text transformations and 20 decorative frames to
+                provide 500 possible combinations. You can explore
+                Gaming, Fancy, Cute and Decorative categories, copy
+                individual designs, copy a complete filtered
+                collection or try a random design.
+            </p>
+
+            <p>
+                The generated results are text rather than image
+                files, and their appearance depends on Unicode and
+                font support on the device or platform where they
+                are pasted. Try different styles, choose a readable
+                design and check compatibility before using it.
+            </p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+
+        <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+<script>
+    const nameInput = document.getElementById("nameInput");
+    const nameForm = document.getElementById("nameForm");
+    const designGrid = document.getElementById("designGrid");
+    const resultCount = document.getElementById("resultCount");
+    const emptyMessage = document.getElementById("emptyMessage");
+    const showMoreBtn = document.getElementById("showMoreBtn");
+    const statusMessage = document.getElementById("statusMessage");
+
+    const PAGE_SIZE = 50;
+
+    let allDesigns = [];
+    let filteredDesigns = [];
+    let visibleCount = PAGE_SIZE;
+    let activeCategory = "All";
+
+    const fontStyles = [
+
+        { name: "Bold", category: "Fancy", map: [0x1D400, 0x1D41A] },
+        { name: "Italic", category: "Fancy", map: [0x1D434, 0x1D44E] },
+        { name: "Bold Italic", category: "Fancy", map: [0x1D468, 0x1D482] },
+        { name: "Script", category: "Fancy", map: [0x1D4D0, 0x1D4EA] },
+        { name: "Bold Script", category: "Fancy", map: [0x1D4D0, 0x1D4EA] },
+        { name: "Double Struck", category: "Fancy", map: [0x1D538, 0x1D552] },
+        { name: "Sans Serif", category: "Fancy", map: [0x1D5A0, 0x1D5BA] },
+        { name: "Sans Bold", category: "Fancy", map: [0x1D5D4, 0x1D5EE] },
+        { name: "Sans Italic", category: "Fancy", map: [0x1D608, 0x1D622] },
+        { name: "Sans Bold Italic", category: "Fancy", map: [0x1D63C, 0x1D656] },
+        { name: "Monospace", category: "Gaming", map: [0x1D670, 0x1D68A] },
+        { name: "Fullwidth", category: "Fancy", map: [0xFF21, 0xFF41] },
+        { name: "Circled", category: "Cute", map: [0x24B6, 0x24D0] },
+        { name: "Squared", category: "Gaming", map: [0x1F130, 0x1F130] },
+        { name: "Small Caps", category: "Fancy", special: "small" },
+        { name: "Superscript", category: "Fancy", special: "super" },
+        { name: "Subscript", category: "Fancy", special: "sub" },
+        { name: "Regional Letters", category: "Gaming", special: "regional" },
+        { name: "Negative Circled", category: "Gaming", special: "negative" },
+        { name: "Parenthesized", category: "Fancy", special: "parenthesized" },
+        { name: "Underline", category: "Decorative", special: "underline" },
+        { name: "Overline", category: "Decorative", special: "overline" },
+        { name: "Strikethrough", category: "Decorative", special: "strike" },
+        { name: "Cute Letters", category: "Cute", special: "cute" },
+        { name: "Wide Spacing", category: "Gaming", special: "wide" }
+
+    ];
+
+    const smallMap = {
+        a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ",
+        e: "ᴇ", f: "ғ", g: "ɢ", h: "ʜ",
+        i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ",
+        m: "ᴍ", n: "ɴ", o: "ᴏ", p: "ᴘ",
+        q: "ǫ", r: "ʀ", s: "s", t: "ᴛ",
+        u: "ᴜ", v: "ᴠ", w: "ᴡ", x: "x",
+        y: "ʏ", z: "ᴢ"
+    };
+
+    const superMap = {
+        a: "ᵃ", b: "ᵇ", c: "ᶜ", d: "ᵈ",
+        e: "ᵉ", f: "ᶠ", g: "ᵍ", h: "ʰ",
+        i: "ⁱ", j: "ʲ", k: "ᵏ", l: "ˡ",
+        m: "ᵐ", n: "ⁿ", o: "ᵒ", p: "ᵖ",
+        r: "ʳ", s: "ˢ", t: "ᵗ", u: "ᵘ",
+        v: "ᵛ", w: "ʷ", x: "ˣ", y: "ʸ",
+        z: "ᶻ"
+    };
+
+    const subMap = {
+        a: "ₐ", e: "ₑ", h: "ₕ", i: "ᵢ",
+        j: "ⱼ", k: "ₖ", l: "ₗ", m: "ₘ",
+        n: "ₙ", o: "ₒ", p: "ₚ", r: "ᵣ",
+        s: "ₛ", t: "ₜ", u: "ᵤ", v: "ᵥ",
+        x: "ₓ"
+    };
+
+    const negativeMap = {
+        A: "🅰", B: "🅱", C: "🅲", D: "🅳",
+        E: "🅴", F: "🅵", G: "🅶", H: "🅷",
+        I: "🅸", J: "🅹", K: "🅺", L: "🅻",
+        M: "🅼", N: "🅽", O: "🅾", P: "🅿",
+        R: "🆁", S: "🆂", T: "🆃", U: "🆄",
+        V: "🆅", W: "🆆", X: "🆇", Y: "🆈",
+        Z: "🆉"
+    };
+
+    function transformText(text, style) {
+
+        const chars = Array.from(text);
+
+        if (style.special === "small") {
+            return chars.map(char =>
+                smallMap[char.toLowerCase()] || char
+            ).join("");
+        }
+
+        if (style.special === "super") {
+            return chars.map(char =>
+                superMap[char.toLowerCase()] || char
+            ).join("");
+        }
+
+        if (style.special === "sub") {
+            return chars.map(char =>
+                subMap[char.toLowerCase()] || char
+            ).join("");
+        }
+
+        if (style.special === "regional") {
+            return chars.map(char => {
+                const lower = char.toLowerCase();
+
+                if (lower >= "a" && lower <= "z") {
+                    return String.fromCodePoint(
+                        0x1F1E6 + lower.charCodeAt(0) - 97
+                    );
+                }
+
+                return char;
+            }).join("");
+        }
+
+        if (style.special === "negative") {
+            return chars.map(char =>
+                negativeMap[char.toUpperCase()] || char
+            ).join("");
+        }
+
+        if (style.special === "parenthesized") {
+            return chars.map(char => {
+                const lower = char.toLowerCase();
+
+                if (lower >= "a" && lower <= "z") {
+                    return "（" + char + "）";
+                }
+
+                return char;
+            }).join("");
+        }
+
+        if (style.special === "underline") {
+            return chars.join("\u0332");
+        }
+
+        if (style.special === "overline") {
+            return chars.join("\u0305");
+        }
+
+        if (style.special === "strike") {
+            return chars.join("\u0336");
+        }
+
+        if (style.special === "cute") {
+            return chars.map(char => {
+                if (/[a-z]/i.test(char)) {
+                    return smallMap[char.toLowerCase()] || char;
+                }
+
+                return char;
+            }).join("");
+        }
+
+        if (style.special === "wide") {
+            return chars.join(" ");
+        }
+
+        if (style.name === "Squared") {
+            return chars.map(char => {
+                const upper = char.toUpperCase();
+
+                if (upper >= "A" && upper <= "Z") {
+                    return String.fromCodePoint(
+                        0x1F130 + upper.charCodeAt(0) - 65
+                    );
+                }
+
+                return char;
+            }).join("");
+        }
+
+        if (style.map) {
+            return chars.map(char => {
+                const code = char.charCodeAt(0);
+
+                if (code >= 65 && code <= 90) {
+                    return String.fromCodePoint(
+                        style.map[0] + code - 65
+                    );
+                }
+
+                if (code >= 97 && code <= 122) {
+                    return String.fromCodePoint(
+                        style.map[1] + code - 97
+                    );
+                }
+
+                return char;
+            }).join("");
+        }
+
+        return text;
+    }
+
+    const decorations = [
+
+        { name: "Stars", category: "Decorative", wrap: t => "✦ " + t + " ✦" },
+        { name: "Sparkle", category: "Fancy", wrap: t => "✧ " + t + " ✧" },
+        { name: "Royal", category: "Fancy", wrap: t => "♛ " + t + " ♛" },
+        { name: "Diamond", category: "Fancy", wrap: t => "◆ " + t + " ◆" },
+        { name: "Wings", category: "Gaming", wrap: t => "꧁ " + t + " ꧂" },
+        { name: "Crown", category: "Gaming", wrap: t => "♕ " + t + " ♕" },
+        { name: "Hearts", category: "Cute", wrap: t => "♡ " + t + " ♡" },
+        { name: "Flower", category: "Cute", wrap: t => "❀ " + t + " ❀" },
+        { name: "Butterfly", category: "Cute", wrap: t => "ʚ " + t + " ɞ" },
+        { name: "Moon", category: "Fancy", wrap: t => "☾ " + t + " ☽" },
+        { name: "Om Classic", category: "Decorative", wrap: t => "ॐ " + t + " ॐ" },
+        { name: "Om Stars", category: "Decorative", wrap: t => "✧ ॐ " + t + " ॐ ✧" },
+        { name: "Om Decorative", category: "Decorative", wrap: t => "༺ ॐ " + t + " ॐ ༻" },
+        { name: "Brackets", category: "Gaming", wrap: t => "『 " + t + " 』" },
+        { name: "Japanese Frame", category: "Fancy", wrap: t => "【 " + t + " 】" },
+        { name: "Wave", category: "Decorative", wrap: t => "〰 " + t + " 〰" },
+        { name: "Arrow", category: "Gaming", wrap: t => "➤ " + t + " ➤" },
+        { name: "Music", category: "Cute", wrap: t => "♫ " + t + " ♫" },
+        { name: "Sun", category: "Decorative", wrap: t => "☼ " + t + " ☼" },
+        { name: "Decorative Frame", category: "Fancy", wrap: t => "༺═ " + t + " ═༻" }
+
+    ];
+
+    function createDesigns(name) {
+
+        const designs = [];
+
+        fontStyles.forEach((font, fontIndex) => {
+
+            const styledName = transformText(name, font);
+
+            decorations.forEach((decoration, decorationIndex) => {
+
+                designs.push({
+                    id: fontIndex * decorations.length + decorationIndex,
+                    text: decoration.wrap(styledName),
+                    font: font.name,
+                    fontCategory: font.category,
+                    decoration: decoration.name,
+                    decorationCategory: decoration.category
+                });
+
+            });
+
+        });
+
+        return designs;
+    }
+
+    function getCategory(design) {
+
+        if (
+            design.fontCategory === "Gaming" ||
+            design.decorationCategory === "Gaming"
+        ) {
+            return "Gaming";
+        }
+
+        if (
+            design.fontCategory === "Cute" ||
+            design.decorationCategory === "Cute"
+        ) {
+            return "Cute";
+        }
+
+        if (
+            design.fontCategory === "Decorative" ||
+            design.decorationCategory === "Decorative"
+        ) {
+            return "Decorative";
+        }
+
+        return "Fancy";
+    }
+
+    function renderDesigns() {
+
+        designGrid.innerHTML = "";
+
+        const visibleDesigns = filteredDesigns.slice(0, visibleCount);
+
+        visibleDesigns.forEach(design => {
+
+            const card = document.createElement("div");
+            card.className = "design-card";
+
+            const text = document.createElement("div");
+            text.className = "design-text";
+            text.textContent = design.text;
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Copy Design";
+
+            button.addEventListener("click", async () => {
+                await copyText(design.text, button);
+            });
+
+            card.appendChild(text);
+            card.appendChild(button);
+
+            designGrid.appendChild(card);
+
+        });
+
+        resultCount.textContent =
+            filteredDesigns.length + " designs";
+
+        emptyMessage.style.display =
+            filteredDesigns.length === 0 ? "block" : "none";
+
+        showMoreBtn.style.display =
+            visibleCount < filteredDesigns.length ? "block" : "none";
+    }
+
+    function applyCategory() {
+
+        if (activeCategory === "All") {
+            filteredDesigns = allDesigns.slice();
+        } else {
+            filteredDesigns = allDesigns.filter(design =>
+                getCategory(design) === activeCategory
+            );
+        }
+
+        visibleCount = PAGE_SIZE;
+        renderDesigns();
+    }
+
+    function generate() {
+
+        const name = nameInput.value.trim();
+
+        if (!name) {
+            statusMessage.textContent = "Please enter your name first.";
+            nameInput.focus();
+            return;
+        }
+
+        if (name.length > 40) {
+            statusMessage.textContent =
+                "Please enter a name with up to 40 characters.";
+            nameInput.focus();
+            return;
+        }
+
+        allDesigns = createDesigns(name);
+        activeCategory = "All";
+
+        document.querySelectorAll(".category-btn").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.category === "All"
+            );
+        });
+
+        applyCategory();
+
+        statusMessage.textContent =
+            "500 name art designs generated successfully.";
+    }
+
+    async function copyText(text, button) {
+
+        try {
+
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+
+                const textarea = document.createElement("textarea");
+
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                textarea.style.opacity = "0";
+
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                const copied = document.execCommand("copy");
+
+                textarea.remove();
+
+                if (!copied) {
+                    throw new Error("Copy failed");
+                }
+            }
+
+            const oldText = button.textContent;
+            button.textContent = "Copied!";
+
+            statusMessage.textContent = "Design copied successfully.";
+
+            setTimeout(() => {
+                button.textContent = oldText;
+            }, 1200);
+
+        } catch (error) {
+
+            statusMessage.textContent =
+                "Copy failed. Please select and copy the text manually.";
+
+        }
+    }
+
+    nameForm.addEventListener("submit", event => {
+        event.preventDefault();
+        generate();
+    });
+
+    document.querySelectorAll(".category-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            activeCategory = button.dataset.category;
+
+            document.querySelectorAll(".category-btn").forEach(item => {
+                item.classList.toggle("active", item === button);
+            });
+
+            applyCategory();
+
+        });
+
+    });
+
+    document.getElementById("randomBtn")
+        .addEventListener("click", async event => {
+
+            if (allDesigns.length === 0) {
+                generate();
+                return;
+            }
+
+            const randomIndex = Math.floor(
+                Math.random() * allDesigns.length
+            );
+
+            const design = allDesigns[randomIndex];
+
+            await copyText(design.text, event.currentTarget);
+
+            const cardIndex = filteredDesigns.findIndex(item =>
+                item.id === design.id
+            );
+
+            if (cardIndex !== -1) {
+
+                visibleCount = Math.max(
+                    PAGE_SIZE,
+                    cardIndex + 1
+                );
+
+                renderDesigns();
+
+                const cards = designGrid.children;
+
+                if (cards[cardIndex]) {
+                    cards[cardIndex].scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+                }
+            }
+
+        });
+
+    document.getElementById("copyAllBtn")
+        .addEventListener("click", async event => {
+
+            if (filteredDesigns.length === 0) {
+                statusMessage.textContent =
+                    "Generate designs before copying.";
+                return;
+            }
+
+            const allText = filteredDesigns
+                .map(design => design.text)
+                .join("\n");
+
+            await copyText(allText, event.currentTarget);
+
+        });
+
+    showMoreBtn.addEventListener("click", () => {
+        visibleCount += PAGE_SIZE;
+        renderDesigns();
+    });
+
+    document.getElementById("topBtn")
+        .addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    // Show an example collection when the page first opens.
+    nameInput.value = "Your Name";
+    generate();
+
+</script>
+
+<script src="../common/theme.js"></script>
+   <!-- ==========ADESTRRA ADS==================-->
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   
+   <!--=========================================-->
+   
+</body>
+</html>

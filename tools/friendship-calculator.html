@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f9ff">
+
+  <title>Friendship Calculator - Check Your Friendship Score | TOOLVERSE</title>
+
+  <meta name="description" content="Try the free TOOLVERSE Friendship Calculator. Enter two names to generate a fun friendship percentage, read a playful message and share your result.">
+  <meta name="keywords" content="friendship calculator, friendship test, friendship percentage calculator, best friends calculator, friends name calculator, friendship score, TOOLVERSE">
+  <meta name="author" content="TOOLVERSE">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <link rel="canonical" href="https://toolverse-pro.pages.dev/tools/friendship-calculator.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:site_name" content="TOOLVERSE">
+  <meta property="og:title" content="Friendship Calculator - TOOLVERSE">
+  <meta property="og:description" content="Enter two names and discover a fun friendship score with the free TOOLVERSE Friendship Calculator.">
+  <meta property="og:url" content="https://toolverse-pro.pages.dev/tools/friendship-calculator.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Friendship Calculator - TOOLVERSE">
+  <meta name="twitter:description" content="Generate a fun friendship score using two names. Try the free TOOLVERSE Friendship Calculator.">
+
+  <link rel="stylesheet" href="../common/theme.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #172b4d;
+      padding: 18px;
+      line-height: 1.7;
+    }
+    
+    body {
+  padding-bottom: 65px;
+}
+
+.bottom-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 50px;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+}
+
+    .back-link {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 10px auto 25px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dce9f8;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(30, 80, 140, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1769d2;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    
+
+
+    .friend-icon {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 17px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      background: #ffffff;
+      color: #172b4d;
+    }
+
+    input:focus {
+      border-color: #2478df;
+      box-shadow: 0 0 0 3px rgba(36, 120, 223, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #1769d2;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1058b5;
+    }
+
+    button:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.3);
+      outline-offset: 3px;
+    }
+
+    .secondary-button {
+      background: #eaf2fc;
+      color: #1769d2;
+    }
+
+    .secondary-button:hover {
+      background: #dceaff;
+    }
+
+    .message {
+      display: none;
+      color: #dc2626;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .result {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .result h2 {
+      color: #1769d2;
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .names {
+      color: #475569;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .score {
+      color: #1769d2;
+      font-size: 46px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .meter {
+      width: 100%;
+      height: 13px;
+      background: #dbeafe;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+
+    .meter-fill {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #60a5fa, #1769d2);
+      border-radius: 20px;
+      transition: width 0.8s ease;
+    }
+
+    .result-message {
+      color: #1e40af;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 14px 0;
+    }
+
+    .result-note {
+      color: #64748b;
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    .content-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e2eaf5;
+    }
+
+    .content-section h2 {
+      color: #1769d2;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .content-section h3 {
+      color: #1e40af;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .content-section p {
+      color: #475569;
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .faq-item {
+      padding: 13px 0;
+      border-bottom: 1px solid #e2eaf5;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .summary {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .summary h2 {
+      margin-bottom: 8px;
+    }
+
+    .summary p {
+      margin-bottom: 0;
+    }
+
+    footer {
+      max-width: 650px;
+      margin: 25px auto 10px;
+      padding: 20px 10px;
+      text-align: center;
+      border-top: 1px solid #dce9f8;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    footer a {
+      display: inline-block;
+      color: #1769d2;
+      text-decoration: none;
+      margin: 5px 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .score {
+        font-size: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .meter-fill {
+        transition: none;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TOOLVERSE Friendship Calculator",
+    "url": "https://toolverse-pro.pages.dev/tools/friendship-calculator.html",
+    "description": "A free entertainment tool that generates a fun friendship score using two names.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript enabled",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <a class="back-link" href="../index.html">
+      ← Back to Home
+    </a>
+
+    <section class="card">
+
+      <div class="friend-icon" aria-hidden="true">👫</div>
+
+      <h1>Friendship Calculator</h1>
+
+      <p class="subtitle">
+        Enter two names and discover your fun friendship score!
+      </p>
+      
+
+
+      <form id="friendForm" novalidate>
+
+        <label for="name1">Your Name</label>
+
+        <input
+          type="text"
+          id="name1"
+          maxlength="40"
+          placeholder="Enter your name"
+          autocomplete="given-name"
+          required
+        >
+
+        <label for="name2">Friend's Name</label>
+
+        <input
+          type="text"
+          id="name2"
+          maxlength="40"
+          placeholder="Enter your friend's name"
+          autocomplete="off"
+          required
+        >
+
+        <p class="message" id="message" role="alert"></p>
+
+        <button type="submit">
+          Calculate Friendship Score
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="clearButton"
+        >
+          Clear
+        </button>
+
+      </form>
+
+      <section
+        class="result"
+        id="result"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+
+        <h2>Your Friendship Result</h2>
+
+        <p class="names" id="resultNames"></p>
+
+        <div class="score" id="score">0%</div>
+
+        <div
+          class="meter"
+          role="progressbar"
+          id="progress"
+          aria-label="Fun friendship score"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <button type="button" id="copyButton">
+          Copy Result
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="shareButton"
+        >
+          Share Result
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="tryAgainButton"
+        >
+          Try Another Pair
+        </button>
+
+        <p class="result-note">
+          This is a fun name-based result, not a real measure of friendship.
+        </p>
+
+      </section>
+
+    </section>
+    
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/504f7c6f76730183d164e7280feccee5"></script>
+<div id="container-504f7c6f76730183d164e7280feccee5"></div>
+
+    <article class="card">
+
+      <section class="content-section">
+
+        <h2>About Friendship Calculator</h2>
+
+        <p>
+          The TOOLVERSE Friendship Calculator is a free online
+          entertainment tool that creates a playful friendship
+          percentage using two names. You can enter your name and
+          the name of your friend to generate a score and read a
+          friendly message. The tool is designed for light-hearted
+          fun and gives visitors a simple way to enjoy a name-based
+          friendship activity.
+        </p>
+
+        <p>
+          Using the calculator is simple. Enter your name in the
+          first field and your friend's name in the second field.
+          Select the Calculate Friendship Score button to display
+          the result. The calculator shows both names, a percentage,
+          a progress bar and a short message based on the generated
+          score.
+        </p>
+
+        <p>
+          The calculation is consistent for the same pair of names.
+          This means that if you enter the same two names again,
+          the calculator will generate the same score. The order
+          of the names does not change the result. For example,
+          entering two names in the opposite order will still
+          produce the same percentage.
+        </p>
+
+        <p>
+          The percentage is generated using a simple name-based
+          calculation. It is not based on personality tests,
+          personal information, conversations or an assessment
+          of how two people behave with each other. The tool does
+          not know the people whose names are entered. It simply
+          processes the text entered into the two fields.
+        </p>
+
+        <h2>How to Use the Friendship Calculator</h2>
+
+        <p>
+          First, open the Friendship Calculator page on TOOLVERSE.
+          Type your name in the first input field. Next, enter
+          your friend's name in the second field. Make sure both
+          fields contain a name before selecting the calculate
+          button. The result will appear below the form.
+        </p>
+
+        <p>
+          Read the friendship percentage and the message displayed
+          below it. The progress bar provides a visual representation
+          of the generated score. If you want to test another pair,
+          select Try Another Pair or use the Clear button and enter
+          two different names.
+        </p>
+
+        <p>
+          You can also use the Copy Result button to copy the
+          displayed result. If your browser supports the Web Share
+          feature, the Share Result button can open your device's
+          sharing options. The available sharing methods depend
+          on your browser and device.
+        </p>
+
+        <h2>What Does the Friendship Percentage Mean?</h2>
+
+        <p>
+          The percentage is a playful output created by the
+          calculator. It is not a grade, a prediction or a
+          measurement of how strong a friendship is. A higher
+          number does not prove that two people are better friends,
+          and a lower number does not mean that a friendship is
+          weak.
+        </p>
+
+        <p>
+          Real friendships are built through everyday experiences.
+          People may support each other, listen when someone needs
+          help, respect different opinions and enjoy spending time
+          together. These qualities cannot be calculated from names
+          alone. A name-based percentage should therefore be treated
+          as an entertainment result rather than a serious judgment.
+        </p>
+
+        <h2>Why Do the Same Names Give the Same Result?</h2>
+
+        <p>
+          TOOLVERSE uses a repeatable calculation based on the
+          entered names. The names are prepared in a consistent
+          order before the calculation is performed. This makes
+          the result independent of which name is entered first.
+          The same pair of names therefore produces the same
+          percentage when entered again.
+        </p>
+
+        <p>
+          This consistency makes it easy to repeat the activity
+          or compare results with friends. It does not make the
+          result scientifically meaningful. It only means that
+          the tool follows the same calculation method each time.
+        </p>
+
+        <h2>Friendship Is More Than a Number</h2>
+
+        <p>
+          A good friendship cannot be described by one percentage.
+          Friends can have different interests, personalities,
+          opinions and routines while still caring about each
+          other. Respecting boundaries, communicating honestly
+          and treating one another kindly are more meaningful
+          parts of a healthy friendship.
+        </p>
+
+        <p>
+          Sometimes friends may disagree or spend less time
+          together because of school, work, family responsibilities
+          or other activities. These situations do not automatically
+          define the quality of a friendship. Understanding and
+          patience can help people maintain positive relationships.
+        </p>
+
+        <h2>Privacy and Responsible Use</h2>
+
+        <p>
+          The Friendship Calculator performs its name-based
+          calculation in your browser. The calculation script
+          does not send the entered names to a TOOLVERSE server.
+          However, your browser, device or other website services
+          may have their own data practices, so avoid entering
+          sensitive personal information into online tools.
+        </p>
+
+        <p>
+          Use the calculator for entertainment with friends,
+          classmates or family members. Do not use its percentage
+          to judge someone, compare people's worth or make decisions
+          about a real relationship. The result is generated
+          automatically and should not replace honest communication
+          or personal understanding.
+        </p>
+
+      </section>
+
+      <section class="content-section">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>1. What is a Friendship Calculator?</h3>
+          <p>
+            A Friendship Calculator is an entertainment tool that
+            uses two entered names to generate a playful friendship
+            percentage and a short result message.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. How do I calculate my friendship score?</h3>
+          <p>
+            Enter your name and your friend's name in the two
+            fields, then select Calculate Friendship Score.
+            Your result will appear below the form.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. Is the friendship percentage scientifically accurate?</h3>
+          <p>
+            No. The percentage is generated for entertainment.
+            It is not a scientific test and cannot measure trust,
+            loyalty, compatibility or the quality of a friendship.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. Will the same two names always get the same score?</h3>
+          <p>
+            Yes. The calculator uses a repeatable name-based
+            calculation, so the same pair of names produces
+            the same score.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. Does the order of names change the result?</h3>
+          <p>
+            No. The calculator processes the two names in a
+            consistent order. Reversing the names does not
+            change the generated score.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. Can I calculate a score for two friends?</h3>
+          <p>
+            Yes. You can enter any two different names to generate
+            a fun result. The tool does not verify the real-world
+            relationship between the people.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. Can I share my friendship result?</h3>
+          <p>
+            Yes. Select Copy Result to copy the result or Share
+            Result to use your device's sharing options when
+            supported by your browser.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>8. Does a high score mean we are best friends?</h3>
+          <p>
+            No. A high score is only part of the calculator's
+            entertainment output. Real friendship depends on
+            how people treat and support each other.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>9. Does the calculator save the names I enter?</h3>
+          <p>
+            The calculator's own script does not save or send
+            the entered names to a TOOLVERSE server. Avoid
+            entering sensitive personal information into
+            online tools.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <h3>10. Can I use the Friendship Calculator on my phone?</h3>
+          <p>
+            Yes. The page is designed to adapt to mobile phones,
+            tablets and desktop screens. The experience may
+            vary depending on your browser and device.
+          </p>
+        </div>
+
+      </section>
+
+      <section class="content-section summary">
+
+        <h2>Summary</h2>
+
+        <p>
+          The TOOLVERSE Friendship Calculator is a simple,
+          free entertainment tool for generating a playful
+          friendship score from two names. Enter both names,
+          calculate the result and share it if you wish.
+          Remember that the percentage is only for fun.
+          Genuine friendship is built through kindness,
+          trust, respect and mutual support, not a number.
+        </p>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer>
+    <        <p>© 2026 TOOLVERSE. All Rights Reserved.</p>
+
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="../imppage/about.html">About</a>
+            <a href="../imppage/contact.html">Contact</a>
+            <a href="../imppage/privacy-policy.html">Privacy Policy</a>
+            <a href="../imppage/disclaimer.html">Disclaimer</a>
+            <a href="../imppage/faq.html">Faq</a>
+            <a href="../imppage/terms.html">Terms & Conditions</a>
+        </div>
+    </footer>
+
+  <script src="../common/theme.js"></script>
+
+  <script>
+    "use strict";
+
+    const friendForm = document.getElementById("friendForm");
+
+    const name1Input = document.getElementById("name1");
+    const name2Input = document.getElementById("name2");
+
+    const result = document.getElementById("result");
+    const resultNames = document.getElementById("resultNames");
+    const scoreElement = document.getElementById("score");
+    const resultMessage = document.getElementById("resultMessage");
+    const meterFill = document.getElementById("meterFill");
+    const progress = document.getElementById("progress");
+    const messageElement = document.getElementById("message");
+
+    let currentResult = "";
+
+    function showMessage(message) {
+      messageElement.textContent = message;
+      messageElement.style.display = "block";
+    }
+
+    function clearMessage() {
+      messageElement.textContent = "";
+      messageElement.style.display = "none";
+    }
+
+    function getStableScore(firstName, secondName) {
+      const names = [
+        firstName.trim().toLowerCase(),
+        secondName.trim().toLowerCase()
+      ].sort();
+
+      const combined = names[0] + "|" + names[1];
+
+      let hash = 0;
+
+      for (let i = 0; i < combined.length; i++) {
+        hash = (hash * 31 + combined.charCodeAt(i)) >>> 0;
+      }
+
+      return 55 + (hash % 45);
+    }
+
+    function getFriendshipMessage(score) {
+      if (score >= 95) {
+        return "Super Friends! Keep supporting each other!";
+      }
+
+      if (score >= 85) {
+        return "Best Friends! A fun result for this pair!";
+      }
+
+      if (score >= 75) {
+        return "Strong Friendship! Keep the good vibes going!";
+      }
+
+      if (score >= 65) {
+        return "Good Friends! Make more happy memories!";
+      }
+
+      return "Growing Friendship! Every friendship has its own story!";
+    }
+
+    function calculateFriendship(event) {
+      event.preventDefault();
+      clearMessage();
+
+      const firstName = name1Input.value.trim();
+      const secondName = name2Input.value.trim();
+
+      if (!firstName || !secondName) {
+        showMessage("Please enter both names.");
+        return;
+      }
+
+      if (
+        firstName.toLowerCase() === secondName.toLowerCase()
+      ) {
+        showMessage("Please enter two different names.");
+        return;
+      }
+
+      const score = getStableScore(firstName, secondName);
+      const message = getFriendshipMessage(score);
+
+      resultNames.textContent =
+        firstName + " + " + secondName;
+
+      scoreElement.textContent = score + "%";
+      resultMessage.textContent = message;
+
+      currentResult = [
+        "Friendship Calculator Result",
+        firstName + " + " + secondName,
+        "Fun Friendship Score: " + score + "%",
+        message,
+        "Created with TOOLVERSE"
+      ].join("\n");
+
+      result.style.display = "block";
+
+      progress.setAttribute("aria-valuenow", String(score));
+
+      meterFill.style.width = "0%";
+
+      requestAnimationFrame(function() {
+        meterFill.style.width = score + "%";
+      });
+
+      result.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "nearest"
+      });
+    }
+
+    async function copyResult() {
+      if (!currentResult) {
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(currentResult);
+          alert("Friendship result copied!");
+          return;
+        }
+
+        fallbackCopy();
+      } catch (error) {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      const textArea = document.createElement("textarea");
+
+      textArea.value = currentResult;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        const copied = document.execCommand("copy");
+
+        alert(
+          copied
+            ? "Friendship result copied!"
+            : "Copy is not available in this browser."
+        );
+      } catch (error) {
+        alert("Copy is not available in this browser.");
+      }
+
+      textArea.remove();
+    }
+
+    async function shareResult() {
+      if (!currentResult) {
+        return;
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Friendship Calculator Result",
+            text: currentResult
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            alert("Unable to share this result.");
+          }
+        }
+      } else {
+        await copyResult();
+      }
+    }
+
+    function clearCalculator() {
+      friendForm.reset();
+      clearMessage();
+
+      result.style.display = "none";
+      meterFill.style.width = "0%";
+
+      progress.setAttribute("aria-valuenow", "0");
+
+      scoreElement.textContent = "0%";
+      resultNames.textContent = "";
+      resultMessage.textContent = "";
+
+      currentResult = "";
+    }
+
+    friendForm.addEventListener("submit", calculateFriendship);
+
+    document
+      .getElementById("clearButton")
+      .addEventListener("click", clearCalculator);
+
+    document
+      .getElementById("copyButton")
+      .addEventListener("click", copyResult);
+
+    document
+      .getElementById("shareButton")
+      .addEventListener("click", shareResult);
+
+    document
+      .getElementById("tryAgainButton")
+      .addEventListener("click", function() {
+        clearCalculator();
+        name1Input.focus();
+      });
+  </script>
+   <!-- ==========ADESTRRA ADS==================-->
+   
+   <script data-cfasync="false" src="https://bicea.org/14/c2a8edefbef08777d183e817229a5024"></script>
+   
+   <!-- Fixed Bottom Banner -->
+<div class="bottom-banner">
+  
+  <script>
+  atOptions = {
+    'key' : 'be297abfff4afddd13b890b05aa9203d',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/be297abfff4afddd13b890b05aa9203d"></script>
+  
+</div>
+   
+   <!--=========================================-->
+   
+</body>
+</html>
